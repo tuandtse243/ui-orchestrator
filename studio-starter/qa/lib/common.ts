@@ -47,7 +47,8 @@ export function loadJson<T>(path: string | undefined, fallbackPath?: string): { 
   return { config: JSON.parse(readFileSync(p, 'utf8')) as T, path: p };
 }
 
-export const isAbsoluteUrl = (s: string) => /^https?:\/\//i.test(s);
+/** http(s) URLs, and file:// URLs for local self-contained pages (e.g. direction HTML files). */
+export const isAbsoluteUrl = (s: string) => /^(https?|file):\/\//i.test(s);
 
 export function resolveUrl(baseUrl: string | undefined, pathOrUrl: string): string {
   if (isAbsoluteUrl(pathOrUrl)) return pathOrUrl;
@@ -63,7 +64,9 @@ export function withParam(url: string, key: string, value: string): string {
 
 export function slugify(s: string): string {
   return (
+    // file:///…/directions/a/index.html → "a-index.html" (last two path segments)
     s
+      .replace(/^file:\/\/.*?([^/]+\/[^/]+)$/i, '$1')
       .replace(/^https?:\/\//i, '')
       .replace(/[?#=&/\\:]+/g, '-')
       .replace(/[^a-zA-Z0-9._-]+/g, '')

@@ -332,7 +332,7 @@ export async function main(argv = process.argv.slice(2)) {
       console.error(`shoot: ${(e as Error).message}`);
       process.exit(2);
     }
-    const absolute = Boolean(spec.url) || /^https?:/i.test(target);
+    const absolute = Boolean(spec.url) || /^(https?|file):/i.test(target);
     const base = uniqueName(slugify(spec.name ?? (absolute ? url : target === '/' ? 'home' : target)), usedSlugs);
     const assertState = spec.assertState ?? !absolute;
     const states = spec.states?.length ? spec.states : [undefined];

@@ -1,0 +1,22 @@
+// lint:tokens fixture — every rule marked BAD must be reported (see scripts/lint-tokens.test.ts).
+.ok {
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid currentColor;
+  font-size: var(--text-lg);
+  font: inherit;
+  outline: 0;
+  &:hover {
+    color: inherit;
+  }
+}
+
+.bad {
+  color: #ff0000; // BAD line 15
+  background-color: rgb(10 20 30); // BAD line 16
+  border: 1px solid tomato; // BAD line 17
+  font-size: 18px; // BAD line 18
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.2); // BAD line 19
+  font-size: 1.25rem; // BAD line 20
+  --local-accent: #123456; // BAD line 21
+}
