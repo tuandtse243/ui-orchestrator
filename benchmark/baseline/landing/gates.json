@@ -1,0 +1,260 @@
+{
+  "pass": true,
+  "gates": {
+    "axe": {
+      "pass": true,
+      "details": {
+        "http://localhost:4101/ @1440": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4101/ @375": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        }
+      }
+    },
+    "contrast": {
+      "pass": true,
+      "details": {
+        "http://localhost:4101/ @1440": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 15
+        },
+        "http://localhost:4101/ @375": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 15
+        }
+      }
+    },
+    "focus-visible": {
+      "pass": true,
+      "details": {
+        "http://localhost:4101/": {
+          "pass": true,
+          "focusables": 25,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to main content\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Chairside\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How it works\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Features\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Pricing\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"FAQ\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Start free trial\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Start your 14-day free trial\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"See how it works\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Start 14-day free trial\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "summary \"Do I have to stop using my current calen\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "summary \"How long does it take to get set up?\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "summary \"What do the reminders say? Can I change \"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "summary \"How does the waitlist work?\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "summary \"What happens after the 14-day free trial\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "summary \"We have two offices. How is that priced?\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "summary \"Is patient information kept private?\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"hello@example.com\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "input#«Rvhtb»-email \"\"",
+              "visible": true,
+              "indicator": "outline+border-color"
+            },
+            {
+              "element": "button \"Start free trial\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Chairside\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How it works\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Features\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Pricing\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"FAQ\"",
+              "visible": true,
+              "indicator": "outline"
+            }
+          ]
+        }
+      }
+    },
+    "overflow": {
+      "pass": true,
+      "details": {
+        "http://localhost:4101/ @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": []
+        },
+        "http://localhost:4101/ @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": []
+        },
+        "http://localhost:4101/ @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": []
+        }
+      }
+    },
+    "reduced-motion": {
+      "pass": true,
+      "details": {
+        "http://localhost:4101/": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": [],
+            "hiddenText": []
+          }
+        }
+      }
+    },
+    "lighthouse": {
+      "pass": true,
+      "details": {
+        "http://localhost:4101/": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 13,
+            "cls": 0
+          },
+          "errors": []
+        }
+      }
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-11-26T16:54:52.521Z",
+    "config": null,
+    "baseUrl": null,
+    "targets": [
+      "http://localhost:4101/"
+    ],
+    "a11yViewports": [
+      1440,
+      375
+    ],
+    "overflowViewports": [
+      375,
+      768,
+      1440
+    ],
+    "lighthouse": {
+      "runs": 3,
+      "budget": 0.7,
+      "formFactor": "mobile",
+      "targets": [
+        "http://localhost:4101/"
+      ]
+    }
+  }
+}

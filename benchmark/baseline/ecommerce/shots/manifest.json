@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-11-26T16:53:50.574Z",
+  "durationMs": 16552,
+  "outDir": "/Users/tony/Desktop/Learning/ui-orchestrator/.claude/worktrees/lead2/benchmark/baseline/ecommerce/shots",
+  "config": "/private/tmp/claude-501/-Users-tony-Desktop-Learning-ui-orchestrator/7669cd41-53fd-4cc7-a95b-3636e0f0a8db/scratchpad/shoot-ecommerce.json",
+  "baseUrl": "http://localhost:4102",
+  "viewports": [
+    1440,
+    768,
+    375
+  ],
+  "summary": {
+    "jobs": 15,
+    "files": 75,
+    "failures": 0,
+    "byStatus": {
+      "ok": 15
+    }
+  },
+  "results": [
+    {
+      "target": "home",
+      "url": "http://localhost:4102/",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "home/1440/full.png",
+        "home/1440/section-01.png",
+        "home/1440/section-products.png",
+        "home/1440/section-philosophy.png",
+        "home/1440/section-shipping.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Spare — Skincare for sensitive skin"
+    },
+    {
+      "target": "home",
+      "url": "http://localhost:4102/",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "home/768/full.png",
+        "home/768/section-01.png",
+        "home/768/section-products.png",
+        "home/768/section-philosophy.png",
+        "home/768/section-shipping.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Spare — Skincare for sensitive skin"
+    },
+    {
+      "target": "home",
+      "url": "http://localhost:4102/",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "home/375/full.png",
+        "home/375/section-01.png",
+        "home/375/section-products.png",
+        "home/375/section-philosophy.png",
+        "home/375/section-shipping.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Spare — Skincare for sensitive skin"
+    },
+    {
+      "target": "pdp",
+      "url": "http://localhost:4102/products/plain-toner",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "pdp/1440/full.png",
+        "pdp/1440/section-ingredients.png",
+        "pdp/1440/section-suitable.png",
+        "pdp/1440/section-how-to-use.png",
+        "pdp/1440/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp",
+      "url": "http://localhost:4102/products/plain-toner",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "pdp/768/full.png",
+        "pdp/768/section-ingredients.png",
+        "pdp/768/section-suitable.png",
+        "pdp/768/section-how-to-use.png",
+        "pdp/768/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp",
+      "url": "http://localhost:4102/products/plain-toner",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "pdp/375/full.png",
+        "pdp/375/section-ingredients.png",
+        "pdp/375/section-suitable.png",
+        "pdp/375/section-how-to-use.png",
+        "pdp/375/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp_out_of_stock",
+      "url": "http://localhost:4102/products/rescue-balm",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "pdp_out_of_stock/1440/full.png",
+        "pdp_out_of_stock/1440/section-ingredients.png",
+        "pdp_out_of_stock/1440/section-suitable.png",
+        "pdp_out_of_stock/1440/section-how-to-use.png",
+        "pdp_out_of_stock/1440/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Rescue Balm · Spare"
+    },
+    {
+      "target": "pdp_out_of_stock",
+      "url": "http://localhost:4102/products/rescue-balm",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "pdp_out_of_stock/768/full.png",
+        "pdp_out_of_stock/768/section-ingredients.png",
+        "pdp_out_of_stock/768/section-suitable.png",
+        "pdp_out_of_stock/768/section-how-to-use.png",
+        "pdp_out_of_stock/768/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Rescue Balm · Spare"
+    },
+    {
+      "target": "pdp_out_of_stock",
+      "url": "http://localhost:4102/products/rescue-balm",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "pdp_out_of_stock/375/full.png",
+        "pdp_out_of_stock/375/section-ingredients.png",
+        "pdp_out_of_stock/375/section-suitable.png",
+        "pdp_out_of_stock/375/section-how-to-use.png",
+        "pdp_out_of_stock/375/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Rescue Balm · Spare"
+    },
+    {
+      "target": "pdp_added",
+      "url": "http://localhost:4102/products/plain-toner?state=added",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "pdp_added/1440/full.png",
+        "pdp_added/1440/section-ingredients.png",
+        "pdp_added/1440/section-suitable.png",
+        "pdp_added/1440/section-how-to-use.png",
+        "pdp_added/1440/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp_added",
+      "url": "http://localhost:4102/products/plain-toner?state=added",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "pdp_added/768/full.png",
+        "pdp_added/768/section-ingredients.png",
+        "pdp_added/768/section-suitable.png",
+        "pdp_added/768/section-how-to-use.png",
+        "pdp_added/768/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp_added",
+      "url": "http://localhost:4102/products/plain-toner?state=added",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "pdp_added/375/full.png",
+        "pdp_added/375/section-ingredients.png",
+        "pdp_added/375/section-suitable.png",
+        "pdp_added/375/section-how-to-use.png",
+        "pdp_added/375/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp_error",
+      "url": "http://localhost:4102/products/plain-toner?state=error",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "pdp_error/1440/full.png",
+        "pdp_error/1440/section-ingredients.png",
+        "pdp_error/1440/section-suitable.png",
+        "pdp_error/1440/section-how-to-use.png",
+        "pdp_error/1440/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp_error",
+      "url": "http://localhost:4102/products/plain-toner?state=error",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "pdp_error/768/full.png",
+        "pdp_error/768/section-ingredients.png",
+        "pdp_error/768/section-suitable.png",
+        "pdp_error/768/section-how-to-use.png",
+        "pdp_error/768/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    },
+    {
+      "target": "pdp_error",
+      "url": "http://localhost:4102/products/plain-toner?state=error",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "pdp_error/375/full.png",
+        "pdp_error/375/section-ingredients.png",
+        "pdp_error/375/section-suitable.png",
+        "pdp_error/375/section-how-to-use.png",
+        "pdp_error/375/section-04.png"
+      ],
+      "sectionsFound": 4,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Plain Toner · Spare"
+    }
+  ]
+}

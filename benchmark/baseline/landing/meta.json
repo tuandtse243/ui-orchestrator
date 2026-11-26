@@ -7,6 +7,31 @@
   "tokens_estimate": 73997,
   "tool_uses": 21,
   "build": "pass",
-  "routes": { "home": "/" },
-  "notes": "Dev server hit EMFILE inside sandbox; build + next start verified. Invented product name 'Chairside'. No fake proof."
+  "routes": {
+    "home": "/"
+  },
+  "notes": "Dev server hit EMFILE inside sandbox; build + next start verified. Invented product name 'Chairside'. No fake proof.",
+  "shots_dir": "shots/",
+  "shots_viewports": [
+    1440,
+    768,
+    375
+  ],
+  "gates_file": "gates.json",
+  "gates_summary": {
+    "axe": "pass",
+    "contrast": "pass",
+    "focus-visible": "pass",
+    "overflow": "pass",
+    "reduced-motion": "pass",
+    "lighthouse": "pass",
+    "overall": "pass"
+  },
+  "gates_lighthouse": {
+    "runs": 3,
+    "form_factor": "mobile",
+    "budget": 0.7,
+    "note": "served by `next start` on localhost; scores are an upper bound vs a real network"
+  },
+  "captured_at": "2026-11-26T16:54:52.521Z"
 }
