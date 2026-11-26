@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-11-26T17:01:59.556Z",
+  "durationMs": 20285,
+  "outDir": "/private/tmp/claude-501/-Users-tony-Desktop-Learning-ui-orchestrator/7669cd41-53fd-4cc7-a95b-3636e0f0a8db/scratchpad/spike/orig-lapa",
+  "config": null,
+  "baseUrl": null,
+  "viewports": [
+    1440,
+    375
+  ],
+  "summary": {
+    "jobs": 4,
+    "files": 4,
+    "failures": 0,
+    "byStatus": {
+      "ok": 4
+    }
+  },
+  "results": [
+    {
+      "target": "harbor.ai",
+      "url": "https://harbor.ai/",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "harbor.ai/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Harbor | Insurance for AI agents"
+    },
+    {
+      "target": "harbor.ai",
+      "url": "https://harbor.ai/",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "harbor.ai/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Harbor | Insurance for AI agents"
+    },
+    {
+      "target": "freckle.tech",
+      "url": "https://freckle.tech/",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "freckle.tech/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Freckle: A Kids Phone Built for Real-World Adventure"
+    },
+    {
+      "target": "freckle.tech",
+      "url": "https://freckle.tech/",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "freckle.tech/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Freckle: A Kids Phone Built for Real-World Adventure"
+    }
+  ]
+}
