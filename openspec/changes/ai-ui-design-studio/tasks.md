@@ -40,32 +40,32 @@
 
 ## 7. M1 · Workflow và ledger
 
-- [ ] 7.1 Viết template `ledger.md` theo spec design-workflow (bước, phân loại, trạng thái 3 cổng, quyết định chấp nhận/bác, cờ tầng 2, câu hỏi mở); kiểm tra có đủ mục
-- [ ] 7.2 Viết `.claude/commands/design.md`: tạo project mới hoặc tiếp tục từ ledger, báo bước hiện tại, dừng ở cổng, không coi im lặng là duyệt, đánh dấu "cần làm lại" khi quay lui; kiểm tra bằng cách dừng giữa chừng và tiếp tục ở phiên mới
+- [x] 7.1 Viết template `ledger.md` theo spec design-workflow (bước, phân loại, trạng thái 3 cổng, quyết định chấp nhận/bác, cờ tầng 2, câu hỏi mở); kiểm tra có đủ mục
+- [x] 7.2 Viết `.claude/commands/design.md`: tạo project mới hoặc tiếp tục từ ledger, báo bước hiện tại, dừng ở cổng, không coi im lặng là duyệt, đánh dấu "cần làm lại" khi quay lui; kiểm tra bằng cách dừng giữa chừng và tiếp tục ở phiên mới
 
 ## 8. M1 · Brief
 
-- [ ] 8.1 Viết `design-knowledge/rubric-profiles.yaml` (landing, e-commerce, dashboard, kèm creative/editorial/corporate làm tham chiếu) và bảng ánh xạ Expression × Density → profile; kiểm tra tổng trọng số mỗi profile bằng 100
-- [ ] 8.2 Viết skill `design-brief` theo spec (đầu vào nhiều dạng, nội dung bắt buộc, câu hỏi gửi khách có lý do, phân loại + hai núm, trạng thái ứng dụng); kiểm tra trên brief landing và e-commerce ra `brief.md` đủ mục và tóm tắt Gate A gửi khách được
+- [x] 8.1 Viết `design-knowledge/rubric-profiles.yaml` (landing, e-commerce, dashboard, kèm creative/editorial/corporate làm tham chiếu) và bảng ánh xạ Expression × Density → profile; kiểm tra tổng trọng số mỗi profile bằng 100
+- [x] 8.2 Viết skill `design-brief` theo spec (đầu vào nhiều dạng, nội dung bắt buộc, câu hỏi gửi khách có lý do, phân loại + hai núm, trạng thái ứng dụng); kiểm tra trên brief landing và e-commerce ra `brief.md` đủ mục và tóm tắt Gate A gửi khách được
 
 ## 9. M1 · Research
 
-- [ ] 9.1 Viết template reference card và `synthesis.md` theo spec design-research; kiểm tra template có observed/inferred/borrow/do_not_copy/not_for
-- [ ] 9.2 Viết subagent `.claude/agents/design-researcher.md` (một góc research mỗi lần, chỉ trả card, tuân thủ tầng truy cập theo cờ ledger); kiểm tra chạy song song 4 góc cho brief e-commerce
-- [ ] 9.3 Viết skill `design-research` (lập kế hoạch nhiều góc, fan-out, lọc còn ≤12 card với ≥3 ngoài ngành, viết synthesis có trỏ card); kiểm tra trên brief e-commerce và đếm card
+- [x] 9.1 Viết template reference card và `synthesis.md` theo spec design-research; kiểm tra template có observed/inferred/borrow/do_not_copy/not_for
+- [x] 9.2 Viết subagent `.claude/agents/design-researcher.md` (một góc research mỗi lần, chỉ trả card, tuân thủ tầng truy cập theo cờ ledger); kiểm tra chạy song song 4 góc cho brief e-commerce
+- [x] 9.3 Viết skill `design-research` (lập kế hoạch nhiều góc, fan-out, lọc còn ≤12 card với ≥3 ngoài ngành, viết synthesis có trỏ card); kiểm tra trên brief e-commerce và đếm card
 
 ## 10. M1 · Direction và content
 
-- [ ] 10.1 Viết skill `design-direction` (3 HTML tự chứa, khác ở ≥2 trục, token set đúng định dạng starter kit, biện luận có trỏ nguồn, placeholder có art direction, hỗ trợ trộn); kiểm tra ba direction cho brief landing và chụp cạnh nhau
-- [ ] 10.2 Viết `design-knowledge/anti-patterns.md` ban đầu (mỗi mục có dấu hiệu, tác hại, ngoại lệ); kiểm tra mỗi mục có phần ngoại lệ
-- [ ] 10.3 Viết skill `design-content` (copy deck theo trang, cấm bằng chứng bịa, image plan, đúng ngôn ngữ site); kiểm tra content.md cho brief e-commerce không có testimonial hay số liệu ngoài brief
+- [x] 10.1 Viết skill `design-direction` (3 HTML tự chứa, khác ở ≥2 trục, token set đúng định dạng starter kit, biện luận có trỏ nguồn, placeholder có art direction, hỗ trợ trộn); kiểm tra ba direction cho brief landing và chụp cạnh nhau
+- [x] 10.2 Viết `design-knowledge/anti-patterns.md` ban đầu (mỗi mục có dấu hiệu, tác hại, ngoại lệ); kiểm tra mỗi mục có phần ngoại lệ
+- [x] 10.3 Viết skill `design-content` (copy deck theo trang, cấm bằng chứng bịa, image plan, đúng ngôn ngữ site); kiểm tra content.md cho brief e-commerce không có testimonial hay số liệu ngoài brief
 
 ## 11. M1 · Build và critique
 
-- [ ] 11.1 Viết skill `design-build` (scaffold từ starter kit, port token, bám direction, composition theo nội dung, responsive, trạng thái, README bàn giao); kiểm tra build trang chủ landing chạy `npm run build` không lỗi
-- [ ] 11.2 Viết subagent `.claude/agents/design-critic.md` (chỉ nhận ảnh, gate JSON, brief, direction, profile; issue có vị trí, ảnh, mức độ, cách sửa; so cặp; lăng kính anti-slop và bám direction); kiểm tra đầu vào không chứa lịch sử hội thoại
-- [ ] 11.3 Viết skill `design-critique` (chạy shoot + gates, gọi critic, lọc issue thiếu bằng chứng, sửa, điều kiện dừng, tối đa 3 vòng, lưu `qa/iter-NN/`); kiểm tra một vòng đầy đủ trên trang chủ landing
-- [ ] 11.4 Viết track pack `design-knowledge/tracks/landing.md` và `tracks/ecommerce.md` (pattern, checklist UX, ảnh chụp bổ sung, cliché); kiểm tra pack chỉ được nạp khi phân loại khớp
+- [x] 11.1 Viết skill `design-build` (scaffold từ starter kit, port token, bám direction, composition theo nội dung, responsive, trạng thái, README bàn giao); kiểm tra build trang chủ landing chạy `npm run build` không lỗi
+- [x] 11.2 Viết subagent `.claude/agents/design-critic.md` (chỉ nhận ảnh, gate JSON, brief, direction, profile; issue có vị trí, ảnh, mức độ, cách sửa; so cặp; lăng kính anti-slop và bám direction); kiểm tra đầu vào không chứa lịch sử hội thoại
+- [x] 11.3 Viết skill `design-critique` (chạy shoot + gates, gọi critic, lọc issue thiếu bằng chứng, sửa, điều kiện dừng, tối đa 3 vòng, lưu `qa/iter-NN/`); kiểm tra một vòng đầy đủ trên trang chủ landing
+- [x] 11.4 Viết track pack `design-knowledge/tracks/landing.md` và `tracks/ecommerce.md` (pattern, checklist UX, ảnh chụp bổ sung, cliché); kiểm tra pack chỉ được nạp khi phân loại khớp
 
 ## 12. M1 · Điểm dừng
 
