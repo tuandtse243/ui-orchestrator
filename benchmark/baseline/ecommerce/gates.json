@@ -1,0 +1,1403 @@
+{
+  "pass": false,
+  "gates": {
+    "axe": {
+      "pass": false,
+      "details": {
+        "http://localhost:4102/ @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/ @375": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4102/products/plain-toner @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/products/plain-toner @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/products/rescue-balm @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/products/rescue-balm @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/products/plain-toner?state=added @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/products/plain-toner?state=added @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/products/plain-toner?state=error @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4102/products/plain-toner?state=error @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        }
+      }
+    },
+    "contrast": {
+      "pass": true,
+      "details": {
+        "http://localhost:4102/ @1440": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 6
+        },
+        "http://localhost:4102/ @375": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 6
+        },
+        "http://localhost:4102/products/plain-toner @1440": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 12
+        },
+        "http://localhost:4102/products/plain-toner @375": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 11
+        },
+        "http://localhost:4102/products/rescue-balm @1440": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 10
+        },
+        "http://localhost:4102/products/rescue-balm @375": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 9
+        },
+        "http://localhost:4102/products/plain-toner?state=added @1440": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 12
+        },
+        "http://localhost:4102/products/plain-toner?state=added @375": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 11
+        },
+        "http://localhost:4102/products/plain-toner?state=error @1440": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 12
+        },
+        "http://localhost:4102/products/plain-toner?state=error @375": {
+          "pass": true,
+          "violations": [],
+          "needsReview": 11
+        }
+      }
+    },
+    "focus-visible": {
+      "pass": true,
+      "details": {
+        "http://localhost:4102/": {
+          "pass": true,
+          "focusables": 22,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop the line\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Our ingredient rules\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"See product\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE6 ingredientsTonerPlain TonerWater,\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE9 ingredientsMoisturizerBarrier Moi\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE4 ingredientsSold outBalmRescue Bal\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline"
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner": {
+          "pass": true,
+          "focusables": 29,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"+\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Add to cart · $18\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline"
+            }
+          ]
+        },
+        "http://localhost:4102/products/rescue-balm": {
+          "pass": true,
+          "focusables": 29,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "input#notify-email \"\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Notify me\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE6 ingredientsTonerPlain TonerWater,\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline"
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=added": {
+          "pass": true,
+          "focusables": 31,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cart1\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"+\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Add another · $18\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"View cart & check out\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Keep shopping\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline"
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=error": {
+          "pass": true,
+          "focusables": 30,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"+\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Add to cart · $18\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Try again\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline"
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline"
+            }
+          ]
+        }
+      }
+    },
+    "overflow": {
+      "pass": true,
+      "details": {
+        "http://localhost:4102/ @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/ @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/ @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/rescue-balm @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/rescue-balm @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/rescue-balm @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=added @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=added @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=added @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=error @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=error @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4102/products/plain-toner?state=error @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        }
+      }
+    },
+    "reduced-motion": {
+      "pass": true,
+      "details": {
+        "http://localhost:4102/": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": [],
+            "hiddenText": []
+          }
+        },
+        "http://localhost:4102/products/plain-toner": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": [],
+            "hiddenText": []
+          }
+        },
+        "http://localhost:4102/products/rescue-balm": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": [],
+            "hiddenText": []
+          }
+        },
+        "http://localhost:4102/products/plain-toner?state=added": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": [],
+            "hiddenText": []
+          }
+        },
+        "http://localhost:4102/products/plain-toner?state=error": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": [],
+            "hiddenText": []
+          }
+        }
+      }
+    },
+    "lighthouse": {
+      "pass": true,
+      "details": {
+        "http://localhost:4102/": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 759,
+            "fcpMs": 759,
+            "tbtMs": 77,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4102/products/plain-toner": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 755,
+            "fcpMs": 755,
+            "tbtMs": 15,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4102/products/rescue-balm": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 757,
+            "fcpMs": 757,
+            "tbtMs": 37,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4102/products/plain-toner?state=added": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 13,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4102/products/plain-toner?state=error": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 15,
+            "cls": 0
+          },
+          "errors": []
+        }
+      }
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-11-26T16:57:35.216Z",
+    "config": null,
+    "baseUrl": null,
+    "targets": [
+      "http://localhost:4102/",
+      "http://localhost:4102/products/plain-toner",
+      "http://localhost:4102/products/rescue-balm",
+      "http://localhost:4102/products/plain-toner?state=added",
+      "http://localhost:4102/products/plain-toner?state=error"
+    ],
+    "a11yViewports": [
+      1440,
+      375
+    ],
+    "overflowViewports": [
+      375,
+      768,
+      1440
+    ],
+    "lighthouse": {
+      "runs": 3,
+      "budget": 0.7,
+      "formFactor": "mobile",
+      "targets": [
+        "http://localhost:4102/",
+        "http://localhost:4102/products/plain-toner",
+        "http://localhost:4102/products/rescue-balm",
+        "http://localhost:4102/products/plain-toner?state=added",
+        "http://localhost:4102/products/plain-toner?state=error"
+      ]
+    }
+  }
+}

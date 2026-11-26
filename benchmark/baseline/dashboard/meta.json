@@ -14,5 +14,28 @@
     "list_error": "/orders?state=error",
     "detail": "/orders/10500"
   },
-  "notes": "Dev server needs WATCHPACK_POLLING=true inside sandbox (EMFILE). Mock 'today' fixed to 2026-11-26."
+  "notes": "Dev server needs WATCHPACK_POLLING=true inside sandbox (EMFILE). Mock 'today' fixed to 2026-11-26.",
+  "shots_dir": "shots/",
+  "shots_viewports": [
+    1440,
+    768,
+    375
+  ],
+  "gates_file": "gates.json",
+  "gates_summary": {
+    "axe": "fail",
+    "contrast": "fail",
+    "focus-visible": "pass",
+    "overflow": "pass",
+    "reduced-motion": "pass",
+    "lighthouse": "pass",
+    "overall": "fail"
+  },
+  "gates_lighthouse": {
+    "runs": 3,
+    "form_factor": "mobile",
+    "budget": 0.7,
+    "note": "served by `next start` on localhost; scores are an upper bound vs a real network"
+  },
+  "captured_at": "2026-11-26T16:59:54.142Z"
 }

@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-11-26T17:00:50.354Z",
+  "durationMs": 29715,
+  "outDir": "/private/tmp/claude-501/-Users-tony-Desktop-Learning-ui-orchestrator/7669cd41-53fd-4cc7-a95b-3636e0f0a8db/scratchpad/spike/listings",
+  "config": null,
+  "baseUrl": null,
+  "viewports": [
+    1440
+  ],
+  "summary": {
+    "jobs": 4,
+    "files": 4,
+    "failures": 1,
+    "byStatus": {
+      "ok": 3,
+      "blocked": 1
+    }
+  },
+  "results": [
+    {
+      "target": "www.awwwards.com-websites",
+      "url": "https://www.awwwards.com/websites/",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "www.awwwards.com-websites/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Winning websites. Web Design Inspiration - Awwwards"
+    },
+    {
+      "target": "land-book.com",
+      "url": "https://land-book.com/",
+      "viewport": 1440,
+      "status": "blocked",
+      "files": [
+        "land-book.com/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 403,
+      "title": "Just a moment..."
+    },
+    {
+      "target": "www.lapa.ninja",
+      "url": "https://www.lapa.ninja/",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "www.lapa.ninja/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Landing Page Design Examples: 7,300+ Best Landing Pages | Lapa Ninja"
+    },
+    {
+      "target": "www.typewolf.com-site-of-the-day",
+      "url": "https://www.typewolf.com/site-of-the-day",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "www.typewolf.com-site-of-the-day/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Site of the Day · Typewolf"
+    }
+  ]
+}

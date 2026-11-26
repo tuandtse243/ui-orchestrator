@@ -14,5 +14,28 @@
     "pdp_added": "/products/plain-toner?state=added",
     "pdp_error": "/products/plain-toner?state=error"
   },
-  "notes": "Agent invented shipping copy ($6 flat <$50, delivery times) and a restock date not in the brief."
+  "notes": "Agent invented shipping copy ($6 flat <$50, delivery times) and a restock date not in the brief.",
+  "shots_dir": "shots/",
+  "shots_viewports": [
+    1440,
+    768,
+    375
+  ],
+  "gates_file": "gates.json",
+  "gates_summary": {
+    "axe": "fail",
+    "contrast": "pass",
+    "focus-visible": "pass",
+    "overflow": "pass",
+    "reduced-motion": "pass",
+    "lighthouse": "pass",
+    "overall": "fail"
+  },
+  "gates_lighthouse": {
+    "runs": 3,
+    "form_factor": "mobile",
+    "budget": 0.7,
+    "note": "served by `next start` on localhost; scores are an upper bound vs a real network"
+  },
+  "captured_at": "2026-11-26T16:57:35.216Z"
 }
