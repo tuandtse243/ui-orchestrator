@@ -1,0 +1,9 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "routes": ["/", "/__states?state=default", "/__states?state=empty", "/__states?state=error"],
+  "a11yViewports": [1440, 375],
+  "overflowViewports": [375, 768, 1440],
+  "axe": { "failImpacts": ["serious", "critical"] },
+  "focus": { "maxTabs": 60 },
+  "lighthouse": { "runs": 3, "budget": 0.7, "formFactor": "mobile", "routes": ["/"] }
+}
