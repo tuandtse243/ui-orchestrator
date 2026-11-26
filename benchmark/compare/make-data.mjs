@@ -4,7 +4,7 @@
 // Each dir is scanned recursively for .png/.jpg/.webp; images are paired by relative path when
 // both sides have it, otherwise listed per side. Paths are stored relative to this folder.
 import { readdirSync, statSync, writeFileSync, mkdirSync, copyFileSync, readFileSync, rmSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { createHash, randomInt } from 'node:crypto';
 import { join, relative, resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,15 +31,19 @@ const side = (dir) => {
   }));
 };
 const A = side(args.a), B = side(args.b);
-const keys = [...new Set([...Object.keys(A), ...Object.keys(B)])].sort();
-const data = {
-  brief: args.brief,
-  sets: [
-    { label: args['a-label'] || 'A', images: keys.map((k) => A[k] || null) },
-    { label: args['b-label'] || 'B', images: keys.map((k) => B[k] || null) },
-  ],
-  keys,
-};
+// Only slots present on BOTH sides: a slot missing on one side would reveal which run it is.
+const keys = Object.keys(A).filter((k) => k in B).sort();
+const dropped = [...Object.keys(A), ...Object.keys(B)].filter((k) => !(k in A && k in B));
+if (dropped.length) console.warn(`skipped ${dropped.length} unpaired image(s): ${[...new Set(dropped)].slice(0, 10).join(', ')}${dropped.length > 10 ? ' ...' : ''}`);
+if (!keys.length) { console.error('no paired images (same relative path on both sides)'); process.exit(1); }
+// Random set order on disk too, and labels kept out of data.js (written to reveal.js, loaded only after the pick).
+const sides = [
+  { label: args['a-label'] || 'A', map: A },
+  { label: args['b-label'] || 'B', map: B },
+];
+if (randomInt(2)) sides.reverse();
+const data = { brief: args.brief, keys, sets: sides.map((s) => ({ images: keys.map((k) => s.map[k]) })) };
 const out = resolve(here, args.out || 'data.js');
 writeFileSync(out, `window.COMPARE_DATA = ${JSON.stringify(data, null, 2)};\n`);
-console.log(`wrote ${relative(process.cwd(), out)}: ${keys.length} image slots`);
+writeFileSync(resolve(dirname(out), 'reveal.js'), `window.COMPARE_LABELS = ${JSON.stringify(sides.map((s) => s.label))};\n`);
+console.log(`wrote ${relative(process.cwd(), out)} + reveal.js: ${keys.length} paired image slots`);
