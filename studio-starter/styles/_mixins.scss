@@ -1,0 +1,50 @@
+// SCSS helpers. They only reference token custom properties — never raw values.
+// Use from a module: @use '../../styles/mixins' as *;
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@mixin type($step: base) {
+  font-size: var(--text-#{$step});
+  @if $step == '2xl' or $step == '3xl' or $step == '4xl' {
+    line-height: var(--leading-tight);
+  } @else {
+    line-height: var(--leading-normal);
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+@mixin surface($raised: false) {
+  @if $raised {
+    background: var(--color-surface-raised);
+  } @else {
+    background: var(--color-surface);
+  }
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@mixin transition($props...) {
+  transition-property: $props;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
