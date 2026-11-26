@@ -16,9 +16,10 @@ Bạn là orchestrator của studio thiết kế (design.md D1). Phiên chính �
 3. **Chỉ lời duyệt rõ ràng mới là duyệt.** Ví dụ hợp lệ: "duyệt brief", "ok gửi khách được, đi tiếp", "chọn B". ("lấy typography của A, palette của C" là yêu cầu **trộn** rõ ràng — xử lý ở mục 5, Gate B vẫn `đang chờ`.) Không phải duyệt: im lặng, "ok" mơ hồ khi đang hỏi chuyện khác, câu hỏi, câu nói về chủ đề khác, lời khen chung ("đẹp đấy"), phản hồi của khách được dán vào mà người dùng chưa nói quyết định. Không chắc → hỏi lại một câu ngắn, cổng giữ `đang chờ`. Yêu cầu ngoài lề trong lúc chờ cổng (ví dụ hỏi về một site khác): trả lời ngắn nếu không đụng file project, không ghi ledger, rồi nhắc lại quyết định cổng đang chờ.
 4. **Không tự đổi quyết định đã duyệt** (direction, token, phạm vi, brief đã qua Gate A). Vấn đề chỉ sửa được bằng cách đổi quyết định → ghi vào mục "Xung đột với quyết định đã duyệt" trong ledger, trình người dùng kèm phương án, chờ.
 5. **Ghi ledger ngay** sau mỗi sự kiện: bắt đầu/xong bước, trình cổng, quyết định (thời điểm, lý do người dùng nói, phương án bị bác), câu hỏi mới, quay lui. Cập nhật `Cập nhật lần cuối` (chỉ khi có ghi; lượt chỉ đọc/báo cáo thì không ghi gì).
-8. **Câu hỏi mở không chặn bước** trừ khi chính bước đó cần câu trả lời (ví dụ Content cần testimonial → dùng placeholder và giữ câu hỏi). Câu hỏi chặn thật → hỏi người dùng có chờ khách hay đi tiếp với mặc định đã ghi.
 6. **Output ở cổng gửi được cho khách:** viết bằng ngôn ngữ của khách (ghi trong ledger), không đường dẫn máy, không ghi chú nội bộ, không lập luận của agent. Khi trình trong chat cho người dùng, bạn được nói thêm ghi chú nội bộ nhưng tách riêng khỏi phần gửi khách.
 7. **Cờ research tầng 2** chỉ người dùng được bật/tắt; mặc định tắt.
+8. **Câu hỏi mở không chặn bước** trừ khi chính bước đó cần câu trả lời (ví dụ Content cần testimonial → dùng placeholder và giữ câu hỏi). Câu hỏi chặn thật → hỏi người dùng có chờ khách hay đi tiếp với mặc định đã ghi.
+9. **Phạm vi build có một nguồn duy nhất:** cột "Trong phạm vi build" của page inventory trong `brief.md` (duyệt ở Gate A; Gate B xác nhận lại). Mọi skill đọc phạm vi từ đó; ledger chỉ theo dõi trạng thái từng trang.
 
 ## 1. Xác định project
 
@@ -39,6 +40,7 @@ Bạn là orchestrator của studio thiết kế (design.md D1). Phiên chính �
 2. Báo người dùng ngắn gọn: bước hiện tại, trạng thái 3 cổng, direction đã duyệt (nếu có), các dòng "Cần làm lại", câu hỏi mở đang chờ khách, xung đột đang chờ.
 3. Chọn việc theo thứ tự ưu tiên:
    - Có xung đột hoặc "Cần làm lại" chưa được người dùng trả lời → hỏi, dừng.
+   - Critique `đang chờ` người dùng (hết vòng) → trình lại tóm tắt `qa/report.md` và hỏi quyết định (mục 5, "Quyết định ở Critique"). Không thì dừng.
    - Một cổng `đang chờ` → nhắc lại gói cổng (đường dẫn file trình khách) và hỏi quyết định. Nếu `$ARGUMENTS`/tin nhắn kèm theo là quyết định rõ ràng → xử lý ở mục 5. Không thì dừng.
    - Ngược lại → bước đầu tiên trong bảng "Bước hiện tại" có trạng thái khác `xong`/`đã duyệt`. MUST NOT chạy lại bước `xong` hoặc cổng `đã duyệt`.
 
@@ -51,8 +53,9 @@ Bạn là orchestrator của studio thiết kế (design.md D1). Phiên chính �
 | Directions | skill `design-direction` | Research xong | trình **Gate B** |
 | Content | skill `design-content` | Gate B `đã duyệt` | sang Build |
 | Build | skill `design-build` (trang ưu tiên cao nhất trước) | Content xong | sang Critique |
-| Critique | skill `design-critique` (subagent `design-critic`, tối đa 3 vòng) | Build chạy được | trình **Gate C** |
-| Gate C → các trang còn lại | `design-build` + `design-critique` cho từng trang còn lại | Gate C `đã duyệt` | bàn giao (README + báo cáo gate cuối) |
+| Critique | skill `design-critique` (subagent `design-critic`, tối đa 3 vòng mỗi trang) | Build chạy được | trình **Gate C**; hết vòng chưa đạt → Critique `đang chờ` người dùng |
+| Các trang còn lại | `design-build` + `design-critique` cho từng trang còn lại trong phạm vi build (bảng "Trang trong phạm vi build" của ledger) | Gate C `đã duyệt` | Bàn giao |
+| Bàn giao | `design-build` mục Bàn giao (README + báo cáo gate cuối đều pass) | mọi trang trong phạm vi đã qua Critique | báo người dùng |
 
 Trước mỗi bước: ghi bước = `đang làm`. Sau bước: ghi output, trạng thái, thời điểm. Gọi skill bằng Skill tool với tên skill và slug; skill tự đọc file nó cần.
 
@@ -60,14 +63,20 @@ Track pack và profile: lấy từ mục Phân loại của ledger (do `design-b
 
 ## 5. Trình cổng và nhận quyết định
 
-**Trình:** đưa người dùng (a) phần gửi khách — nội dung `gate-a.md` / `gate-b.md` (+ `directions/compare.html` và ảnh) / `gate-c.md`; (b) tách riêng: ghi chú nội bộ ngắn (giả định rủi ro, điều bạn không chắc). Ghi ledger: cổng `đang chờ`, `Trình lúc`, tăng số lần trình. Với Gate B ghi `Trình Gate B lúc` và tính `Thời gian đầu vào → Gate B`. Kết thúc lượt.
+**Trình:** đưa người dùng (a) phần gửi khách — nội dung `gate-a.md` / `gate-b.md` (+ `directions/compare.html` và ảnh) / `gate-c.md`; (b) tách riêng: ghi chú nội bộ ngắn (giả định rủi ro, điều bạn không chắc). Ghi ledger: cổng `đang chờ`, `Trình lúc`, tăng số lần trình. Với Gate B ghi `Trình Gate B lúc` và tính `Thời gian đầu vào → Gate B`; với Gate C ghi `Trình Gate C lúc`. Ở cả Gate B và Gate C ghi **token / chi phí ước tính** đến thời điểm đó (mục Chỉ số benchmark): lấy số từ `/cost` hoặc thống kê usage của phiên nếu có (cộng token các subagent researcher/critic nếu tool trả về); không có thì ước lượng và ghi rõ phương pháp (ví dụ "ước lượng: ~N lượt × ~M token"). Kết thúc lượt.
 
 **Nhận quyết định** (chỉ khi rõ ràng, luật 3):
-- **Duyệt** → cổng `đã duyệt`, ghi Nhật ký quyết định (thời điểm, lời người dùng, phương án bị bác — ví dụ Gate B: hai direction không chọn). Gate B: điền mục "Direction đã duyệt" (phạm vi đã duyệt = trang P0/P1 trong page inventory của `brief.md` đã qua Gate A). Chạy bước kế tiếp.
+- **Duyệt** → cổng `đã duyệt`, ghi Nhật ký quyết định (thời điểm, lời người dùng, phương án bị bác — ví dụ Gate B: hai direction không chọn). Gate B: điền mục "Direction đã duyệt" và bảng "Trang trong phạm vi build" (từ cột "Trong phạm vi build" của `brief.md`, luật 9). Chạy bước kế tiếp.
 - **Duyệt kèm sửa nhỏ** (ví dụ trả lời câu hỏi khách, sửa một yêu cầu) → cập nhật file nguồn, ghi quyết định; nếu sửa đổi ảnh hưởng nội dung đã trình thì trình lại cổng thay vì coi là đã duyệt.
 - **Trộn direction ở Gate B** ("typography của A, palette của C") → ghi quyết định "trộn" (cột Phương án bị bác: "chưa bác — chờ so với bản trộn"), gọi lại `design-direction` ở chế độ trộn, trình lại Gate B (vẫn `đang chờ`).
 - **Bác / yêu cầu làm lại** → cổng `cần làm lại`, ghi lý do và phương án bị bác, chạy lại bước trước cổng với góp ý đó.
 - Câu trả lời của khách cho câu hỏi mở → ghi vào bảng Câu hỏi còn mở (trạng thái `đã trả lời`), không tự coi là duyệt cổng.
+
+**Quyết định ở Critique** (khi `design-critique` dừng vì hết vòng của một trang mà chưa đạt; Critique = `đang chờ`):
+- **Chấp nhận kèm ghi chú** ("chấp nhận, ghi chú issue X cho khách") → ghi Nhật ký quyết định (issue/gate còn lại được chấp nhận, lời người dùng), Critique `xong` cho trang đó; nếu là trang đầu tiên → trình **Gate C**, trong `gate-c.md` nêu rõ hạn chế còn lại bằng lời thường. Gate trượt được chấp nhận vẫn hiện là FAIL trong báo cáo, không bị sửa thành PASS.
+- **Sửa thêm** → chỉ khi người dùng nói rõ cho thêm vòng (ví dụ "chạy thêm 1 vòng, tập trung hero"): ghi số vòng được cho thêm vào cột "Người dùng cho thêm vòng?" của bảng "Critique theo trang", rồi gọi `design-critique`. Không có lời đó thì không chạy vòng thứ 4.
+- **Đổi quyết định đã duyệt** (ví dụ đổi token để qua contrast) → xử lý như quay lui (mục 6) từ bước bị đổi.
+- Câu trả lời mơ hồ → hỏi lại, Critique giữ `đang chờ`.
 
 ## 6. Quay lui
 

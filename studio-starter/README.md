@@ -63,8 +63,21 @@ npm run shoot -- --help
   [{ "name": "cta", "selector": "…", "action": "hover" | "focus" }]` saves a cropped shot of that state.
 - Output: `<out>/<target>[--<state>]/<width>/full.png`, `section-<name>.png`, `hover-<name>.png`,
   `focus-<name>.png`, plus `<out>/manifest.json`. Duplicate section names get `__2`, `__3` suffixes.
-- `file://` URLs shoot self-contained local pages (direction HTML); the target folder is named after the
-  last two path segments (`a-index.html`).
+- `file://` URLs shoot self-contained local pages (direction HTML); spaces in the path may be raw or `%20`; the
+  target folder is named after the last two path segments (`a-index.html`). `gates` accepts `file://` too.
+- **Reveal mode** (default for third-party `http(s)` `--url` targets; never for `--base-url` routes, localhost or
+  `file://`; force with `--reveal` / `--no-reveal`): emulates reduced motion, scrolls in 250ms steps to fire
+  scroll-reveal observers, waits for the network (capped), closes covering popups (Escape, hides fixed layers
+  over 40% of the viewport, undoes scroll locks), then forces still-invisible in-flow content to opacity 1. The
+  manifest records `revealed` and warnings. It is for reference analysis only — critique of our own site must
+  see real behaviour.
+- Navigation waits for `DOMContentLoaded`; `load` is awaited separately for up to 15s (`loadTimedOut` in the
+  manifest when it never fires), so slow third-party scripts no longer time out the job.
+- Full-page shots are capped at `--max-height` px (default 15000): taller pages are clipped and the job records
+  `truncated: true` and `pageHeight`. `--viewport-only` shoots just the first screen (`capture: "viewport"`) —
+  useful for scrollytelling/WebGL pages whose full-page shot is mostly empty.
+- `--hide` selectors never apply to `html`, `body` or `main` (broad patterns like `[class*=cookie]` would
+  otherwise match `<body class="cookie-…">` and blank the shot).
 - External sites: navigation errors, timeouts, HTTP errors and captcha/bot walls are recorded in
   `manifest.json` (`status: ok | http-error | blocked | timeout | error`) instead of crashing.
   A partial screenshot is still saved when the page rendered. Exit code is 0 unless `--strict`.
@@ -132,20 +145,35 @@ npm run tokens:use   -- /abs/projects/x/directions/b/index.html  # port an appro
 A `.html`/`.htm` argument must contain exactly one `<style id="tokens">` element; its contents are validated
 and written to `tokens.css` unchanged (with a one-line source comment).
 
-### Token lint
+### Token lint, token verify, composition check
 
 ```bash
 npm run lint:tokens                        # whole project → exit 1 with file:line:col per violation
-npm run lint:tokens -- app/shop components # only these paths
-npm run test:scripts                       # quick tests for lint:tokens and tokens:check/use (fixtures in scripts/__fixtures__)
+npm run lint:tokens -- app/shop components ../directions/a/index.html   # only these paths / files
+npm run tokens:verify -- /abs/projects/x/directions/b/index.html        # exit 1 if tokens.css ≠ approved tokens
+npm run check:composition -- --base-url http://localhost:4400          # needs a running server; routes from qa/shoot.config.json
+npm run test:scripts                       # quick tests for all three + tokens:check/use (fixtures in scripts/__fixtures__)
 ```
 
-Fails on hard-coded colors (hex, `rgb()`/`hsl()`/`oklch()`…, named colors) in color-bearing properties
-(`color`, `background*`, `border*`, `outline*`, `fill`, `stroke`, `*-shadow`, local `--custom` props…) and on font
-sizes with a unit in `font-size`/`font`, in `*.scss`/`*.module.scss` and in inline `style={{…}}` of `*.tsx`.
-Allowed: `0`, `inherit`, `initial`, `unset`, `currentColor`, `transparent`, `none`, `var(--…)`, SCSS variables.
-Skipped: `node_modules`, `.next`, `styles/tokens/` and fixture folders (`__fixtures__`, `/__fixtures`) — unless
-you pass such a folder explicitly.
+`lint:tokens` fails on hard-coded colors (hex, `rgb()`/`hsl()`/`oklch()`/`color()`…, named colors) and font sizes:
+- `*.scss`, `*.css` (incl. modules): declarations in color-bearing properties (`color`, `background*`, `border*`,
+  `outline*`, `fill`, `stroke`, `*-shadow`, `filter`/`backdrop-filter`, `stop-color`, `flood-color`, `lighting-color`,
+  `-webkit-text-fill-color`, `-webkit-text-stroke(-color)`, `caret-`/`accent-color`…), local `--custom` props, SCSS
+  `$variables` and maps; font sizes with a unit in `font-size`/`font`, also through a local `--x`/`$x` that holds a length.
+- `*.tsx`: every style object entry (`{ color: '#333' }`, inline or declared elsewhere) and JSX attributes
+  `fill=`, `stroke=`, `color=`, `stopColor=`, `floodColor=`, `fontSize=`.
+- `*.html`: `<style>` blocks except `<style id="tokens">`, inline `style="…"`, SVG color attributes.
+
+Allowed: `0`, `inherit`, `initial`, `unset`, `currentColor`, `transparent`, `none`, `var(--…)`, `url(…)`.
+Skipped: `node_modules`, `.next`, `styles/tokens/`, `qa/output` and fixture folders (`__fixtures__`, `/__fixtures`) —
+unless you pass such a folder explicitly.
+
+`tokens:verify <direction.html | tokens.css>` compares the approved token source with `styles/tokens/tokens.css`
+(comments and whitespace ignored) and lists every changed, removed or added token and `@import` difference.
+
+`check:composition` opens each page at 1440px and fails when one `data-composition` value appears more than
+`--max` (default 2) times on a page, or when a `[data-section]` has no `data-composition`. Also accepts `--url`
+(incl. `file://` pages) and `--routes`; `--out report.json` writes the result.
 
 ## App states
 
@@ -165,6 +193,7 @@ styles/                 tokens/ (tokens.css, FORMAT.md, examples/), _mixins.scss
 qa/                     shoot.ts, gates.ts, *.config.json, lib/, tests/
 scripts/tokens.ts       token check/use (css or direction html)
 scripts/lint-tokens.ts  hard-coded color / font-size lint
+qa/composition.ts       repeated-composition check on rendered pages
 ```
 
 Rules: no Tailwind; no hard-coded colors or font sizes outside token files (`npm run lint:tokens`) (the `/__fixtures/bad`

@@ -17,14 +17,15 @@ rsync -a --exclude node_modules --exclude .next --exclude 'qa/output' --exclude 
 cd projects/<slug>/site && npm ci && npm run build
 git init -q && git add -A && git commit -qm "scaffold from studio-starter"   # repo riêng của site (projects/ không vào repo studio)
 ```
-Build MUST thành công **trước khi thêm trang nào**. Lỗi → sửa môi trường, không đi tiếp. Ghi phiên bản starter (`version` trong `package.json`) vào ledger.
+Build MUST thành công **trước khi thêm trang nào**. Lỗi → sửa môi trường, không đi tiếp. Ghi phiên bản starter (`version` trong `package.json`) vào ledger (dòng "Phiên bản starter kit"). Trang cần build lấy từ cột "Trong phạm vi build" của `brief.md`; cập nhật bảng "Trang trong phạm vi build" của ledger khi bắt đầu/xong mỗi trang.
 
 ## 2. Port token (nguồn duy nhất)
 
 ```
 npm run tokens:use -- <abs>/projects/<slug>/directions/<duyệt>/index.html
+npm run tokens:verify -- <abs>/projects/<slug>/directions/<duyệt>/index.html   # MUST exit 0
 ```
-Lệnh trích `<style id="tokens">` nguyên vẹn vào `styles/tokens/tokens.css`. MUST NOT sửa giá trị token. Nếu một vấn đề (ví dụ contrast) chỉ sửa được bằng cách đổi token → ghi vào "Xung đột với quyết định đã duyệt" trong ledger, báo người dùng kèm phương án, chờ. Token `--x-*` của direction được giữ.
+Lệnh trích `<style id="tokens">` nguyên vẹn vào `styles/tokens/tokens.css`; `tokens:verify` xác nhận file khớp token đã duyệt (bỏ qua comment/khoảng trắng) và được chạy lại ở đầu mỗi vòng Critique — khác biệt không có trong bảng Xung đột của ledger làm vòng đó trượt. MUST NOT sửa giá trị token. Nếu một vấn đề (ví dụ contrast) chỉ sửa được bằng cách đổi token → ghi vào "Xung đột với quyết định đã duyệt" trong ledger, báo người dùng kèm phương án, chờ. Token `--x-*` của direction được giữ.
 
 Component chỉ dùng `var(--…)` và mixin trong `styles/_mixins.scss`. Không màu, không cỡ chữ viết cứng. Kiểm tra: `npm run lint:tokens` MUST exit 0 (báo `file:line:col` khi vi phạm).
 
@@ -32,9 +33,9 @@ Component chỉ dùng `var(--…)` và mixin trong `styles/_mixins.scss`. Không
 
 - **Copy và ảnh** lấy từ `content.md`; placeholder bằng chứng giữ nguyên chữ "Cần … từ khách". Ảnh theo image plan: chưa có ảnh → khung placeholder có art direction như direction (tỉ lệ, tông, mô tả). MUST NOT dùng ảnh trong `research/shots/`.
 - **Bám direction**: hero và section đầu tiên của trang chính MUST giữ bố cục, typography và palette của direction đã duyệt — mở ảnh direction và so trực tiếp. Mọi khác biệt có chủ ý (ví dụ chuyển từ hero 2 cột sang 1 cột ở 768 vì nội dung dài hơn) MUST ghi vào ledger mục "Khác biệt có chủ ý so với direction" kèm lý do. Không ghi = lỗi bám direction ở Critique.
-- **Composition theo nội dung**: mỗi section chọn bố cục theo mục đích và nội dung của nó (bước tuần tự → timeline/đánh số; so sánh → bảng; một ý lớn → full-bleed; FAQ → accordion…). Gắn `data-section="<tên>"` và `data-composition="<loại>"` (ví dụ `split-media`, `card-grid-3`, `steps`, `table`, `accordion`, `full-bleed`, `list`) lên mỗi section. Cùng một `data-composition` MUST NOT xuất hiện quá **2 lần** trên một trang. Kiểm tra:
+- **Composition theo nội dung**: mỗi section chọn bố cục theo mục đích và nội dung của nó (bước tuần tự → timeline/đánh số; so sánh → bảng; một ý lớn → full-bleed; FAQ → accordion…). Gắn `data-section="<tên>"` và `data-composition="<loại>"` (ví dụ `split-media`, `card-grid-3`, `steps`, `table`, `accordion`, `full-bleed`, `list`) lên mỗi section. Cùng một `data-composition` MUST NOT xuất hiện quá **2 lần** trên một trang. Kiểm tra trên trang đã render (đếm cả section sinh từ `map`/component dùng lại), với server đang chạy (mục 5):
   ```
-  grep -ho 'data-composition="[^"]*"' app/<route>/*.tsx components/**/*.tsx | sort | uniq -c
+  npm run check:composition -- --base-url http://localhost:44NN --routes <route>   # exit 1: lặp > 2 lần hoặc section thiếu data-composition
   ```
 - **Component**: tách component dùng lại khi cùng một UI xuất hiện ≥2 lần; dùng Radix wrapper có sẵn trong `components/ui/` cho dialog, menu, tabs, popover, select; style bằng SCSS module.
 - **Responsive**: thiết kế chủ đích ở 375, 768, 1440 (không chỉ co lại); không tràn ngang; vùng chạm ≥ 44px trên mobile.
@@ -54,10 +55,12 @@ Cập nhật `qa/shoot.config.json` và `qa/gates.config.json` cho các trang th
 ## 5. Kiểm tra trước khi chuyển sang Critique
 
 ```
+npm run tokens:verify -- <abs>/projects/<slug>/directions/<duyệt>/index.html
 npm run lint:tokens && npm run typecheck && npm run build
 STUDIO_QA_ROUTES=1 node node_modules/next/dist/bin/next start -p 44NN   # nền; không dùng `npx next start`
+npm run check:composition -- --base-url http://localhost:44NN --routes <route>
 ```
-Mở nhanh từng route và trạng thái (curl hoặc `npm run shoot -- --out $TMPDIR/smoke`) để chắc mọi route trả 200 và `data-state` đúng. Tắt server sau khi xong. Build lỗi hoặc lint lỗi → sửa, không chuyển bước.
+Mở nhanh từng route và trạng thái (curl hoặc `npm run shoot -- --out $TMPDIR/smoke`) để chắc mọi route trả 200 và `data-state` đúng. Tắt server sau khi xong. Bất kỳ lệnh nào lỗi → sửa, không chuyển bước.
 
 ## 6. Bàn giao (khi trang cuối đã qua Critique và Gate C đã duyệt)
 

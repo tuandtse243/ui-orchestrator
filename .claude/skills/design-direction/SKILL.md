@@ -27,15 +27,16 @@ Một file HTML **tự chứa** (CSS/JS inline; chỉ được tải web font t�
 - **Font, màu, motion thật**. Motion có `@media (prefers-reduced-motion: reduce)` tắt animation trang trí, nội dung vẫn hiện đủ.
 - **Ảnh**: không dùng ảnh stock ngẫu nhiên, MUST NOT dùng bất kỳ ảnh nào trong `research/shots/` hay ảnh chụp site cũ ở `input/current-site/` (ảnh chụp chỉ để phân tích). Dùng **placeholder có art direction**: khung đúng `aspect-ratio`, nền/tông theo palette, chú thích hiển thị: mục đích, tỉ lệ, crop, tông, mô tả ảnh cần có (ví dụ "4:5 · crop ngang vai · ánh sáng tự nhiên ấm · lễ tân đang gọi điện cho bệnh nhân"). Minh họa vector tự vẽ (SVG inline) được phép khi có lý do.
 - Phần tử tương tác có hover và focus nhìn thấy được; layout không tràn ngang ở 375px.
-- Mỗi section có `data-section="<tên>"`.
+- Mỗi section có `data-section="<tên>"` và `data-composition="<loại>"` (như design-build).
 
 Kiểm tra mỗi file (Bash, `dangerouslyDisableSandbox: true` cho Chromium):
 ```
 npm --prefix studio-starter run tokens:check -- <abs>/projects/<slug>/directions/<x>/index.html
+npm --prefix studio-starter run lint:tokens -- <abs>/projects/<slug>/directions/<x>/index.html
 npm --prefix studio-starter run gates -- --only contrast,overflow --allow-partial \
   --url file://<abs>/projects/<slug>/directions/<x>/index.html --out <abs>/projects/<slug>/directions/<x>/gates.json
 ```
-Token lỗi hoặc gate trượt → sửa trước khi trình. (Contrast trượt ở đây là lúc rẻ nhất để sửa palette.)
+Token lỗi, `lint:tokens` báo giá trị viết cứng ngoài `<style id="tokens">` (trong `<style>` khác, `style="…"` hay thuộc tính SVG `fill`/`stroke`), hoặc gate trượt → sửa trước khi trình. (Contrast trượt ở đây là lúc rẻ nhất để sửa palette.) Màu cần thêm → thêm token `--x-…` vào khối tokens.
 
 ## 3. `directions/<x>/direction.md` (nội bộ, nguồn cho Gate B)
 
@@ -44,14 +45,19 @@ Mục: **Tên**, **Biện luận** (3–5 câu), **Cảm xúc mục tiêu**, **�
 ## 4. Chụp và trang so sánh
 
 ```
-npm --prefix studio-starter run shoot -- --url file://<abs>/directions/a/index.html --url file://<abs>/directions/b/index.html \
-  --url file://<abs>/directions/c/index.html --viewports 1440,375 --out <abs>/projects/<slug>/directions/shots
+P=<abs>/projects/<slug>/directions
+npm --prefix studio-starter run shoot -- --url file://$P/a/index.html --url file://$P/b/index.html \
+  --url file://$P/c/index.html --viewports 1440,375 --out $P/shots
 ```
 Ảnh nằm ở `directions/shots/<x>-index.html/{1440,375}/full.png` (+ `section-*.png`). Kiểm tra `manifest.json` đều `ok` và mở xem từng ảnh: font đã tải, không vỡ layout.
 
 `directions/compare.html` — trang tự chứa đặt **3 direction cạnh nhau**: mỗi cột một direction (tên, ý tưởng một câu, ảnh desktop 1440 và mobile 375 bằng đường dẫn tương đối `shots/…`, link mở `a/index.html`). Không ghi chú nội bộ, không mã AP/card. Viết bằng ngôn ngữ của khách.
 
-Trước khi trình: xem ba ảnh 1440 cạnh nhau. Nếu hai direction nhìn gần như cùng bố cục và cùng cặp font → làm lại một direction (quay lại mục 1), không trình.
+Trước khi trình, hai lớp kiểm tra trùng:
+1. **Tự kiểm**: xem ba ảnh 1440 cạnh nhau; đối chiếu ma trận trục trong `plan.md`.
+2. **Critic độc lập**: gọi Agent tool `subagent_type: design-critic` ở **chế độ distinctness**. Prompt chỉ gồm đường dẫn tuyệt đối tới 6 ảnh `$P/shots/<x>-index.html/{1440,375}/full.png` (x = a, b, c), tên + giá trị 4 trục của mỗi direction (trích từ `plan.md`, không kèm biện luận), và file output `$P/distinctness.md`.
+
+Một trong hai lớp thấy cặp gần trùng (khác < 2 trục, hoặc cùng bố cục hero + cùng cặp font) → làm lại direction được chỉ ra (quay lại mục 1 cho direction đó), chụp lại, chạy lại critic distinctness. Không trình Gate B khi còn cặp gần trùng.
 
 ## 5. `gate-b.md` (gửi khách)
 

@@ -3,20 +3,25 @@
  *
  *   tsx scripts/lint-tokens.ts [path ...] [--ignore SUBSTR ...]
  *
- * Scans `*.scss` / `*.module.scss` (declarations) and `*.tsx` (inline `style={{ … }}` objects) under the
- * given paths (default: `.`). Prints `file:line:col  message` per violation and exits 1 if any.
+ * Scans, under the given paths (default `.`):
+ *   - `*.scss`, `*.css` (incl. `*.module.*`): declarations, SCSS `$variables` and maps;
+ *   - `*.tsx`: every object-literal style entry (`{ color: '#333' }`, inline or not) and JSX attributes
+ *     (`fill=`, `stroke=`, `color=`, `stopColor=`, `fontSize=` …);
+ *   - `*.html`/`*.htm`: `<style>` blocks other than `<style id="tokens">`, inline `style="…"` and SVG attributes.
+ * Prints `file:line:col  message` per violation and exits 1 if any.
  *
  * Flagged:
  *   - a color literal (hex, rgb()/hsl()/hwb()/lab()/lch()/oklab()/oklch()/color(), CSS named color) in a
- *     color-bearing property (color, background*, border*, outline*, fill, stroke, *shadow, caret/accent/
- *     column-rule/text-decoration color) or in a local custom property;
- *   - a font size written as a number with a unit (px, rem, em, pt, %, vw…) or a bare number (tsx) in
- *     `font-size` / `font` / `fontSize`.
- * Allowed: `0`, `inherit`, `initial`, `unset`, `currentColor`, `transparent`, `none`, `var(--…)`, SCSS
- * variables and anything that only combines those (e.g. `calc(var(--text-lg) * 1.2)`).
+ *     color-bearing property (color, background*, border*, outline*, fill, stroke, *shadow, filter, stop/flood/
+ *     lighting-color, -webkit-text-fill/stroke-color, caret/accent/column-rule/text-decoration color…), in a local
+ *     custom property or in an SCSS variable/map;
+ *   - a font size with a unit (px, rem, em, pt, %, vw…) or a bare number (tsx/attributes) in `font-size`/`font`,
+ *     directly or through a local custom property / SCSS variable that holds such a length.
+ * Allowed: `0`, `inherit`, `initial`, `unset`, `currentColor`, `transparent`, `none`, `var(--…)` of tokens,
+ * `url(…)` (image refs, `url(#gradient)`), and anything combining those (e.g. `calc(var(--text-lg) * 1.2)`).
  *
- * Skipped by default: node_modules, .next, styles/tokens/ (the token source), and test fixture folders
- * (`__fixtures__`, `__fixtures`, `%5F%5Ffixtures`) whose raw values are intentional.
+ * Skipped by default: node_modules, .next, styles/tokens/ (the token source), qa/output and test fixture folders
+ * (`__fixtures__`, `__fixtures`, `%5F%5Ffixtures`) — unless such a folder or file is passed explicitly.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
@@ -58,29 +63,60 @@ const NAMED_COLORS = new Set(
   ).split(' '),
 );
 
-const COLOR_PROP =
-  /^(color|background(-color|-image)?|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?|outline(-color)?|fill|stroke|box-shadow|text-shadow|caret-color|accent-color|column-rule(-color)?|text-decoration(-color)?|text-emphasis(-color)?|scrollbar-color|--[\w-]+)$/i;
+const COLOR_PROP = new RegExp(
+  '^(' +
+    [
+      'color',
+      'background(-color|-image)?',
+      'border(-(top|right|bottom|left|block|inline)(-(start|end))?)?(-color)?',
+      'outline(-color)?',
+      'fill',
+      'stroke',
+      'box-shadow',
+      'text-shadow',
+      '(backdrop-)?filter',
+      'stop-color',
+      'flood-color',
+      'lighting-color',
+      '-webkit-text-fill-color',
+      '-webkit-text-stroke(-color)?',
+      'caret-color',
+      'accent-color',
+      'column-rule(-color)?',
+      'text-decoration(-color)?',
+      'text-emphasis(-color)?',
+      'scrollbar-color',
+      '--[\\w-]+', // local custom property
+      '\\$[\\w-]+', // SCSS variable / map
+    ].join('|') +
+    ')$',
+  'i',
+);
 const FONT_SIZE_PROP = /^(font-size|font)$/i;
-const COLOR_FN = /\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i;
+const COLOR_FN = /(^|[^\w-])(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i;
 const HEX = /#[0-9a-f]{3,8}\b/i;
 const LENGTH = /(^|[\s(,/])-?\d*\.?\d+(px|rem|em|pt|pc|%|vw|vh|vmin|vmax|ch|ex|cm|mm|in|q)\b/i;
 
-/** Remove `var(--x)` names, SCSS `$vars`, interpolation and quoted strings so they are never matched. */
+/** Local variables that hold a font-size-like length: `--x-size: 18px`, `$fs: 1.2rem` (name → where). */
+export type LengthVars = Map<string, string>;
+
+/** Remove `url(…)`, quoted strings, interpolation, `var(--x)` names and `$vars` so they are never matched. */
 function neutralize(value: string): string {
   return value
+    .replace(/url\([^)]*\)/gi, ' ')
     .replace(/(['"])(?:\\.|(?!\1).)*\1/g, ' ')
     .replace(/#\{[^}]*\}/g, ' ')
     .replace(/--[\w-]+/g, ' ')
     .replace(/\$[\w-]+/g, ' ');
 }
 
-export function checkValue(prop: string, rawValue: string, numericIsSize = false): string | null {
+export function checkValue(prop: string, rawValue: string, numericIsSize = false, lengthVars?: LengthVars): string | null {
   const value = neutralize(rawValue);
   if (COLOR_PROP.test(prop)) {
     const hex = value.match(HEX);
     if (hex) return `hard-coded color ${hex[0]} in \`${prop}\` — use a --color-* token`;
     const fn = value.match(COLOR_FN);
-    if (fn) return `hard-coded color ${fn[1]}() in \`${prop}\` — use a --color-* token`;
+    if (fn) return `hard-coded color ${fn[2]}() in \`${prop}\` — use a --color-* token`;
     for (const word of value.toLowerCase().match(/[a-z]+/g) ?? []) {
       if (NAMED_COLORS.has(word)) return `hard-coded color "${word}" in \`${prop}\` — use a --color-* token`;
     }
@@ -90,6 +126,10 @@ export function checkValue(prop: string, rawValue: string, numericIsSize = false
     if (len) return `hard-coded font size "${len[0].trim()}" in \`${prop}\` — use a --text-* token`;
     if (numericIsSize && /^\s*-?\d*\.?\d+\s*$/.test(value) && Number(value) !== 0) {
       return `hard-coded font size ${value.trim()} in \`${prop}\` — use a --text-* token`;
+    }
+    for (const ref of rawValue.match(/--[\w-]+|\$[\w-]+/g) ?? []) {
+      const def = lengthVars?.get(ref);
+      if (def) return `font size via local ${ref} (= ${def}) in \`${prop}\` — use a --text-* token`;
     }
   }
   return null;
@@ -109,38 +149,98 @@ function stripComments(text: string, lineComments: boolean): string {
   return out;
 }
 
-export function lintScss(file: string, text: string): Violation[] {
-  const src = stripComments(text, true);
+// A declaration is `prop: value` ending in `;` or `}` with no `{` inside (so `a:hover {` never matches).
+// SCSS maps `$m: (a: #f00, b: #0f0);` are one declaration whose value is the whole map.
+const DECL = /(^|[;{}\s(,])(--[\w-]+|\$[\w-]+|-?[a-zA-Z][\w-]*)\s*:\s*([^;{}]+?)\s*(?=[;}]|$)/g;
+
+/** Collect local custom properties / SCSS variables whose value is a plain length (candidate font sizes). */
+export function collectLengthVars(src: string, into: LengthVars = new Map()): LengthVars {
+  for (const m of src.matchAll(DECL)) {
+    const [, , name, value] = m;
+    if (!/^(--|\$)/.test(name)) continue;
+    if (LENGTH.test(neutralize(value))) into.set(name, value.trim());
+  }
+  return into;
+}
+
+/** Lint CSS/SCSS `text` (a slice of `full` starting at `offset`, for line numbers). */
+export function lintCss(
+  file: string,
+  text: string,
+  opts: { scss?: boolean; offset?: number; full?: string; lengthVars?: LengthVars } = {},
+): Violation[] {
+  const { offset = 0, full = text } = opts;
+  const src = stripComments(text, opts.scss ?? true);
+  const lengthVars = opts.lengthVars ?? collectLengthVars(src);
   const out: Violation[] = [];
-  // A declaration is `prop: value` ending in `;` or `}` with no `{` inside (so `a:hover {` never matches).
-  const decl = /(^|[;{}\s])(--[\w-]+|[a-zA-Z-]+)\s*:\s*([^;{}]+?)\s*(?=[;}])/g;
-  for (const m of src.matchAll(decl)) {
+  for (const m of src.matchAll(DECL)) {
     const [, pre, prop, value] = m;
-    const msg = checkValue(prop, value);
+    const msg = checkValue(prop, value, false, lengthVars);
     if (!msg) continue;
-    const at = (m.index ?? 0) + pre.length;
-    out.push({ file, ...lineCol(text, at), message: msg });
+    out.push({ file, ...lineCol(full, offset + (m.index ?? 0) + pre.length), message: msg });
   }
   return out;
 }
 
-const kebab = (s: string) => s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+/** Back-compat alias. */
+export const lintScss = (file: string, text: string) => lintCss(file, text, { scss: true });
+
+const kebab = (s: string) => (s.startsWith('--') ? s : s.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`));
+const ALLOWED_ATTR = /^(none|currentcolor|transparent|inherit|url\(.*\))$/i;
+const SVG_ATTRS = 'fill|stroke|color|stop-?[cC]olor|flood-?[cC]olor|lighting-?[cC]olor|font-?[sS]ize';
+
+function lintAttributes(file: string, src: string, full: string, offset: number, label: string): Violation[] {
+  const out: Violation[] = [];
+  const re = new RegExp(`(\\s)(${SVG_ATTRS})\\s*=\\s*(?:\\{\\s*)?(?:(["'\`])([^"'\`]*)\\3|(-?\\d*\\.?\\d+)(?=\\s*\\}))`, 'g');
+  for (const m of src.matchAll(re)) {
+    const prop = kebab(m[2]);
+    const value = (m[4] ?? m[5] ?? '').trim();
+    if (!value || ALLOWED_ATTR.test(value) || value.includes('var(--')) continue;
+    const msg = checkValue(prop, value, true);
+    if (!msg) continue;
+    out.push({ file, ...lineCol(full, offset + (m.index ?? 0) + m[1].length), message: `${label}: ${msg}` });
+  }
+  return out;
+}
 
 export function lintTsx(file: string, text: string): Violation[] {
   const src = stripComments(text, true);
   const out: Violation[] = [];
-  for (const block of src.matchAll(/style=\{\{([\s\S]*?)\}\}/g)) {
-    const base = (block.index ?? 0) + 'style={{'.length;
-    for (const m of block[1].matchAll(/(['"]?)([\w-]+)\1\s*:\s*([^,]+?)\s*(?=,|$)/g)) {
-      const prop = kebab(m[2]);
-      const value = m[3].replace(/^[`'"]|[`'"]$/g, '').replace(/\$\{[^}]*\}/g, ' ');
-      const msg = checkValue(prop, value, true);
-      if (!msg) continue;
-      out.push({ file, ...lineCol(text, base + (m.index ?? 0)), message: `inline style: ${msg}` });
-    }
+  // Every object-literal entry `key: 'literal'` / `key: 123` whose key is a color or font-size property —
+  // catches inline `style={{…}}` and style objects declared elsewhere (`const s = { color: '#333' }`).
+  const entry = /([{,]\s*)(['"]?)(--[\w-]+|[a-zA-Z]+)\2\s*:\s*(`[^`$]*`|'[^']*'|"[^"]*"|-?\d*\.?\d+)(?=\s*[,}\n])/g;
+  for (const m of src.matchAll(entry)) {
+    const prop = kebab(m[3]);
+    if (!COLOR_PROP.test(prop) && !FONT_SIZE_PROP.test(prop)) continue;
+    const value = m[4].replace(/^[`'"]|[`'"]$/g, '');
+    const msg = checkValue(prop, value, true);
+    if (!msg) continue;
+    out.push({ file, ...lineCol(text, (m.index ?? 0) + m[1].length), message: `style object: ${msg}` });
   }
-  return out;
+  out.push(...lintAttributes(file, src, text, 0, 'JSX attribute'));
+  return out.sort((a, b) => a.line - b.line || a.col - b.col);
 }
+
+export function lintHtml(file: string, text: string): Violation[] {
+  const src = text.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
+  const out: Violation[] = [];
+  for (const m of src.matchAll(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi)) {
+    if (/(?:^|\s)id\s*=\s*(["']?)tokens\1(?=[\s/>]|$)/i.test(m[1])) continue; // the token source itself
+    const offset = (m.index ?? 0) + m[0].indexOf('>') + 1;
+    out.push(...lintCss(file, m[2], { scss: false, offset, full: text }));
+  }
+  for (const m of src.matchAll(/(\s)style\s*=\s*(["'])([\s\S]*?)\2/gi)) {
+    const offset = (m.index ?? 0) + m[0].indexOf(m[2]) + 1;
+    out.push(
+      ...lintCss(file, m[3], { scss: false, offset, full: text }).map((v) => ({ ...v, message: `inline style: ${v.message}` })),
+    );
+  }
+  const tags = src.replace(/<(style|script)\b[\s\S]*?<\/\1>/gi, (m) => m.replace(/[^\n]/g, ' '));
+  out.push(...lintAttributes(file, tags, text, 0, 'attribute'));
+  return out.sort((a, b) => a.line - b.line || a.col - b.col);
+}
+
+const LINTED = /\.(scss|css|tsx|html?)$/i;
 
 function walk(path: string, ignores: string[], files: string[], root: string) {
   // Ignores apply below the path given on the command line, so `lint:tokens <fixture dir>` still lints it.
@@ -149,7 +249,7 @@ function walk(path: string, ignores: string[], files: string[], root: string) {
   const st = statSync(path);
   if (st.isDirectory()) {
     for (const e of readdirSync(path)) walk(join(path, e), ignores, files, root);
-  } else if (/\.(scss|tsx)$/.test(path)) {
+  } else if (LINTED.test(path)) {
     files.push(path);
   }
 }
@@ -162,10 +262,16 @@ export function lintPaths(paths: string[], extraIgnores: string[] = []): Violati
     if (statSync(p).isFile()) files.push(p);
     else walk(p, ignores, files, resolve(p));
   }
+  // Length variables are collected across all stylesheets first: `--x-size` may be defined in one file and used
+  // as a font size in another.
+  const texts = new Map(files.map((f) => [f, readFileSync(f, 'utf8')]));
+  const lengthVars: LengthVars = new Map();
+  for (const [f, t] of texts) if (/\.(s?css)$/i.test(f)) collectLengthVars(stripComments(t, /\.scss$/i.test(f)), lengthVars);
   const out: Violation[] = [];
-  for (const f of files) {
-    const text = readFileSync(f, 'utf8');
-    out.push(...(f.endsWith('.tsx') ? lintTsx(f, text) : lintScss(f, text)));
+  for (const [f, text] of texts) {
+    if (/\.tsx$/i.test(f)) out.push(...lintTsx(f, text));
+    else if (/\.html?$/i.test(f)) out.push(...lintHtml(f, text));
+    else out.push(...lintCss(f, text, { scss: /\.scss$/i.test(f), lengthVars }));
   }
   return out;
 }
