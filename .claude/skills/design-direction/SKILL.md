@@ -27,13 +27,13 @@ Một file HTML **tự chứa** (CSS/JS inline; chỉ được tải web font t�
 - **Font, màu, motion thật**. Motion có `@media (prefers-reduced-motion: reduce)` tắt animation trang trí, nội dung vẫn hiện đủ.
 - **Ảnh**: không dùng ảnh stock ngẫu nhiên, MUST NOT dùng bất kỳ ảnh nào trong `research/shots/` hay ảnh chụp site cũ ở `input/current-site/` (ảnh chụp chỉ để phân tích). Dùng **placeholder có art direction**: khung đúng `aspect-ratio`, nền/tông theo palette, chú thích hiển thị: mục đích, tỉ lệ, crop, tông, mô tả ảnh cần có (ví dụ "4:5 · crop ngang vai · ánh sáng tự nhiên ấm · lễ tân đang gọi điện cho bệnh nhân"). Minh họa vector tự vẽ (SVG inline) được phép khi có lý do.
 - Phần tử tương tác có hover và focus nhìn thấy được; layout không tràn ngang ở 375px.
-- Mỗi section có `data-section="<tên>"` và `data-composition="<loại>"` (như design-build).
+- Mỗi section có `data-section="<tên>"` và `data-composition="<loại>"` (như design-build). CTA chính của hero có `data-primary-cta` (gate `layout` kiểm nó nằm trong màn hình đầu ở 1440 và 375); ảnh/nền tràn mép có chủ đích có `data-bleed`. Chữ và nội dung khác giữ lề ≥ 12px ở 375.
 
 Kiểm tra mỗi file (Bash, `dangerouslyDisableSandbox: true` cho Chromium):
 ```
 npm --prefix studio-starter run tokens:check -- <abs>/projects/<slug>/directions/<x>/index.html
 npm --prefix studio-starter run lint:tokens -- <abs>/projects/<slug>/directions/<x>/index.html
-npm --prefix studio-starter run gates -- --only contrast,overflow --allow-partial \
+npm --prefix studio-starter run gates -- --only contrast,overflow,layout --allow-partial \
   --url file://<abs>/projects/<slug>/directions/<x>/index.html --out <abs>/projects/<slug>/directions/<x>/gates.json
 ```
 Token lỗi, `lint:tokens` báo giá trị viết cứng ngoài `<style id="tokens">` (trong `<style>` khác, `style="…"` hay thuộc tính SVG `fill`/`stroke`), hoặc gate trượt → sửa trước khi trình. (Contrast trượt ở đây là lúc rẻ nhất để sửa palette.) Màu cần thêm → thêm token `--x-…` vào khối tokens.
@@ -47,9 +47,9 @@ Mục: **Tên**, **Biện luận** (3–5 câu), **Cảm xúc mục tiêu**, **�
 ```
 P=<abs>/projects/<slug>/directions
 npm --prefix studio-starter run shoot -- --url file://$P/a/index.html --url file://$P/b/index.html \
-  --url file://$P/c/index.html --viewports 1440,375 --out $P/shots
+  --url file://$P/c/index.html --viewports 1440,375 --sections '[data-section]' --first-screen --out $P/shots
 ```
-Ảnh nằm ở `directions/shots/<x>-index.html/{1440,375}/full.png` (+ `section-*.png`). Kiểm tra `manifest.json` đều `ok` và mở xem từng ảnh: font đã tải, không vỡ layout.
+Ảnh nằm ở `directions/shots/<x>-index.html/{1440,375}/full.png`, `viewport.png` (màn hình đầu) và `section-<data-section>.png` cho mỗi section. Kiểm tra `manifest.json` đều `ok`, `sectionsFound` > 0 và không có `issues` (thiếu section → direction chưa gắn `data-section`, sửa rồi chụp lại); mở xem từng ảnh: font đã tải, không vỡ layout.
 
 `directions/compare.html` — trang tự chứa đặt **3 direction cạnh nhau**: mỗi cột một direction (tên, ý tưởng một câu, ảnh desktop 1440 và mobile 375 bằng đường dẫn tương đối `shots/…`, link mở `a/index.html`). Không ghi chú nội bộ, không mã AP/card. Viết bằng ngôn ngữ của khách.
 

@@ -22,23 +22,24 @@ description: Bước Critique của /design — mỗi vòng chụp ảnh có h�
 npm run tokens:verify -- $D
 npm run lint:tokens && npm run build
 STUDIO_QA_ROUTES=1 node node_modules/next/dist/bin/next start -p 44NN        # nền
-npm run check:composition -- --base-url http://localhost:44NN --routes <route> --out $Q/iter-NN/composition.json
 npm run shoot -- --iter NN --qa-dir $Q --base-url http://localhost:44NN --routes <route>[,<route>?state=…] --strict
+npm run check:composition -- --base-url http://localhost:44NN --routes <route> --out $Q/iter-NN/composition.json
+cp styles/tokens/tokens.css $Q/iter-NN/approved-tokens.css   # đã khớp token duyệt (tokens:verify) → input cho critic
 npm run gates -- --base-url http://localhost:44NN --routes <route>[,…] --out $Q/iter-NN/gates.json
 ```
 - **`tokens:verify` khác** (token đã duyệt bị đổi): nếu khác biệt **không** có trong bảng "Xung đột với quyết định đã duyệt" của ledger với trạng thái người dùng đã đồng ý → **vòng trượt** ngay: ghi vào `$Q/report.md`, khôi phục token bằng `npm run tokens:use -- $D` (hoặc báo người dùng nếu thay đổi là cố ý), không chụp, không gọi critic.
 - `lint:tokens` lỗi là lỗi build (giá trị viết cứng) — sửa trước khi chụp.
 - `check:composition` fail (cùng composition > 2 lần, hoặc section thiếu `data-composition`) → issue mức trung bình, tiêu chí `composition`, đưa thẳng vào `triage.md` với bằng chứng là `composition.json` + ảnh section.
-- `shoot --iter` từ chối ghi đè iter đã có (exit 2) — đúng ý: ảnh vòng trước MUST được giữ.
-- Gates chạy **đủ** (axe, contrast, focus-visible, overflow, reduced-motion, Lighthouse). MUST NOT dùng `--only`, `--no-lighthouse`, `--allow-partial`; MUST NOT nới `budget`, `failImpacts`, thêm `axe.exclude` hay bớt route của trang để qua gate.
-- Tắt server sau khi chụp + gate xong.
+- `shoot --iter` từ chối ghi đè iter đã có (exit 2) — đúng ý: ảnh vòng trước MUST được giữ. Vì vậy shoot chạy trước, các file khác của vòng (`composition.json`, `approved-tokens.css`, `gates.json`) ghi vào sau.
+- Gates chạy **đủ** (axe, contrast, focus-visible, overflow, reduced-motion, layout, Lighthouse). MUST NOT dùng `--only`, `--no-lighthouse`, `--allow-partial`; MUST NOT nới `budget`, `failImpacts`, `layout.minGutter`, thêm `axe.exclude`, gắn `data-bleed` cho nội dung không thật sự tràn mép, hay bớt route của trang để qua gate. Gate `layout` cần CTA chính của trang có `data-primary-cta` (thiếu → báo build bổ sung).
+- Tắt server sau khi chụp + gate xong: `kill $(lsof -tiTCP:44NN -sTCP:LISTEN)` (Bash `dangerouslyDisableSandbox: true`; tiến trình đổi tên thành `next-server` nên `pkill -f "next start"` có thể không bắt được).
 
 ## 2. Gọi critic (context độc lập)
 
 Gọi Agent tool `subagent_type: design-critic`. Prompt **chỉ** chứa đường dẫn tuyệt đối tới:
 1. `$Q/iter-NN/` (ảnh + `manifest.json`), `$Q/iter-NN/gates.json`, `$Q/iter-NN/composition.json`
 2. `brief.md`
-3. `directions/<duyệt>/direction.md` và thư mục ảnh `directions/shots/<duyệt>-index.html/`
+3. `directions/<duyệt>/direction.md`, thư mục ảnh `directions/shots/<duyệt>-index.html/`, và `$Q/iter-NN/approved-tokens.css`
 4. id profile (từ ledger) + `design-knowledge/rubric-profiles.yaml`
 5. iter vòng trước **của cùng trang** (nếu có); baseline `benchmark/baseline/<brief>/shots/` chỉ khi đang chạy benchmark
 6. `design-knowledge/anti-patterns.md`
@@ -54,6 +55,8 @@ Chỉ được **loại** một issue khi:
 - thiếu một trong các trường bắt buộc: vị trí (trang · section · viewport), ảnh, mức độ, tiêu chí rubric, cách sửa cụ thể (ví dụ "hierarchy chưa tốt" không có vị trí/ảnh); hoặc
 - đường dẫn ảnh không tồn tại trong `$Q/` hay `directions/shots/`.
 Issue bị loại ghi vào mục "Bị loại: thiếu bằng chứng" kèm trường thiếu.
+
+**Kiểm chứng sự thật:** mọi nhận định của issue về palette, font, thang chữ hay token (ví dụ "màu trắng không có trong palette") MUST được đối chiếu với `$Q/iter-NN/approved-tokens.css`. Nhận định sai (ví dụ `#fff` chính là `--color-surface`) → issue được đánh dấu **"bác — sai sự thật"** kèm bằng chứng (dòng token trích nguyên văn) trong `triage.md` và trong `$Q/report.md` mục "Issue bị bác"; không xóa im lặng, không sửa theo issue đó. Phần còn lại của issue (nếu có ý độc lập với nhận định sai) được giữ.
 
 MUST NOT loại hay hạ mức một issue có đủ bằng chứng vì bạn không đồng ý. Issue bạn cho là sai → giữ trong danh sách sửa với nhãn "đang tranh luận" và ghi vào `$Q/report.md` mục "Issue tranh luận" (issue, ảnh, lý do bạn không đồng ý) để **người dùng** quyết định; issue cao đang tranh luận vẫn tính là "còn issue cao" ở mục 4.
 
