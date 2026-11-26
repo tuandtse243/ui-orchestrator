@@ -63,7 +63,8 @@
   document.getElementById('brief').textContent = data.brief;
   // Random X/Y assignment per page open (crypto, not seeded, never stored before the pick).
   const flip = crypto.getRandomValues(new Uint8Array(1))[0] & 1;
-  const order = flip ? [data.sets[1], data.sets[0]] : [data.sets[0], data.sets[1]];
+  const idx = flip ? [1, 0] : [0, 1]; // idx[i] = which data set is shown as X (i=0) / Y (i=1)
+  const order = idx.map((n) => data.sets[n]);
   const names = ['X', 'Y'];
   // Neutral slot names so file paths do not leak the source.
   order.forEach((set, i) => {
@@ -75,23 +76,33 @@
       slot.className = 'slot';
       const key = document.createElement('div'); key.className = 'key'; key.textContent = k; slot.append(key);
       const src = set.images[j];
-      if (src) { const img = new Image(); img.src = src; img.alt = `${names[i]} — ${k}`; img.loading = 'lazy'; slot.append(img); }
-      else { const m = document.createElement('div'); m.className = 'missing'; m.textContent = 'Không có ảnh'; slot.append(m); }
+      { const img = new Image(); img.src = src; img.alt = `${names[i]} — ${k}`; img.loading = 'lazy'; slot.append(img); }
       col.append(slot);
     });
     grid.append(col);
   });
-  document.body.dataset.order = order.map((s) => s.label).join(','); // for automated checks only; not rendered
   let record;
-  document.getElementById('f').addEventListener('submit', (e) => {
+  document.querySelector('#f textarea').addEventListener('input', (ev) => ev.target.setCustomValidity(''));
+  const loadLabels = () => new Promise((ok, fail) => {
+    // Labels live in reveal.js and are only fetched after the pick.
+    const sc = document.createElement('script');
+    sc.src = 'reveal.js?' + Date.now();
+    sc.onload = () => (window.COMPARE_LABELS ? ok(window.COMPARE_LABELS) : fail(new Error('reveal.js empty')));
+    sc.onerror = () => fail(new Error('missing reveal.js'));
+    document.head.append(sc);
+  });
+  document.getElementById('f').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
     const pick = fd.get('pick');
     const reason = String(fd.get('reason') || '').trim();
-    if (!reason) return;
-    const mapping = { X: order[0].label, Y: order[1].label };
-    record = { brief: data.brief, pickedAt: new Date().toISOString(), pick, pickedSource: pick === 'tie' ? 'tie' : mapping[pick], reason, mapping };
+    const ta = e.target.querySelector('textarea');
+    if (!reason) { ta.setCustomValidity('Ghi lý do (không chỉ khoảng trắng).'); ta.reportValidity(); return; }
     e.target.querySelectorAll('input,textarea,button').forEach((el) => (el.disabled = true));
+    let labels;
+    try { labels = await loadLabels(); } catch (err) { document.getElementById('revealText').textContent = String(err); document.getElementById('reveal').style.display = 'block'; return; }
+    const mapping = { X: labels[idx[0]], Y: labels[idx[1]] };
+    record = { brief: data.brief, pickedAt: new Date().toISOString(), pick, pickedSource: pick === 'tie' ? 'tie' : mapping[pick], reason, mapping };
     document.getElementById('revealText').textContent =
       pick === 'tie' ? `Bạn chọn ngang nhau. X = ${mapping.X}, Y = ${mapping.Y}.` : `Bạn chọn ${pick} = ${mapping[pick]}. (X = ${mapping.X}, Y = ${mapping.Y})`;
     document.getElementById('record').textContent = JSON.stringify(record, null, 2);
