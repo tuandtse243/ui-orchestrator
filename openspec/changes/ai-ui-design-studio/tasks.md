@@ -31,7 +31,7 @@
 ## 5. M0 · Spike nguồn research
 
 - [x] 5.1 Thử chụp site gốc từ link của Awwwards, Land-book, Lapa Ninja, Typewolf bằng `shoot.ts`; ghi kết quả từng nguồn vào `design-knowledge/research-sources.md`
-- [ ] 5.2 Thử browser đã đăng nhập (`browser-skill` hoặc Orca) mở và chụp một màn hình Mobbin; ghi kết quả và quy tắc sử dụng vào cùng file
+- [x] 5.2 Thử browser đã đăng nhập (`browser-skill` hoặc Orca) mở và chụp một màn hình Mobbin; ghi kết quả và quy tắc sử dụng vào cùng file
 - [x] 5.3 Thử Are.na API tìm moodboard UI; ghi có dùng hay bỏ vào cùng file
 
 ## 6. M0 · Điểm dừng

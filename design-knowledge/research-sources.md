@@ -56,7 +56,15 @@ Orchestrator đã thử bằng `browser-skill` (`bsk open https://mobbin.com/bro
 
 - **Chưa đăng nhập**: bị chuyển về trang marketing (`/?redirect_to=...`) có link "Log in".
 - Bằng chứng: `design-knowledge/spike-evidence/mobbin-not-logged-in.png`.
-- **Kết quả: tầng 2 chưa kiểm chứng.** Cần người dùng tự đăng nhập Mobbin trong chính browser đó rồi thử lại. Cho tới khi đó, mọi nhu cầu UX pattern cho dashboard/app phải dựa vào tầng 1 (site gốc công khai, docs design system công khai) hoặc reference người dùng đưa.
+- Lần thử 1 (2026-11-26), **chưa đăng nhập**: không vào được thư viện.
+
+Lần thử 2 (2026-11-27), sau khi người dùng đăng nhập trong Chromium của họ:
+
+- `bsk open https://mobbin.com/discover/apps/web/latest --scope mobbin` → vào được trang Discover (Web) ở trạng thái đã đăng nhập. Bằng chứng: `spike-evidence/mobbin-logged-in-discover.png`.
+- Mở app Expensify → xem được màn hình chi tiết (Home, desktop 1512×945) kèm tag flow ("Onboarding", "Creating an…", +8) và trạng thái rỗng ("No recent expenses", "Chart unavailable"). Bằng chứng: `spike-evidence/mobbin-logged-in-app.png`.
+- **Giới hạn gói Free**: banner "Upgrade for full access beyond the 4 latest apps" và "Upgrade for full access to Expensify and 1,000 other apps" — chỉ xem được một phần màn hình của 4 app mới nhất. Không tìm cách vượt giới hạn gói (quy tắc 5).
+- Thao tác: overlay đôi khi che link ("target is not currently actionable") → `bsk sync` rồi bấm lại link ảnh màn hình; không bấm lặp mù.
+- **Kết quả: tầng 2 dùng được, có điều kiện.** Giá trị cao nhất cho dashboard/app UX (trạng thái rỗng, onboarding, bảng, filter) vì tầng 1 yếu ở mảng này. Với gói Free, phạm vi chỉ là vài app mới nhất; muốn chọn app theo nhu cầu brief cần gói Pro — đó là quyết định của người dùng.
 
 ### Quy tắc dùng tầng 2
 
