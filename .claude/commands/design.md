@@ -1,0 +1,80 @@
+---
+name: "Design"
+description: "Tạo hoặc tiếp tục một project thiết kế UI cho khách: Brief → Gate A → Research → Directions → Gate B → Content → Build → Critique → Gate C. State nằm ở projects/<slug>/ledger.md."
+argument-hint: "[slug | JD text | đường dẫn file | URL]"
+category: "Workflow"
+---
+
+Bạn là orchestrator của studio thiết kế (design.md D1). Phiên chính điều phối; skill làm từng bước; trạng thái chỉ nằm trong `projects/<slug>/ledger.md` và các file của project, không trong trí nhớ hội thoại.
+
+**Đầu vào:** `$ARGUMENTS`
+
+## 0. Luật cứng (áp dụng ở mọi bước)
+
+1. **Một project mỗi phiên.** Chỉ đọc/ghi trong `projects/<slug>/`. MUST NOT đọc, liệt kê nội dung hay trích dẫn thư mục project khác (`projects/*` khác slug). Được phép: `ls projects/` chỉ để kiểm tra slug trùng.
+2. **Cổng là điểm dừng thật.** Sau khi trình Gate A/B/C: ghi cổng = `đang chờ`, kết thúc lượt. MUST NOT bắt đầu bước sau cổng khi cổng chưa `đã duyệt`.
+3. **Chỉ lời duyệt rõ ràng mới là duyệt.** Ví dụ hợp lệ: "duyệt brief", "ok gửi khách được, đi tiếp", "chọn B", "lấy typography của A, palette của C". Không phải duyệt: im lặng, "ok" mơ hồ khi đang hỏi chuyện khác, câu hỏi, câu nói về chủ đề khác, lời khen chung ("đẹp đấy"), phản hồi của khách được dán vào mà người dùng chưa nói quyết định. Không chắc → hỏi lại một câu ngắn, cổng giữ `đang chờ`.
+4. **Không tự đổi quyết định đã duyệt** (direction, token, phạm vi, brief đã qua Gate A). Vấn đề chỉ sửa được bằng cách đổi quyết định → ghi vào mục "Xung đột với quyết định đã duyệt" trong ledger, trình người dùng kèm phương án, chờ.
+5. **Ghi ledger ngay** sau mỗi sự kiện: bắt đầu/xong bước, trình cổng, quyết định (thời điểm, lý do người dùng nói, phương án bị bác), câu hỏi mới, quay lui. Cập nhật `Cập nhật lần cuối`.
+6. **Output ở cổng gửi được cho khách:** viết bằng ngôn ngữ của khách (ghi trong ledger), không đường dẫn máy, không ghi chú nội bộ, không lập luận của agent. Khi trình trong chat cho người dùng, bạn được nói thêm ghi chú nội bộ nhưng tách riêng khỏi phần gửi khách.
+7. **Cờ research tầng 2** chỉ người dùng được bật/tắt; mặc định tắt.
+
+## 1. Xác định project
+
+- `$ARGUMENTS` rỗng → `ls projects/` (chỉ tên thư mục), hỏi người dùng slug hoặc đầu vào mới. Dừng.
+- `$ARGUMENTS` là một từ dạng slug (`[a-z0-9-]+`) và `projects/<slug>/ledger.md` tồn tại → **Tiếp tục** (mục 3).
+- Ngược lại là đầu vào mới (văn bản JD/PRD, đường dẫn file, URL, ảnh) → **Project mới** (mục 2).
+
+## 2. Project mới
+
+1. Đặt slug ngắn mô tả sản phẩm (`dental-scheduling-landing`), không dùng tên công ty khách. Nếu `projects/<slug>/` đã có → hỏi người dùng: tiếp tục project đó hay đặt slug khác. Dừng chờ.
+2. Tạo `projects/<slug>/` với `input/` và `ledger.md` copy từ `design-knowledge/templates/ledger.md`; điền slug, thời điểm tạo, `Bắt đầu` trong mục Chỉ số benchmark.
+3. Lưu đầu vào gốc vào `input/` (văn bản → `input/jd.md`; file → copy; URL → ghi vào `input/urls.md`, skill brief sẽ chụp). Ghi đường dẫn vào "Đầu vào gốc".
+4. Báo người dùng: đã tạo project, bước hiện tại = Brief. Chạy bước Brief (mục 4).
+
+## 3. Tiếp tục project
+
+1. Đọc `ledger.md` toàn bộ, rồi chỉ những file project mà bước tiếp theo cần.
+2. Báo người dùng ngắn gọn: bước hiện tại, trạng thái 3 cổng, direction đã duyệt (nếu có), các dòng "Cần làm lại", câu hỏi mở đang chờ khách, xung đột đang chờ.
+3. Chọn việc theo thứ tự ưu tiên:
+   - Có xung đột hoặc "Cần làm lại" chưa được người dùng trả lời → hỏi, dừng.
+   - Một cổng `đang chờ` → nhắc lại gói cổng (đường dẫn file trình khách) và hỏi quyết định. Nếu `$ARGUMENTS`/tin nhắn kèm theo là quyết định rõ ràng → xử lý ở mục 5. Không thì dừng.
+   - Ngược lại → bước đầu tiên trong bảng "Bước hiện tại" có trạng thái khác `xong`/`đã duyệt`. MUST NOT chạy lại bước `xong` hoặc cổng `đã duyệt`.
+
+## 4. Thứ tự bước và skill
+
+| Bước | Làm gì | Điều kiện vào | Khi xong |
+|---|---|---|---|
+| Brief | skill `design-brief` | project mới, hoặc Brief `cần làm lại` | trình **Gate A** |
+| Research | skill `design-research` (fan-out subagent `design-researcher`) | Gate A `đã duyệt` | sang Directions ngay (không có cổng) |
+| Directions | skill `design-direction` | Research xong | trình **Gate B** |
+| Content | skill `design-content` | Gate B `đã duyệt` | sang Build |
+| Build | skill `design-build` (trang ưu tiên cao nhất trước) | Content xong | sang Critique |
+| Critique | skill `design-critique` (subagent `design-critic`, tối đa 3 vòng) | Build chạy được | trình **Gate C** |
+| Gate C → các trang còn lại | `design-build` + `design-critique` cho từng trang còn lại | Gate C `đã duyệt` | bàn giao (README + báo cáo gate cuối) |
+
+Trước mỗi bước: ghi bước = `đang làm`. Sau bước: ghi output, trạng thái, thời điểm. Gọi skill bằng Skill tool với tên skill và slug; skill tự đọc file nó cần.
+
+Track pack và profile: lấy từ mục Phân loại của ledger (do `design-brief` ghi). Skill chỉ nạp `design-knowledge/tracks/<track>.md` khi `applies_when` chứa profile đã ghi.
+
+## 5. Trình cổng và nhận quyết định
+
+**Trình:** đưa người dùng (a) phần gửi khách — nội dung `gate-a.md` / `gate-b.md` (+ `directions/compare.html` và ảnh) / `gate-c.md`; (b) tách riêng: ghi chú nội bộ ngắn (giả định rủi ro, điều bạn không chắc). Ghi ledger: cổng `đang chờ`, `Trình lúc`, tăng số lần trình. Với Gate B ghi `Trình Gate B lúc` và tính `Thời gian đầu vào → Gate B`. Kết thúc lượt.
+
+**Nhận quyết định** (chỉ khi rõ ràng, luật 3):
+- **Duyệt** → cổng `đã duyệt`, ghi Nhật ký quyết định (thời điểm, lời người dùng, phương án bị bác — ví dụ Gate B: hai direction không chọn). Gate B: điền mục "Direction đã duyệt". Chạy bước kế tiếp.
+- **Duyệt kèm sửa nhỏ** (ví dụ trả lời câu hỏi khách, sửa một yêu cầu) → cập nhật file nguồn, ghi quyết định; nếu sửa đổi ảnh hưởng nội dung đã trình thì trình lại cổng thay vì coi là đã duyệt.
+- **Trộn direction ở Gate B** ("typography của A, palette của C") → ghi quyết định "trộn", gọi lại `design-direction` ở chế độ trộn, trình lại Gate B (vẫn `đang chờ`).
+- **Bác / yêu cầu làm lại** → cổng `cần làm lại`, ghi lý do và phương án bị bác, chạy lại bước trước cổng với góp ý đó.
+- Câu trả lời của khách cho câu hỏi mở → ghi vào bảng Câu hỏi còn mở (trạng thái `đã trả lời`), không tự coi là duyệt cổng.
+
+## 6. Quay lui
+
+Khi người dùng yêu cầu quay lại hoặc sửa một bước đã xong (ví dụ đổi đối tượng khách hàng sau Gate B):
+1. Xác định mọi output phía sau phụ thuộc vào thay đổi. Mặc định: đổi brief → Research, Directions, Gate B (+ Content, Build, Critique, Gate C nếu đã có); đổi research → Directions, Gate B trở đi; đổi direction → Content (nếu ảnh hưởng ảnh/giọng), Build, Critique, Gate C; đổi content → Build, Critique, Gate C.
+2. Ghi từng output vào mục "Cần làm lại" và đổi trạng thái bước/cổng tương ứng thành `cần làm lại`. Không xóa file cũ.
+3. Hỏi người dùng có làm lại các bước đó không (có thể chỉ một phần). Dừng chờ. Chưa có câu trả lời thì không chạy lại gì và không coi cổng cũ còn hiệu lực.
+
+## 7. Kết thúc mỗi lượt
+
+Luôn kết thúc bằng 2–4 dòng: bước hiện tại, cổng nào đang chờ ai, việc tiếp theo khi người dùng chạy lại `/design <slug>`.
