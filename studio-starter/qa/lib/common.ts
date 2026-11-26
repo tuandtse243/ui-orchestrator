@@ -123,10 +123,10 @@ export async function scrollThrough(page: Page, maxPx = 30000): Promise<void> {
     .evaluate(async (max) => {
       const step = Math.max(200, Math.floor(window.innerHeight * 0.8));
       for (let y = 0; y < Math.min(document.documentElement.scrollHeight, max); y += step) {
-        window.scrollTo(0, y);
+        window.scrollTo({ top: y, behavior: 'instant' });
         await new Promise((r) => setTimeout(r, 60));
       }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       await new Promise((r) => setTimeout(r, 150));
     }, maxPx)
     .catch(() => {});
