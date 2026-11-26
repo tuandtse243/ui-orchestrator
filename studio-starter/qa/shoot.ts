@@ -20,6 +20,14 @@
  *   --timeout MS         navigation timeout per page (default 30000)
  *   --concurrency N      parallel pages (default 2)
  *   --hide SELECTORS     comma list hidden before shooting (cookie banners etc.)
+ *   --reveal / --no-reveal  analysis mode for third-party pages (default: on for third-party http(s) --url
+ *                        targets; off for baseUrl routes, localhost and file:// pages): reduced-motion emulation, slow step-scroll to fire
+ *                        scroll reveals, wait for network (capped), close covering popups (Escape, hide fixed
+ *                        layers > 40% of the viewport, undo scroll locks), then force still-invisible in-flow
+ *                        content visible. Never use it for critique of our own site (it would hide reveal bugs).
+ *   --max-height PX      cap full-page shots at PX (default 15000); taller pages are clipped and the job records
+ *                        `truncated: true` + `pageHeight`
+ *   --viewport-only      shoot only the first viewport instead of the full page (`capture: "viewport"`)
  *   --strict             exit 1 if any job failed, counting `issues` (missing sections, waitFor, interaction or
  *                        screenshot failures) as failures too. Default: record in manifest, exit 0.
  *
@@ -38,6 +46,8 @@ import { join, relative, resolve } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
 import {
   desktopUserAgent,
+  dismissOverlays,
+  forceReveal,
   gotoAndSettle,
   installEvalShim,
   list,
@@ -94,6 +104,12 @@ export interface ShootConfig {
   hide?: string[];
   userAgent?: string;
   maxSections?: number;
+  /** Reveal mode for third-party pages (see --reveal). Default: true for http(s) absolute URLs. */
+  reveal?: boolean;
+  /** Full-page height cap in px (default 15000). */
+  maxFullPageHeight?: number;
+  /** Shoot only the first viewport. */
+  viewportOnly?: boolean;
 }
 
 interface Job {
@@ -103,6 +119,7 @@ interface Job {
   viewport: number;
   spec: RouteSpec;
   assertState: boolean;
+  reveal: boolean;
 }
 
 type ShotStatus = NavStatus | 'state-missing';
@@ -118,6 +135,13 @@ interface ShotResult {
   error?: string;
   files: string[];
   sectionsFound: number;
+  /** Document height when shot; `truncated` when the full-page shot was clipped at maxFullPageHeight. */
+  pageHeight?: number;
+  truncated?: boolean;
+  capture?: 'full' | 'viewport';
+  /** Reveal mode: number of hidden in-flow elements forced visible. */
+  revealed?: number;
+  loadTimedOut?: boolean;
   /** Problems with requested shots; failures under --strict. */
   issues: string[];
   /** Informational only. */
@@ -138,7 +162,7 @@ function usage(): never {
   process.exit(0);
 }
 
-async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConfig, 'timeoutMs' | 'settleMs' | 'scrollToBottom' | 'animations' | 'maxSections'>> & ShootConfig, outDir: string): Promise<ShotResult> {
+async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConfig, 'timeoutMs' | 'settleMs' | 'scrollToBottom' | 'animations' | 'maxSections' | 'maxFullPageHeight'>> & ShootConfig, outDir: string): Promise<ShotResult> {
   const dir = join(outDir, job.slug, String(job.viewport));
   mkdirSync(dir, { recursive: true });
   const result: ShotResult = {
@@ -157,6 +181,7 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
     deviceScaleFactor: 1,
     userAgent: cfg.userAgent ?? desktopUserAgent(browser),
     ignoreHTTPSErrors: true,
+    ...(job.reveal ? { reducedMotion: 'reduce' as const } : {}),
   });
   await installEvalShim(context);
   const page = await context.newPage();
@@ -192,12 +217,37 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
       }
     }
     if (cfg.hide?.length) {
-      await page.addStyleTag({ content: `${cfg.hide.join(',')}{display:none !important}` }).catch(() => {});
+      // Never hide the document itself: broad patterns like [class*=cookie] also match
+      // <body class="cookie-consent-…"> and would blank the whole shot.
+      const sel = cfg.hide.map((h) => `:is(${h}):not(html):not(body):not(main)`).join(',');
+      await page.addStyleTag({ content: `${sel}{display:none !important}` }).catch(() => {});
     }
-    if (cfg.scrollToBottom) await scrollThrough(page);
+    if (nav.loadTimedOut) result.warnings.push('load event did not fire within the cap; shot after DOMContentLoaded');
+    if (job.reveal) {
+      await scrollThrough(page, cfg.maxFullPageHeight * 2, 250);
+      await page.waitForLoadState('networkidle', { timeout: Math.min(4000, cfg.timeoutMs) }).catch(() => {});
+      const overlays = await dismissOverlays(page);
+      if (overlays) result.warnings.push(`reveal mode: ${overlays} covering popup/overlay layer(s) hidden`);
+      result.revealed = await forceReveal(page);
+      if (result.revealed) result.warnings.push(`reveal mode: ${result.revealed} hidden in-flow elements forced visible`);
+      await page.waitForTimeout(300);
+    } else if (cfg.scrollToBottom) await scrollThrough(page);
 
     const shotOpts = { animations: cfg.animations, timeout: cfg.timeoutMs } as const;
-    await save('full', (path) => page.screenshot({ ...shotOpts, path, fullPage: true }));
+    result.pageHeight = await page.evaluate(() => document.documentElement.scrollHeight).catch(() => undefined);
+    if (cfg.viewportOnly) {
+      result.capture = 'viewport';
+      await save('full', (path) => page.screenshot({ ...shotOpts, path, fullPage: false }));
+    } else if (result.pageHeight && result.pageHeight > cfg.maxFullPageHeight) {
+      result.capture = 'full';
+      result.truncated = true;
+      result.warnings.push(`page is ${result.pageHeight}px tall; full-page shot clipped at ${cfg.maxFullPageHeight}px`);
+      const clip = { x: 0, y: 0, width: job.viewport, height: cfg.maxFullPageHeight };
+      await save('full', (path) => page.screenshot({ ...shotOpts, path, fullPage: true, clip }));
+    } else {
+      result.capture = 'full';
+      await save('full', (path) => page.screenshot({ ...shotOpts, path, fullPage: true }));
+    }
 
     const sectionSel = job.spec.sections ?? cfg.sections;
     if (sectionSel) {
@@ -298,6 +348,8 @@ export async function main(argv = process.argv.slice(2)) {
     scrollToBottom: cfg.scrollToBottom ?? true,
     animations: cfg.animations ?? 'disabled',
     maxSections: cfg.maxSections ?? 30,
+    maxFullPageHeight: num(args['max-height'], cfg.maxFullPageHeight ?? 15000),
+    viewportOnly: args['viewport-only'] === true || cfg.viewportOnly === true,
   } as const;
   const concurrency = num(args.concurrency, cfg.concurrency ?? 2);
 
@@ -335,11 +387,14 @@ export async function main(argv = process.argv.slice(2)) {
     const absolute = Boolean(spec.url) || /^(https?|file):/i.test(target);
     const base = uniqueName(slugify(spec.name ?? (absolute ? url : target === '/' ? 'home' : target)), usedSlugs);
     const assertState = spec.assertState ?? !absolute;
+    // Reveal mode by default only for third-party http(s) pages, never for localhost (our own site) or file://.
+    const thirdParty = absolute && /^https?:/i.test(url) && !/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/i.test(url);
+    const reveal = typeof args.reveal === 'boolean' ? args.reveal : (cfg.reveal ?? thirdParty);
     const states = spec.states?.length ? spec.states : [undefined];
     for (const state of states) {
       const sUrl = state ? withParam(url, spec.stateParam ?? cfg.stateParam ?? 'state', state) : url;
       const slug = state ? `${base}--${slugify(state)}` : base;
-      for (const viewport of vps) jobs.push({ slug, url: sUrl, state, viewport, spec, assertState });
+      for (const viewport of vps) jobs.push({ slug, url: sUrl, state, viewport, spec, assertState, reveal });
     }
   }
 

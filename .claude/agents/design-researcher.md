@@ -22,7 +22,7 @@ Không đọc file nào khác trong `projects/` ngoài `brief.md` và `research/
      --hide "#CybotCookiebotDialog,[id*=cookie],[class*=cookie]" --timeout 45000 \
      --out <repo>/projects/<slug>/research/shots/<angle>
    ```
-   Đọc `manifest.json`. `blocked` / `http-error` / `timeout` → ghi "không truy cập được", **không thử cách khác để vượt** (không đổi User-Agent, không proxy, không stealth). Xem ảnh; vùng trống lớn hoặc `truncated` → ghi giới hạn, không suy diễn phần không thấy.
+   Đọc `manifest.json`. `blocked` / `http-error` / `timeout` → ghi "không truy cập được", **không thử cách khác để vượt** (không đổi User-Agent, không proxy, không stealth). Site bên thứ ba được chụp ở reveal mode (mặc định: cuộn chậm, đóng popup che, buộc hiện nội dung reveal-on-scroll; manifest ghi `revealed`, `warnings`). Xem ảnh; còn vùng trống lớn (scrollytelling/WebGL) hoặc `truncated: true` → chụp thêm `--viewport-only` cho màn hình đầu, ghi giới hạn lên card, không suy diễn phần không thấy.
 3. **Tầng 2** chỉ khi tầng cho phép là `tier1+tier2` **và** góc cần UX pattern mà tầng 1 không đủ. Bạn không có Skill tool — dùng CLI `bsk` qua Bash (`dangerouslyDisableSandbox: true`), theo quy tắc `research-sources.md` mục 3:
    ```
    bsk open <url> --scope <slug>-research          # mở trong browser đã đăng nhập của người dùng

@@ -65,6 +65,19 @@ npm run shoot -- --help
   `focus-<name>.png`, plus `<out>/manifest.json`. Duplicate section names get `__2`, `__3` suffixes.
 - `file://` URLs shoot self-contained local pages (direction HTML); spaces in the path may be raw or `%20`; the
   target folder is named after the last two path segments (`a-index.html`). `gates` accepts `file://` too.
+- **Reveal mode** (default for third-party `http(s)` `--url` targets; never for `--base-url` routes, localhost or
+  `file://`; force with `--reveal` / `--no-reveal`): emulates reduced motion, scrolls in 250ms steps to fire
+  scroll-reveal observers, waits for the network (capped), closes covering popups (Escape, hides fixed layers
+  over 40% of the viewport, undoes scroll locks), then forces still-invisible in-flow content to opacity 1. The
+  manifest records `revealed` and warnings. It is for reference analysis only — critique of our own site must
+  see real behaviour.
+- Navigation waits for `DOMContentLoaded`; `load` is awaited separately for up to 15s (`loadTimedOut` in the
+  manifest when it never fires), so slow third-party scripts no longer time out the job.
+- Full-page shots are capped at `--max-height` px (default 15000): taller pages are clipped and the job records
+  `truncated: true` and `pageHeight`. `--viewport-only` shoots just the first screen (`capture: "viewport"`) —
+  useful for scrollytelling/WebGL pages whose full-page shot is mostly empty.
+- `--hide` selectors never apply to `html`, `body` or `main` (broad patterns like `[class*=cookie]` would
+  otherwise match `<body class="cookie-…">` and blank the shot).
 - External sites: navigation errors, timeouts, HTTP errors and captcha/bot walls are recorded in
   `manifest.json` (`status: ok | http-error | blocked | timeout | error`) instead of crashing.
   A partial screenshot is still saved when the page rendered. Exit code is 0 unless `--strict`.

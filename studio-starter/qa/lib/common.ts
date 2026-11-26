@@ -103,21 +103,37 @@ export interface NavResult {
   httpStatus?: number;
   title?: string;
   error?: string;
+  /** The `load` event did not fire within the cap (slow third-party scripts); the page was used anyway. */
+  loadTimedOut?: boolean;
 }
 
 const BLOCK_PATTERNS =
   /captcha|are you a robot|are you human|verify you are human|access denied|unusual traffic|just a moment|attention required|request blocked|bot detection|enable javascript and cookies/i;
 
-/** Navigate, wait for network to calm and fonts to load. Never throws. */
-export async function gotoAndSettle(page: Page, url: string, timeoutMs: number, settleMs = 400): Promise<NavResult> {
+/**
+ * Navigate, wait for network to calm and fonts to load. Never throws.
+ * Navigation only waits for DOMContentLoaded (so slow third-party scripts cannot time out the job); the `load`
+ * event is then awaited separately up to `loadCapMs` (default 15s) and `loadTimedOut` is set when it never came.
+ */
+export async function gotoAndSettle(
+  page: Page,
+  url: string,
+  timeoutMs: number,
+  settleMs = 400,
+  loadCapMs = 15000,
+): Promise<NavResult> {
   let httpStatus: number | undefined;
   try {
-    const res = await page.goto(url, { waitUntil: 'load', timeout: timeoutMs });
+    const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: timeoutMs });
     httpStatus = res?.status();
   } catch (e) {
     const msg = (e as Error).message.split('\n')[0];
     return { status: /timeout/i.test(msg) ? 'timeout' : 'error', error: msg };
   }
+  let loadTimedOut = false;
+  await page.waitForLoadState('load', { timeout: Math.min(loadCapMs, timeoutMs) }).catch(() => {
+    loadTimedOut = true;
+  });
   await page.waitForLoadState('networkidle', { timeout: Math.min(5000, timeoutMs) }).catch(() => {});
   await page.evaluate(() => (document as Document).fonts?.ready.then(() => true)).catch(() => {});
   if (settleMs) await page.waitForTimeout(settleMs);
@@ -130,22 +146,95 @@ export async function gotoAndSettle(page: Page, url: string, timeoutMs: number, 
   if (BLOCK_PATTERNS.test(title) || (text.length < 1500 && BLOCK_PATTERNS.test(text)))
     return { status: 'blocked', httpStatus, title };
   if (httpStatus && httpStatus >= 400) return { status: 'http-error', httpStatus, title };
-  return { status: 'ok', httpStatus, title };
+  return { status: 'ok', httpStatus, title, ...(loadTimedOut ? { loadTimedOut } : {}) };
 }
 
-/** Scroll through the page to trigger lazy content / reveal animations, then return to top. */
-export async function scrollThrough(page: Page, maxPx = 30000): Promise<void> {
+/**
+ * Scroll through the page in viewport steps to trigger lazy content and IntersectionObserver reveals, then return
+ * to top. `stepWaitMs` is the pause per step (reveal libraries often need ~200ms+). The page height is re-read every
+ * step because content loaded while scrolling can make it grow.
+ */
+export async function scrollThrough(page: Page, maxPx = 30000, stepWaitMs = 60): Promise<void> {
   await page
-    .evaluate(async (max) => {
-      const step = Math.max(200, Math.floor(window.innerHeight * 0.8));
-      for (let y = 0; y < Math.min(document.documentElement.scrollHeight, max); y += step) {
-        window.scrollTo({ top: y, behavior: 'instant' });
-        await new Promise((r) => setTimeout(r, 60));
-      }
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      await new Promise((r) => setTimeout(r, 150));
-    }, maxPx)
+    .evaluate(
+      async ([max, wait]) => {
+        const step = Math.max(200, Math.floor(window.innerHeight * 0.8));
+        for (let y = 0; y < Math.min(document.documentElement.scrollHeight, max); y += step) {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          await new Promise((r) => setTimeout(r, wait));
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 150));
+      },
+      [maxPx, stepWaitMs] as const,
+    )
     .catch(() => {});
+}
+
+/**
+ * Reveal mode only: close popups that block analysis shots (newsletter/discount modals, consent walls) — press
+ * Escape, hide fixed/sticky layers that cover > 40% of the viewport (headers stay), and undo scroll locks on
+ * html/body so the full page can be captured. Returns how many layers were hidden.
+ */
+export async function dismissOverlays(page: Page): Promise<number> {
+  await page.keyboard.press('Escape').catch(() => {});
+  await page.waitForTimeout(200).catch(() => {});
+  return page
+    .evaluate(() => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let n = 0;
+      for (const el of Array.from(document.body.querySelectorAll<HTMLElement>('*'))) {
+        const cs = getComputedStyle(el);
+        if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        const r = el.getBoundingClientRect();
+        const covered = (Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0))) / (vw * vh);
+        if (covered < 0.4) continue;
+        el.style.setProperty('display', 'none', 'important');
+        n++;
+      }
+      for (const root of [document.documentElement, document.body]) {
+        const cs = getComputedStyle(root);
+        if (cs.overflow === 'hidden' || cs.overflowY === 'hidden') root.style.setProperty('overflow', 'visible', 'important');
+        if (cs.position === 'fixed') root.style.setProperty('position', 'static', 'important');
+        if (root === document.body && cs.height === `${vh}px`) root.style.setProperty('height', 'auto', 'important');
+      }
+      return n;
+    })
+    .catch(() => 0);
+}
+
+/**
+ * Make scroll-revealed content visible for analysis screenshots of third-party sites: stop animations and
+ * transitions, then force in-flow elements that are still at opacity ~0 (and visible otherwise) to opacity 1 and
+ * no transform. Fixed/absolute layers (menus, modals, overlays) are left alone. Returns how many were changed.
+ */
+export async function forceReveal(page: Page): Promise<number> {
+  await page
+    .addStyleTag({
+      content:
+        '*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}',
+    })
+    .catch(() => {});
+  return page
+    .evaluate(() => {
+      let n = 0;
+      for (const el of Array.from(document.body.querySelectorAll<HTMLElement>('*'))) {
+        const cs = getComputedStyle(el);
+        if (Number(cs.opacity) >= 0.1) continue;
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (cs.position === 'fixed' || cs.position === 'absolute') continue;
+        if (el.closest('[aria-hidden="true"],[hidden],[role="dialog"],[aria-modal="true"],dialog')) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        el.style.setProperty('opacity', '1', 'important');
+        el.style.setProperty('transform', 'none', 'important');
+        n++;
+      }
+      return n;
+    })
+    .catch(() => 0);
 }
 
 /** Run async jobs with a concurrency limit. */
