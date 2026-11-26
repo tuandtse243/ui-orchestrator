@@ -31,12 +31,15 @@ Kiến thức nạp có điều kiện (design.md D3). Chỉ nạp khi `ledger.m
 
 ## Chụp thêm (critic)
 
-- PDP ở 375: màn hình đầu và vị trí nút thêm vào giỏ; thanh dính khi đã cuộn.
-- PDP ở mọi trạng thái trong checklist: hết hàng, đang thêm, thành công, lỗi.
-- Giỏ hàng/drawer mở sau khi thêm (nếu có).
-- Hover + focus thẻ sản phẩm và nút thêm vào giỏ.
-- Phần thành phần/chi tiết mở rộng (accordion/tab đang mở).
-- Lưới sản phẩm ở 768 (dễ lệch tỉ lệ ảnh nhất).
+Khóa cấu hình trong `site/qa/shoot.config.json` (ảnh có ở mọi viewport 1440/768/375 — xem `studio-starter/README.md` mục Shoot):
+
+- PDP màn hình đầu và vị trí nút thêm vào giỏ: route PDP `"viewport": true` → `viewport.png`; nút có `data-primary-cta` để gate `layout` kiểm nằm trong màn hình đầu ở 1440 và 375.
+- Thanh thêm vào giỏ dính khi đã cuộn: `"captures": [{ "name": "sticky-atc", "scrollY": 1500 }]` → `capture-sticky-atc.png`.
+- PDP ở mọi trạng thái trong checklist: `"states": ["out-of-stock", "adding", "success", "error"]` (`?state=`, cần `data-state`).
+- Giỏ hàng/drawer mở sau khi thêm (nếu có): `"captures": [{ "name": "cart-open", "click": "[data-primary-cta]", "waitMs": 800 }]`.
+- Hover + focus thẻ sản phẩm và nút thêm vào giỏ: `"interactions": [{ "name": "product-card", "selector": "[data-shoot=product-card]", "action": "hover" }, { …, "action": "focus" }, { "name": "add-to-cart", "selector": "[data-primary-cta]", "action": "focus" }]`.
+- Phần thành phần/chi tiết mở rộng: `"captures": [{ "name": "details-open", "scrollY": <vị trí>, "click": "[data-shoot=details-toggle]" }]`.
+- Lưới sản phẩm ở 768 (dễ lệch tỉ lệ ảnh nhất): `section-<lưới>.png` từ `"sections": "[data-section]"` ở viewport 768.
 
 ## Cliché
 
