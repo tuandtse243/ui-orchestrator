@@ -1,0 +1,31 @@
+// Test fixture only: raw values here are intentional, to make gates fail.
+.main {
+  padding: var(--space-5);
+}
+
+.lowContrast {
+  color: #b8b8b8;
+  background: #e6e6e6;
+  padding: var(--space-3);
+}
+
+.tooWide {
+  width: 600px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Doubled class beats the global reduced-motion reset on purpose.
+.spinner.spinner {
+  width: 48px;
+  height: 48px;
+  margin-top: var(--space-5);
+  background: var(--color-accent);
+  animation: spin 1.2s linear infinite !important;
+}

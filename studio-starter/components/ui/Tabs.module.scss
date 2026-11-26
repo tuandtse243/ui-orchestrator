@@ -1,0 +1,48 @@
+@use '../../styles/mixins' as *;
+
+.list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+}
+
+.trigger {
+  @include focus-ring;
+  @include transition(color, border-color);
+  flex: none;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-offset: -2px;
+    border-radius: var(--radius-sm);
+  }
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &[data-state='active'] {
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
+  }
+}
+
+.content {
+  padding-block: var(--space-5);
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+}
