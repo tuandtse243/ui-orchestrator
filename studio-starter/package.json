@@ -10,6 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "start:qa": "STUDIO_QA_ROUTES=1 next start",
     "shoot": "node --import tsx qa/shoot.ts",
     "gates": "node --import tsx qa/gates.ts",
     "test:e2e": "playwright test",

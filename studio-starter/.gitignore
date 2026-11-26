@@ -6,3 +6,5 @@ qa/output/
 qa/iter-*/
 test-results/
 playwright-report/
+.env*
+!.env.example
