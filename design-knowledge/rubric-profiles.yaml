@@ -78,32 +78,47 @@ profiles:
 # business_types dùng giá trị Dimension 1 trong brief (xem handover §2):
 #   saas_app, internal_tool, ecommerce, marketing_landing, saas_marketing, service_business, corporate, portfolio, editorial
 mapping:
-  # Ứng dụng / dashboard: ưu tiên tuyệt đối khi là sản phẩm dùng hằng ngày
-  - { expression: low,    density: dense,  profile: dashboard }
+  # 1) Dòng có business_types (cụ thể) luôn đứng trước dòng chung, để business type quyết định khi E × D mơ hồ.
+  # Ứng dụng / dashboard
+  - { expression: low,    density: dense,  business_types: [saas_app, internal_tool], profile: dashboard }
   - { expression: low,    density: medium, business_types: [saas_app, internal_tool], profile: dashboard }
   - { expression: medium, density: dense,  business_types: [saas_app, internal_tool], profile: dashboard }
+  - { expression: high,   density: dense,  business_types: [saas_app, internal_tool], profile: dashboard }
   # E-commerce
+  - { expression: low,    density: medium, business_types: [ecommerce], profile: ecommerce }
   - { expression: medium, density: medium, business_types: [ecommerce], profile: ecommerce }
   - { expression: medium, density: dense,  business_types: [ecommerce], profile: ecommerce }
   - { expression: high,   density: medium, business_types: [ecommerce], profile: ecommerce }
-  - { expression: low,    density: medium, business_types: [ecommerce], profile: ecommerce }
-  - { expression: medium, density: medium, profile: ecommerce }   # spec: E trung bình + D vừa mặc định e-commerce
-  # Landing / marketing
-  - { expression: medium, density: sparse, profile: landing }
-  - { expression: high,   density: sparse, business_types: [marketing_landing, saas_marketing], profile: landing }
+  - { expression: high,   density: dense,  business_types: [ecommerce], profile: ecommerce }
+  - { expression: medium, density: sparse, business_types: [ecommerce], profile: ecommerce }
+  # Landing / marketing (mọi mật độ trừ dày)
   - { expression: low,    density: sparse, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
-  - { expression: high,   density: medium, business_types: [marketing_landing, saas_marketing], profile: landing }
-  # Tham chiếu (chưa có track pack)
-  - { expression: high,   density: sparse, profile: creative }
+  - { expression: low,    density: medium, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
+  - { expression: medium, density: sparse, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
+  - { expression: medium, density: medium, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
+  - { expression: high,   density: sparse, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
+  - { expression: high,   density: medium, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
+  # Tham chiếu theo business type
   - { expression: medium, density: dense,  business_types: [editorial], profile: editorial }
-  - { expression: low,    density: sparse, profile: corporate }
+  - { expression: medium, density: medium, business_types: [editorial], profile: editorial }
+  - { expression: high,   density: sparse, business_types: [portfolio], profile: creative }
+  - { expression: high,   density: medium, business_types: [portfolio], profile: creative }
+  - { expression: low,    density: sparse, business_types: [corporate], profile: corporate }
+  - { expression: low,    density: medium, business_types: [corporate], profile: corporate }
+  # 2) Dòng chung (fallback khi business type không có dòng riêng ở trên).
+  - { expression: medium, density: medium, profile: ecommerce }   # spec design-knowledge: E trung bình + D vừa → e-commerce
+  - { expression: medium, density: sparse, profile: landing }
+  - { expression: high,   density: sparse, profile: creative }
   - { expression: high,   density: medium, profile: creative }
+  - { expression: low,    density: sparse, profile: corporate }
   - { expression: low,    density: medium, profile: corporate }
   - { expression: medium, density: dense,  profile: editorial }
-  - { expression: high,   density: dense,  profile: ecommerce }  # hiếm: catalogue biểu cảm cao
+  - { expression: high,   density: dense,  profile: creative }
+  - { expression: low,    density: dense,  profile: dashboard }
 
 tie_break: >
   Khi Expression × Density không đủ phân biệt (ví dụ medium × medium cho một landing có nhiều nội dung),
-  business type trong brief quyết định: dòng có business_types khớp được ưu tiên vì nằm trên dòng chung.
+  business type trong brief quyết định: mọi dòng có business_types nằm trên mọi dòng chung. Dòng chung chỉ
+  dùng khi business type không có dòng riêng; khi đó brief ghi rõ là đang dùng fallback và đưa vào giả định ở Gate A.
   Nếu vẫn mơ hồ, brief ghi lý do chọn và đưa thành giả định ở Gate A. Lựa chọn profile và track pack
   phải được ghi vào ledger (spec design-knowledge "Profile rubric").
