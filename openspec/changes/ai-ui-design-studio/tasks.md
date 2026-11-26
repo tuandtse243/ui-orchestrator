@@ -4,35 +4,35 @@
 
 ## 1. M0 · Khung repo
 
-- [ ] 1.1 Tạo các thư mục `design-knowledge/`, `benchmark/{briefs,baseline,runs}/`, `projects/` và thêm `projects/` vào `.gitignore`; kiểm tra `git check-ignore projects/x` trả về đường dẫn
-- [ ] 1.2 Viết `README.md` ở gốc repo mô tả cấu trúc thư mục theo design.md D8; kiểm tra mọi đường dẫn nêu trong README đều tồn tại
+- [x] 1.1 Tạo các thư mục `design-knowledge/`, `benchmark/{briefs,baseline,runs}/`, `projects/` và thêm `projects/` vào `.gitignore`; kiểm tra `git check-ignore projects/x` trả về đường dẫn
+- [x] 1.2 Viết `README.md` ở gốc repo mô tả cấu trúc thư mục theo design.md D8; kiểm tra mọi đường dẫn nêu trong README đều tồn tại
 
 ## 2. M0 · Bộ brief benchmark
 
 - [ ] 2.1 Người dùng cung cấp 3 JD Upwork thật (landing, e-commerce, dashboard); ẩn danh hóa và lưu ở `benchmark/briefs/{landing,ecommerce,dashboard}.md`; kiểm tra không còn tên khách, email, URL công ty
-- [ ] 2.2 Ghi phạm vi trang cho từng brief (landing: trang chủ; e-commerce: trang chủ + PDP; dashboard: danh sách + chi tiết + 4 trạng thái) ở đầu mỗi file; kiểm tra mỗi brief có mục "Phạm vi benchmark"
+- [x] 2.2 Ghi phạm vi trang cho từng brief (landing: trang chủ; e-commerce: trang chủ + PDP; dashboard: danh sách + chi tiết + 4 trạng thái) ở đầu mỗi file; kiểm tra mỗi brief có mục "Phạm vi benchmark"
 
 ## 3. M0 · Starter kit
 
-- [ ] 3.1 Khởi tạo `studio-starter/` với Next.js App Router, TypeScript, Sass; kiểm tra `npm run build` thành công
-- [ ] 3.2 Tạo hệ token ở `styles/tokens/` (màu, font, thang chữ, khoảng cách, bo góc, motion) xuất ra CSS custom properties, và định nghĩa định dạng file token mà direction sẽ xuất; kiểm tra một trang mẫu đổi giao diện khi thay file token
-- [ ] 3.3 Thêm Radix primitives (dialog, dropdown menu, tabs, popover, select) với style SCSS dùng token; kiểm tra điều hướng bằng bàn phím trên trang mẫu
-- [ ] 3.4 Viết `qa/shoot.ts` (Playwright) chụp full-page và từng section ở 1440/768/375 theo file cấu hình, lưu vào thư mục vòng; kiểm tra chạy trên trang mẫu ra đủ ảnh
-- [ ] 3.5 Viết `qa/gates.ts` gồm axe, contrast AA, tràn ngang ở 375px, reduced-motion, Lighthouse (trung vị 3 lần), xuất JSON pass/fail; kiểm tra bằng một trang cố ý lỗi contrast và tràn ngang cho kết quả fail đúng
-- [ ] 3.6 Thêm cơ chế mở trạng thái ứng dụng bằng dữ liệu giả (route `/__states` hoặc tham số URL); kiểm tra `shoot.ts` chụp được trạng thái empty và error của một bảng mẫu
-- [ ] 3.7 Viết `studio-starter/README.md` (chạy dev, build, shoot, gates, định dạng token); kiểm tra làm theo README từ clone mới chạy được cả bốn lệnh
+- [x] 3.1 Khởi tạo `studio-starter/` với Next.js App Router, TypeScript, Sass; kiểm tra `npm run build` thành công
+- [x] 3.2 Tạo hệ token ở `styles/tokens/` (màu, font, thang chữ, khoảng cách, bo góc, motion) xuất ra CSS custom properties, và định nghĩa định dạng file token mà direction sẽ xuất; kiểm tra một trang mẫu đổi giao diện khi thay file token
+- [x] 3.3 Thêm Radix primitives (dialog, dropdown menu, tabs, popover, select) với style SCSS dùng token; kiểm tra điều hướng bằng bàn phím trên trang mẫu
+- [x] 3.4 Viết `qa/shoot.ts` (Playwright) chụp full-page và từng section ở 1440/768/375 theo file cấu hình, lưu vào thư mục vòng; kiểm tra chạy trên trang mẫu ra đủ ảnh
+- [x] 3.5 Viết `qa/gates.ts` gồm axe, contrast AA, tràn ngang ở 375px, reduced-motion, Lighthouse (trung vị 3 lần), xuất JSON pass/fail; kiểm tra bằng một trang cố ý lỗi contrast và tràn ngang cho kết quả fail đúng
+- [x] 3.6 Thêm cơ chế mở trạng thái ứng dụng bằng dữ liệu giả (route `/__states` hoặc tham số URL); kiểm tra `shoot.ts` chụp được trạng thái empty và error của một bảng mẫu
+- [x] 3.7 Viết `studio-starter/README.md` (chạy dev, build, shoot, gates, định dạng token); kiểm tra làm theo README từ clone mới chạy được cả bốn lệnh
 
 ## 4. M0 · Baseline
 
-- [ ] 4.1 Chạy Claude chưa có skill trên 3 brief benchmark, mỗi brief trong một phiên mới với cùng prompt chuẩn, ghi prompt vào `benchmark/baseline/PROMPT.md`; kiểm tra mỗi brief có code chạy được
+- [x] 4.1 Chạy Claude chưa có skill trên 3 brief benchmark, mỗi brief trong một phiên mới với cùng prompt chuẩn, ghi prompt vào `benchmark/baseline/PROMPT.md`; kiểm tra mỗi brief có code chạy được
 - [ ] 4.2 Chụp baseline bằng `shoot.ts`, chạy `gates.ts`, lưu ảnh, JSON gate, phiên bản model, ngày, thời gian và token ước tính vào `benchmark/baseline/<brief>/`; kiểm tra đủ 3 thư mục
-- [ ] 4.3 Viết công cụ so sánh mù: một trang HTML hiển thị hai bộ ảnh nhãn X/Y ngẫu nhiên, ghi lựa chọn + lý do, giải mã sau khi chọn; kiểm tra thứ tự đổi giữa các lần mở
+- [x] 4.3 Viết công cụ so sánh mù: một trang HTML hiển thị hai bộ ảnh nhãn X/Y ngẫu nhiên, ghi lựa chọn + lý do, giải mã sau khi chọn; kiểm tra thứ tự đổi giữa các lần mở
 
 ## 5. M0 · Spike nguồn research
 
-- [ ] 5.1 Thử chụp site gốc từ link của Awwwards, Land-book, Lapa Ninja, Typewolf bằng `shoot.ts`; ghi kết quả từng nguồn vào `design-knowledge/research-sources.md`
+- [x] 5.1 Thử chụp site gốc từ link của Awwwards, Land-book, Lapa Ninja, Typewolf bằng `shoot.ts`; ghi kết quả từng nguồn vào `design-knowledge/research-sources.md`
 - [ ] 5.2 Thử browser đã đăng nhập (`browser-skill` hoặc Orca) mở và chụp một màn hình Mobbin; ghi kết quả và quy tắc sử dụng vào cùng file
-- [ ] 5.3 Thử Are.na API tìm moodboard UI; ghi có dùng hay bỏ vào cùng file
+- [x] 5.3 Thử Are.na API tìm moodboard UI; ghi có dùng hay bỏ vào cùng file
 
 ## 6. M0 · Điểm dừng
 
