@@ -31,12 +31,16 @@ Kiến thức nạp có điều kiện (design.md D3). Chỉ nạp khi `ledger.m
 
 ## Chụp thêm (critic)
 
-- Màn hình đầu (viewport, không phải full-page) ở 1440, 768, 375 — để đánh giá màn hình đầu riêng.
-- Header dính sau khi cuộn (1440 và 375) và menu mobile mở.
-- Hover + focus của CTA chính và CTA phụ.
-- Form dùng thử/đăng ký: trạng thái lỗi và thành công (`?state=` hoặc dữ liệu giả).
-- FAQ với một mục mở.
-- Bảng giá ở 375 (dễ vỡ nhất).
+Khóa cấu hình trong `site/qa/shoot.config.json` (route trang chủ; ảnh có ở mọi viewport 1440/768/375 — xem `studio-starter/README.md` mục Shoot):
+
+- Màn hình đầu (viewport, không phải full-page): `"viewport": true` → `viewport.png`.
+- Header dính sau khi cuộn: `"captures": [{ "name": "sticky-header", "scrollY": 1200 }]` → `capture-sticky-header.png`.
+- Menu mobile mở: `"captures": [{ "name": "menu-open", "click": "[data-shoot=menu-toggle]" }]` → `capture-menu-open.png` (ảnh 375 là ảnh cần xem).
+- Hover + focus của CTA chính và CTA phụ: `"interactions": [{ "name": "cta-primary", "selector": "[data-primary-cta]", "action": "hover" }, { …, "action": "focus" }, { "name": "cta-secondary", "selector": "[data-shoot=cta-secondary]", … }]`.
+- Form dùng thử/đăng ký lỗi và thành công: `"states": ["error", "success"]` trên route có form (`?state=`, cần `data-state`).
+- FAQ với một mục mở: `"captures": [{ "name": "faq-open", "scrollY": <vị trí FAQ>, "click": "[data-shoot=faq-first]" }]`.
+- Bảng giá ở 375 (dễ vỡ nhất): `section-pricing.png` từ `"sections": "[data-section]"` (section có `data-section="pricing"`).
+- CTA chính trong màn hình đầu: gắn `data-primary-cta` để gate `layout` kiểm ở 1440 và 375.
 
 ## Cliché
 

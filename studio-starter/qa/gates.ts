@@ -10,13 +10,15 @@
  *   --url URL             absolute URL (repeatable / comma list); replaces config routes
  *   --routes /a,/b        paths relative to baseUrl; replaces config routes
  *   --base-url URL        overrides config.baseUrl (also env BASE_URL)
- *   --only a,b            run only these gates (axe,contrast,focus-visible,overflow,reduced-motion,lighthouse)
+ *   --only a,b            run only these gates (axe,contrast,focus-visible,overflow,reduced-motion,layout,lighthouse)
  *   --no-lighthouse       skip Lighthouse
  *   --allow-partial       with skipped gates (--only / --no-lighthouse), let `pass` reflect the gates that ran.
  *                         Without it a partial run always has pass=false (complete=false) and exits 1.
  *   --lh-runs N           Lighthouse runs per URL (default 3); median needs >= ceil(N/2) successful runs
  *   --lh-budget 0..1      minimum median performance score (default 0.7)
  *   --lh-form-factor mobile|desktop   (default mobile)
+ *   --primary-cta SEL     selector of the page's primary CTA for the layout gate (default: config
+ *                         layout.primaryCta, else `[data-primary-cta]` when present on the page)
  *   --timeout MS          navigation timeout (default 30000)
  *   --out FILE            JSON report path (default qa/output/gates.json)
  *
@@ -37,6 +39,13 @@
  *                   background), box-shadow (vs adjacent background), or border/background change (new vs old).
  *   overflow        documentElement.scrollWidth > clientWidth at each overflow viewport (default 375, 768, 1440).
  *   reduced-motion  with prefers-reduced-motion: reduce — see checkReducedMotion().
+ *   layout          (a) side gutter at 375 (layout.gutterViewport): visible text and content boxes (img, video,
+ *                   svg, canvas, button, input, select, textarea, iframe ≥ 24px) closer than layout.minGutter
+ *                   (default 12px) to the left/right viewport edge fail. Exempt: anything inside [data-bleed]
+ *                   (intentional full-bleed), aria-hidden/hidden, fixed layers, horizontally scrolling or
+ *                   clipping containers (carousels). (b) primary CTA: when a selector is configured (or the page
+ *                   has [data-primary-cta]), its first visible match must sit entirely inside the first viewport
+ *                   at 1440 and 375 (layout.ctaViewports). Configured but missing on the page → fail.
  *   lighthouse      performance category, N runs, median >= budget.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -70,9 +79,10 @@ export interface GatesConfig {
   contrast?: { maxSampled?: number };
   focus?: { maxTabs?: number };
   lighthouse?: { runs?: number; budget?: number; routes?: string[]; formFactor?: 'mobile' | 'desktop' };
+  layout?: { minGutter?: number; gutterViewport?: number; primaryCta?: string; ctaViewports?: number[] };
 }
 
-export const GATE_NAMES = ['axe', 'contrast', 'focus-visible', 'overflow', 'reduced-motion', 'lighthouse'] as const;
+export const GATE_NAMES = ['axe', 'contrast', 'focus-visible', 'overflow', 'reduced-motion', 'layout', 'lighthouse'] as const;
 type GateName = (typeof GATE_NAMES)[number];
 
 interface GateResult {
@@ -414,6 +424,94 @@ async function checkOverflow(page: Page) {
   });
 }
 
+// ---------------------------------------------------------------- layout (gutter + primary CTA)
+
+async function checkGutter(page: Page, minGutter: number) {
+  return page.evaluate((min) => {
+    const vw = document.documentElement.clientWidth;
+    const exempt = (el: Element): boolean => {
+      if (el.closest('[data-bleed],[aria-hidden="true"],[hidden],[inert]')) return true;
+      for (let p: Element | null = el; p && p !== document.body; p = p.parentElement) {
+        const cs = getComputedStyle(p);
+        if (cs.position === 'fixed') return true;
+        if (p !== el && (cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden' || cs.overflowX === 'clip')) return true;
+      }
+      return false;
+    };
+    const visible = (el: Element) => {
+      const cs = getComputedStyle(el);
+      return cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05;
+    };
+    const label = (el: Element) =>
+      el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') +
+      (el.getAttribute('data-section') ? `[data-section=${el.getAttribute('data-section')}]` : '') +
+      (typeof el.className === 'string' && el.className ? `.${el.className.split(' ')[0]}` : '');
+    const offenders: { element: string; left: number; right: number; text?: string }[] = [];
+    const seen = new Set<Element>();
+    const consider = (el: Element, rect: { left: number; right: number; width: number; height: number }, text?: string) => {
+      if (rect.width < 1 || rect.height < 1) return;
+      const left = rect.left;
+      const right = vw - rect.right;
+      if (left >= min && right >= min) return;
+      if (seen.has(el) || exempt(el) || !visible(el)) return;
+      seen.add(el);
+      offenders.push({ element: label(el), left: Math.round(left), right: Math.round(right), ...(text ? { text } : {}) });
+    };
+    // Text: measure the glyph boxes of each non-empty text node.
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let n = walker.nextNode(); n && offenders.length < 15; n = walker.nextNode()) {
+      const t = n.textContent?.trim();
+      const el = n.parentElement;
+      if (!t || !el || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(el.tagName)) continue;
+      range.selectNodeContents(n);
+      const r = range.getBoundingClientRect();
+      consider(el, r, t.slice(0, 40));
+    }
+    for (const el of Array.from(document.body.querySelectorAll('img,video,svg,canvas,button,input,select,textarea,iframe'))) {
+      if (offenders.length >= 15) break;
+      if (el.parentElement?.closest('svg')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 24) continue;
+      consider(el, r);
+    }
+    return { pass: offenders.length === 0, minGutter: min, viewportWidth: vw, offenders };
+  }, minGutter);
+}
+
+async function checkPrimaryCta(page: Page, selector: string, configured: boolean) {
+  return page.evaluate(
+    ([sel, mustExist]) => {
+      const vh = window.innerHeight;
+      const vw = document.documentElement.clientWidth;
+      const all = Array.from(document.querySelectorAll(sel));
+      const el = all.find((e) => {
+        const cs = getComputedStyle(e);
+        const r = e.getBoundingClientRect();
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+      });
+      if (!el) {
+        return mustExist
+          ? { pass: false, selector: sel, error: `primary CTA "${sel}" not found or not visible` }
+          : { pass: true, skipped: true, selector: sel, reason: 'no primary CTA on page' };
+      }
+      window.scrollTo(0, 0);
+      const r = el.getBoundingClientRect();
+      const inside = r.top >= 0 && r.bottom <= vh && r.left >= 0 && r.right <= vw;
+      return {
+        pass: inside,
+        selector: sel,
+        text: (el.textContent ?? '').trim().slice(0, 40),
+        top: Math.round(r.top + window.scrollY),
+        bottom: Math.round(r.bottom + window.scrollY),
+        viewportHeight: vh,
+        ...(inside ? {} : { error: `primary CTA is outside the first screen (bottom ${Math.round(r.bottom)}px > ${vh}px)` }),
+      };
+    },
+    [selector, configured] as const,
+  );
+}
+
 // ---------------------------------------------------------------- reduced motion
 
 /**
@@ -657,13 +755,21 @@ export async function main(argv = process.argv.slice(2)) {
   };
   const a11yVps = cfg.a11yViewports ?? [1440, 375];
   const overflowVps = cfg.overflowViewports ?? [375, 768, 1440];
+  const ctaSel = str(args['primary-cta']) ?? cfg.layout?.primaryCta;
+  const layoutCfg = {
+    minGutter: cfg.layout?.minGutter ?? 12,
+    gutterViewport: cfg.layout?.gutterViewport ?? 375,
+    ctaViewports: cfg.layout?.ctaViewports ?? [1440, 375],
+    primaryCta: ctaSel ?? '[data-primary-cta]',
+    ctaConfigured: Boolean(ctaSel),
+  };
   const outFile = resolve(str(args.out) ?? 'qa/output/gates.json');
 
   const per: Record<GateName, Record<string, unknown>> = {
-    axe: {}, contrast: {}, 'focus-visible': {}, overflow: {}, 'reduced-motion': {}, lighthouse: {},
+    axe: {}, contrast: {}, 'focus-visible': {}, overflow: {}, 'reduced-motion': {}, layout: {}, lighthouse: {},
   };
   const passes: Record<GateName, boolean> = {
-    axe: true, contrast: true, 'focus-visible': true, overflow: true, 'reduced-motion': true, lighthouse: true,
+    axe: true, contrast: true, 'focus-visible': true, overflow: true, 'reduced-motion': true, layout: true, lighthouse: true,
   };
   const record = (g: GateName, key: string, value: { pass: boolean } & Record<string, unknown>) => {
     per[g][key] = value;
@@ -730,8 +836,25 @@ export async function main(argv = process.argv.slice(2)) {
           }),
         );
       }
+      if (enabled('layout')) {
+        record(
+          'layout',
+          `${url} gutter @${layoutCfg.gutterViewport}`,
+          await withPage(vp(layoutCfg.gutterViewport), url, async (p) => {
+            await revealAll(p);
+            return checkGutter(p, layoutCfg.minGutter);
+          }),
+        );
+        for (const w of layoutCfg.ctaViewports) {
+          record(
+            'layout',
+            `${url} primary-cta @${w}`,
+            await withPage(vp(w), url, (p) => checkPrimaryCta(p, layoutCfg.primaryCta, layoutCfg.ctaConfigured)),
+          );
+        }
+      }
       const summary = GATE_NAMES.filter((g) => g !== 'lighthouse' && enabled(g))
-        .map((g) => `${g}:${Object.entries(per[g]).filter(([k]) => k === url || k.startsWith(`${url} @`)).every(([, v]) => (v as { pass: boolean }).pass) ? 'ok' : 'FAIL'}`)
+        .map((g) => `${g}:${Object.entries(per[g]).filter(([k]) => k === url || k.startsWith(`${url} `)).every(([, v]) => (v as { pass: boolean }).pass) ? 'ok' : 'FAIL'}`)
         .join(' ');
       console.log(`  ${url}  ${summary}${navFailures.has(url) ? `  (${navFailures.get(url)})` : ''}`);
     }
@@ -771,6 +894,7 @@ export async function main(argv = process.argv.slice(2)) {
       navigationFailures: Object.fromEntries(navFailures),
       a11yViewports: a11yVps,
       overflowViewports: overflowVps,
+      layout: layoutCfg,
       lighthouse: lhSkipped ? null : { runs: lh.runs, budget: lh.budget, formFactor: lh.formFactor, targets: lh.targets },
     },
   };

@@ -23,7 +23,7 @@ export default function KitPage() {
           the file and the whole kit follows.
         </p>
         <div className={styles.actions}>
-          <Button variant="primary" data-shoot="hero-cta">Start a project</Button>
+          <Button variant="primary" data-shoot="hero-cta" data-primary-cta>Start a project</Button>
           <Link href="/__states?state=default">View app states</Link>
         </div>
       </header>

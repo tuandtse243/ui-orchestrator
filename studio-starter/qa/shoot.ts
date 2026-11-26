@@ -28,10 +28,15 @@
  *   --max-height PX      cap full-page shots at PX (default 15000); taller pages are clipped and the job records
  *                        `truncated: true` + `pageHeight`
  *   --viewport-only      shoot only the first viewport instead of the full page (`capture: "viewport"`)
+ *   --first-screen       also save viewport.png (first screen) for every route (config `"viewport": true`)
  *   --strict             exit 1 if any job failed, counting `issues` (missing sections, waitFor, interaction or
  *                        screenshot failures) as failures too. Default: record in manifest, exit 0.
  *
- * Output: <out>/<target-slug>/<width>/{full.png, section-<name>.png, <hover|focus>-<name>.png}
+ * Output: <out>/<target-slug>/<width>/{full.png, viewport.png, section-<name>.png, <hover|focus>-<name>.png,
+ *         capture-<name>.png}
+ *         viewport.png: first screen (route or config `"viewport": true`).
+ *         capture-<name>.png: viewport-sized shot after `scrollY` px (sticky header, sticky add-to-cart…) and/or
+ *         after clicking `click` (open mobile menu, FAQ item, cart drawer); route key `captures`.
  *         Duplicate section names get `__2`, `__3` suffixes (e.g. section-hero__2.png).
  *         <out>/manifest.json with per-job status (ok | http-error | blocked | timeout | error | state-missing),
  *         `issues` (count as failures under --strict) and `warnings` (never fail).
@@ -70,6 +75,19 @@ export interface Interaction {
   action: 'hover' | 'focus';
   /** px around the element in the clip (default 24) */
   padding?: number;
+  /** Scroll the page to this Y first (e.g. hover a sticky bar that only appears after scrolling). */
+  scrollY?: number;
+}
+
+/** A viewport-sized screenshot after scrolling and/or clicking: saved as capture-<name>.png. */
+export interface Capture {
+  name: string;
+  /** Scroll position before the shot (default 0). */
+  scrollY?: number;
+  /** Selector to click before the shot (menu toggle, accordion item, add-to-cart). The page is reloaded after. */
+  click?: string;
+  /** Extra wait after scroll/click in ms (default 400). */
+  waitMs?: number;
 }
 
 export interface RouteSpec {
@@ -87,6 +105,10 @@ export interface RouteSpec {
   waitFor?: string;
   /** Require [data-state="<state>"] after opening a state (default: true for relative paths, false for URLs). */
   assertState?: boolean;
+  /** Also save viewport.png (first screen only). */
+  viewport?: boolean;
+  /** Extra viewport-sized captures after scrolling / clicking. */
+  captures?: Capture[];
 }
 
 export interface ShootConfig {
@@ -110,6 +132,8 @@ export interface ShootConfig {
   maxFullPageHeight?: number;
   /** Shoot only the first viewport. */
   viewportOnly?: boolean;
+  /** Save viewport.png (first screen) for every route. */
+  viewport?: boolean;
 }
 
 interface Job {
@@ -271,10 +295,43 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
       }
     }
 
+    const scrollToY = async (y: number, wait: number) => {
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y).catch(() => {});
+      await page.waitForTimeout(wait);
+    };
+    if (job.spec.viewport ?? cfg.viewport) {
+      await scrollToY(0, 300);
+      await save('viewport', (path) => page.screenshot({ ...shotOpts, path, fullPage: false }));
+    }
+
     for (const it of job.spec.interactions ?? []) {
+      if (it.scrollY !== undefined) await scrollToY(it.scrollY, 400);
       await shootInteraction(page, it, async (name, clip) =>
         save(name, (path) => page.screenshot({ ...shotOpts, path, clip })),
       ).catch((e) => result.issues.push(`${it.action}-${it.name}: ${(e as Error).message.split('\n')[0]}`));
+    }
+
+    const usedCaptures = new Set<string>();
+    for (const c of job.spec.captures ?? []) {
+      const name = `capture-${uniqueName(slugify(c.name), usedCaptures)}`;
+      try {
+        await scrollToY(c.scrollY ?? 0, c.click ? 200 : (c.waitMs ?? 400));
+        if (c.click) {
+          await page.locator(c.click).first().click({ timeout: 5000 });
+          await page.waitForTimeout(c.waitMs ?? 400);
+        }
+        await save(name, (path) => page.screenshot({ ...shotOpts, path, fullPage: false }));
+      } catch (e) {
+        result.issues.push(`${name}: ${(e as Error).message.split('\n')[0]}`);
+      }
+      if (c.click) {
+        // Reset state opened by the click before the next capture.
+        await gotoAndSettle(page, job.url, cfg.timeoutMs, cfg.settleMs);
+        if (cfg.hide?.length) {
+          const sel = cfg.hide.map((h) => `:is(${h}):not(html):not(body):not(main)`).join(',');
+          await page.addStyleTag({ content: `${sel}{display:none !important}` }).catch(() => {});
+        }
+      }
     }
   } finally {
     await context.close().catch(() => {});
@@ -350,6 +407,7 @@ export async function main(argv = process.argv.slice(2)) {
     maxSections: cfg.maxSections ?? 30,
     maxFullPageHeight: num(args['max-height'], cfg.maxFullPageHeight ?? 15000),
     viewportOnly: args['viewport-only'] === true || cfg.viewportOnly === true,
+    viewport: args['first-screen'] === true || cfg.viewport === true,
   } as const;
   const concurrency = num(args.concurrency, cfg.concurrency ?? 2);
 

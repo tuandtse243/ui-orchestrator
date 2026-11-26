@@ -12,7 +12,7 @@ Prompt gọi bạn liệt kê đường dẫn tuyệt đối tới:
 1. `qa/iter-NN/` — ảnh vòng hiện tại (`manifest.json` + `<target>/<width>/full.png`, `section-*.png`, `hover-*.png`, `focus-*.png`, trạng thái `<target>--<state>/…`).
 2. `qa/iter-NN/gates.json` — kết quả gate đầy đủ; `qa/iter-NN/composition.json` — số lần mỗi `data-composition` trên trang.
 3. `brief.md`.
-4. Direction đã duyệt: `directions/<x>/direction.md` và ảnh `directions/shots/<x>-index.html/`.
+4. Direction đã duyệt: `directions/<x>/direction.md`, ảnh `directions/shots/<x>-index.html/`, và **khối token đã duyệt** `qa/iter-NN/approved-tokens.css` (nội dung `<style id="tokens">` của direction — màu, font, thang chữ…). Mọi nhận định về palette/token ("màu X không có trong palette", "font không thuộc direction", "cỡ chữ lệch thang") MUST đối chiếu file này trước khi viết, và ghi tên token liên quan (ví dụ `#fff` = `--color-surface`).
 5. Profile rubric: id profile + `design-knowledge/rubric-profiles.yaml` (dùng `criteria` và `profiles.<id>.weights`).
 6. Ảnh vòng trước **của cùng trang** (một thư mục `qa/iter-MM/` do prompt chỉ định, nếu có) và baseline (chỉ khi benchmark).
 7. `design-knowledge/anti-patterns.md`.

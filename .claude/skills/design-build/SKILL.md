@@ -7,16 +7,22 @@ description: Bước Build của /design — scaffold projects/<slug>/site/ từ
 
 Đọc: `ledger.md` (direction đã duyệt, khác biệt có chủ ý, xung đột), `brief.md` (page inventory, trạng thái), `content.md` (copy, image plan), `directions/<duyệt>/index.html` + `direction.md` + ảnh `directions/shots/<duyệt>-index.html/`, track pack trong ledger nếu có (Checklist UX bắt buộc), `studio-starter/README.md`.
 
-Lệnh chạy trong `projects/<slug>/site/`. Chromium/Playwright cần Bash `dangerouslyDisableSandbox: true`. Server chỉ dùng cổng **4400–4499**; tắt server mình mở khi xong.
+Lệnh chạy trong `projects/<slug>/site/`. Bash cần `dangerouslyDisableSandbox: true` cho: Chromium/Playwright (shoot, gates, check:composition), `npm ci` (mạng), `git init`/`git commit` trong `site/` (sandbox chặn copy hook template của git). Server chỉ dùng cổng **4400–4499**; tắt server mình mở khi xong bằng `kill $(lsof -tiTCP:44NN -sTCP:LISTEN)` — tiến trình đổi tên thành `next-server` nên `pkill -f "next start"` không bắt được.
 
 ## 1. Scaffold (chỉ lần đầu — bỏ qua nếu `site/package.json` đã có)
 
 ```
 rsync -a --exclude node_modules --exclude .next --exclude 'qa/output' --exclude 'qa/iter-*' --exclude test-results \
   studio-starter/ projects/<slug>/site/
-cd projects/<slug>/site && npm ci && npm run build
+cd projects/<slug>/site
+# Dùng lại node_modules của starter khi lock giống hệt (nhanh, không cần mạng); khác → npm ci
+if cmp -s package-lock.json ../../../studio-starter/package-lock.json && [ -d ../../../studio-starter/node_modules ]; then
+  cp -Rc ../../../studio-starter/node_modules ./node_modules 2>/dev/null || cp -R ../../../studio-starter/node_modules ./node_modules
+else npm ci; fi
+npm run build
 git init -q && git add -A && git commit -qm "scaffold from studio-starter"   # repo riêng của site (projects/ không vào repo studio)
 ```
+(`cp -c` dùng clone APFS trên macOS — gần như không tốn dung lượng; `.gitignore` của starter đã bỏ `node_modules`.)
 Build MUST thành công **trước khi thêm trang nào**. Lỗi → sửa môi trường, không đi tiếp. Ghi phiên bản starter (`version` trong `package.json`) vào ledger (dòng "Phiên bản starter kit"). Trang cần build lấy từ cột "Trong phạm vi build" của `brief.md`; cập nhật bảng "Trang trong phạm vi build" của ledger khi bắt đầu/xong mỗi trang.
 
 ## 2. Port token (nguồn duy nhất)
@@ -38,18 +44,20 @@ Component chỉ dùng `var(--…)` và mixin trong `styles/_mixins.scss`. Không
   npm run check:composition -- --base-url http://localhost:44NN --routes <route>   # exit 1: lặp > 2 lần hoặc section thiếu data-composition
   ```
 - **Component**: tách component dùng lại khi cùng một UI xuất hiện ≥2 lần; dùng Radix wrapper có sẵn trong `components/ui/` cho dialog, menu, tabs, popover, select; style bằng SCSS module.
-- **Responsive**: thiết kế chủ đích ở 375, 768, 1440 (không chỉ co lại); không tràn ngang; vùng chạm ≥ 44px trên mobile.
+- **Responsive**: thiết kế chủ đích ở 375, 768, 1440 (không chỉ co lại); không tràn ngang; vùng chạm ≥ 44px trên mobile; chữ và nội dung giữ lề ≥ 12px ở 375 — chỉ ảnh/nền tràn mép có chủ đích được gắn `data-bleed`.
+- **CTA chính** của mỗi trang gắn `data-primary-cta` và MUST nằm trong màn hình đầu ở 1440 và 375 (gate `layout` kiểm).
 - **Tương tác**: mọi phần tử tương tác có hover, `:focus-visible` nhìn thấy được (dùng `--color-focus`, `--focus-ring-width`), và `disabled` khi phù hợp (nút gửi khi đang gửi, hết hàng…).
 - **Motion**: theo mức motion của direction; animation trang trí tắt dưới `prefers-reduced-motion: reduce` (globals đã thu ngắn duration; JS/rAF motion phải tự kiểm tra `matchMedia`). Nội dung không được bắt đầu ở opacity 0 mà không có phương án reduced-motion.
 - **Trạng thái ứng dụng** (mọi trạng thái brief liệt kê): đọc `?state=` bằng `parseState` trong `lib/states.ts` (thêm giá trị riêng nếu cần, ví dụ `out-of-stock`, `submitting`, `success`), dữ liệu giả trong `lib/fixtures/`, phần tử gốc của trạng thái có `data-state="<state>"`. Mở được mọi trạng thái mà không cần backend. Form marketing cũng dùng cơ chế này cho lỗi/thành công.
 - **Checklist track pack** (nếu ledger có pack): đi qua "Checklist UX bắt buộc", đánh dấu từng mục đã làm hoặc lý do không áp dụng (ghi vào `site/BUILD-NOTES.md` — file này không gửi cho critic).
-- Thay trang kit mẫu `app/page.tsx` bằng trang thật; xóa component demo không dùng (`components/kit/`). Giữ `qa/`, `lib/states.ts`, route `/__states`, `/__fixtures` (chỉ mở khi `STUDIO_QA_ROUTES=1`, 404 ở production).
+- Thay trang kit mẫu `app/page.tsx` bằng trang thật; xóa demo `components/kit/` nếu không dùng. Giữ `qa/`, `lib/states.ts`, `/__fixtures` (chỉ mở khi `STUDIO_QA_ROUTES=1`, 404 ở production). Route `/__states` dùng `components/data-table/OrdersTable` và `lib/fixtures/orders.ts`: **giữ cả ba cùng nhau**, hoặc nếu site không cần bảng mẫu thì xóa `app/%5F%5Fstates/` **cùng lúc** với `components/data-table/` và `lib/fixtures/orders.ts`, rồi bỏ route `/__states` khỏi `qa/shoot.config.json` và `qa/gates.config.json`. Không xóa một nửa (build sẽ lỗi).
 
 ## 4. Cấu hình QA cho Critique
 
 Cập nhật `qa/shoot.config.json` và `qa/gates.config.json` cho các trang thật:
 - `routes`: mỗi trang đã build; `sections: "[data-section]"`; `interactions` hover + focus cho CTA chính (gắn `data-shoot="<tên>"` vào CTA); `states` cho mọi trạng thái brief liệt kê.
-- Thêm mục "Chụp thêm" của track pack (nếu có) — ví dụ màn hình đầu, menu mobile mở, trạng thái form.
+- Thêm mục "Chụp thêm" của track pack (nếu có) bằng đúng khóa cấu hình pack ghi (`"viewport": true`, `"captures": [{ "name", "scrollY", "click" }]`, `interactions[].scrollY`, `states`) — xem `studio-starter/README.md` mục Shoot.
+- `qa/gates.config.json`: giữ mặc định `layout` (lề 12px ở 375; CTA chính qua `data-primary-cta`); chỉ đặt `layout.primaryCta` khi mọi route có cùng selector.
 - `baseUrl`: `http://localhost:44NN` (cổng bạn sẽ chạy).
 
 ## 5. Kiểm tra trước khi chuyển sang Critique

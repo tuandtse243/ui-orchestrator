@@ -62,7 +62,15 @@ npm run shoot -- --help
   `interactions:
   [{ "name": "cta", "selector": "…", "action": "hover" | "focus" }]` saves a cropped shot of that state.
 - Output: `<out>/<target>[--<state>]/<width>/full.png`, `section-<name>.png`, `hover-<name>.png`,
-  `focus-<name>.png`, plus `<out>/manifest.json`. Duplicate section names get `__2`, `__3` suffixes.
+  `focus-<name>.png`, `viewport.png`, `capture-<name>.png`, plus `<out>/manifest.json`.
+- Extra captures per route (all viewport-sized, at every viewport):
+  - `"viewport": true` (route, or top-level for all routes, or `--first-screen`) → `viewport.png`, the first screen.
+  - `"captures": [{ "name": "sticky-header", "scrollY": 1200 }]` → `capture-sticky-header.png` after scrolling
+    1200px (sticky header, sticky add-to-cart bar…).
+  - `"captures": [{ "name": "menu-open", "click": "[data-shoot=menu-toggle]" }]` → clicks first (mobile menu, FAQ
+    item, cart drawer), shoots, then reloads the page so later captures start clean. `scrollY` + `click` combine;
+    `waitMs` (default 400) waits after the scroll/click.
+  - `interactions[].scrollY` scrolls before the hover/focus shot (e.g. focus of a sticky CTA). Duplicate section names get `__2`, `__3` suffixes.
 - `file://` URLs shoot self-contained local pages (direction HTML); spaces in the path may be raw or `%20`; the
   target folder is named after the last two path segments (`a-index.html`). `gates` accepts `file://` too.
 - **Reveal mode** (default for third-party `http(s)` `--url` targets; never for `--base-url` routes, localhost or
@@ -114,10 +122,13 @@ and exits `1` when `pass` is false (`2` on bad usage). A failed gate is never of
 | `focus-visible` | Tab through the page; each focused element needs an indicator with ≥ 3:1 contrast — outline or box-shadow vs the adjacent background, or a border/background change (new vs old color). Fails if visible interactive elements exist but Tab reaches none |
 | `overflow` | `scrollWidth > clientWidth` fails, at 375/768/1440 (offending elements listed) |
 | `reduced-motion` | with `prefers-reduced-motion: reduce`, after load + scroll. FAIL: running or declared CSS/WAAPI animation > 10ms; JS/rAF motion (computed transform/opacity changes between two samples 300ms apart); text left at opacity < 0.1 (ignores aria-hidden, inert, `visibility:hidden`, `pointer-events:none`). WARN: motion transitions, autoplay video. Essential motion is exempt: `data-motion="essential"`, `role=progressbar`, `aria-busy=true` |
+| `layout` | (a) at 375px (`layout.gutterViewport`) visible text and content boxes (img, video, svg, canvas, button, input, select, textarea, iframe ≥ 24px) must keep ≥ 12px (`layout.minGutter`) from both viewport edges; exempt: inside `[data-bleed]` (intentional full-bleed image/background), hidden/aria-hidden, fixed layers, horizontally scrolling or clipping containers. (b) the primary CTA (`layout.primaryCta` / `--primary-cta`, else `[data-primary-cta]` when the page has one) must be fully inside the first screen at 1440 and 375 (`layout.ctaViewports`); a configured selector missing on a page fails |
 | `lighthouse` | performance category, mobile by default, 3 runs, median ≥ budget (default 0.7); needs ≥ ⌈runs/2⌉ successful runs. `--lh-runs`, `--lh-budget`, `--lh-form-factor desktop` |
 
 Config (`qa/gates.config.json`): `baseUrl`, `routes`, `a11yViewports`, `overflowViewports`,
-`axe.failImpacts`, `axe.exclude`, `focus.maxTabs`, `lighthouse.{runs,budget,formFactor,routes}`.
+`axe.failImpacts`, `axe.exclude`, `focus.maxTabs`, `layout.{minGutter,gutterViewport,primaryCta,ctaViewports}`,
+`lighthouse.{runs,budget,formFactor,routes}`. Mark the main CTA of each page with `data-primary-cta` and full-bleed
+media/backgrounds with `data-bleed`.
 
 ## Tests
 
