@@ -19,7 +19,8 @@ npx playwright install chromium     # browser for shoot, gates and e2e tests
 ```bash
 npm run dev          # http://localhost:3000 (PORT=4000 npm run dev for another port)
 npm run build        # production build
-npm run start        # serve the build on http://localhost:3000 (npm run start -- -p 4000)
+npm run start        # serve the build on http://localhost:3000 (npm run start -- -p 4000); QA routes 404
+npm run start:qa     # same, with QA routes enabled (STUDIO_QA_ROUTES=1) — use this for shoot/gates/tests
 npm run typecheck    # tsc --noEmit
 ```
 
@@ -29,15 +30,21 @@ Routes:
 |---|---|
 | `/` | kit page: hero, Radix primitives, token preview, sample table |
 | `/__states?state=default\|loading\|empty\|error\|many` | sample data table in every app state (fake data) |
-| `/__fixtures/bad` | deliberately broken page used to prove the gates fail (low contrast, 600px element, motion ignoring reduced-motion) |
+| `/__fixtures/bad` | deliberately broken page: low-contrast text, ~3.1:1 text on a gradient, ~1.1:1 focus ring, 600px element, CSS + rAF motion and text stuck at opacity 0 under reduced motion |
+| `/__fixtures/no-tab` | interactive elements that Tab can never reach (focus-visible must fail) |
+
+QA routes (`/__states`, `/__fixtures/*`) are always available in `npm run dev`. In production they
+return 404 unless the server runs with `STUDIO_QA_ROUTES=1` (`npm run start:qa`), so client sites
+never ship them publicly.
 
 `shoot` and `gates` need a running server. Use the production server for stable numbers:
-`npm run build && npm run start`, then in a second terminal run the commands below.
+`npm run build && npm run start:qa`, then in a second terminal run the commands below.
 
 ## Shoot (screenshots)
 
 ```bash
-npm run shoot -- --iter 1                 # qa/shoot.config.json → qa/iter-01/
+npm run shoot -- --iter 1                 # qa/shoot.config.json → qa/iter-01/ (refuses if it exists)
+npm run shoot -- --iter 2 --qa-dir ../qa  # → ../qa/iter-02/ ; add --force to rewrite an existing round
 npm run shoot -- --out qa/output/try      # any folder
 npm run shoot -- --url https://example.com --url https://example.org/pricing --out /abs/path/refs
 npm run shoot -- --base-url http://localhost:4000 --routes /,/about --viewports 1440,375
@@ -48,14 +55,20 @@ npm run shoot -- --help
   `{ name, path|url, sections, states, stateParam, interactions, waitFor }`), `viewports`
   (default `[1440, 768, 375]`), `sections` (default selector, e.g. `[data-section]`), `hide`
   (selectors hidden before shooting, e.g. cookie banners), `timeoutMs`, `concurrency`.
-- `states: ["empty", "error"]` opens `?state=empty` etc. `interactions:
+- `states: ["empty", "error"]` opens `?state=empty` etc. and requires `[data-state="empty"]` on the page:
+  missing → job status `state-missing` for routes on `baseUrl`; only a warning for absolute URLs
+  (third-party apps rarely emit it). Override with `"assertState": true|false` per route.
+  `interactions:
   [{ "name": "cta", "selector": "…", "action": "hover" | "focus" }]` saves a cropped shot of that state.
 - Output: `<out>/<target>[--<state>]/<width>/full.png`, `section-<name>.png`, `hover-<name>.png`,
-  `focus-<name>.png`, plus `<out>/manifest.json`.
+  `focus-<name>.png`, plus `<out>/manifest.json`. Duplicate section names get `__2`, `__3` suffixes.
 - External sites: navigation errors, timeouts, HTTP errors and captcha/bot walls are recorded in
   `manifest.json` (`status: ok | http-error | blocked | timeout | error`) instead of crashing.
   A partial screenshot is still saved when the page rendered. Exit code is 0 unless `--strict`.
-- `--iter N` writes to `qa/iter-NN/`; earlier rounds are kept.
+- Each job also lists `issues` (missing sections, `waitFor` not found, failed interaction or screenshot)
+  and `warnings`. `--strict` exits 1 when any job failed or has issues.
+- `--iter N` (positive integer) writes to `<qa-dir>/iter-NN/` (`--qa-dir`, default `qa`). An existing,
+  non-empty round is never overwritten unless `--force` (which clears it first); exit code 2 otherwise.
 - `--out`, `--config` and other relative paths resolve from `studio-starter/`. When driving it
   from elsewhere (e.g. `npm --prefix studio-starter run shoot -- …`), pass absolute paths.
 
@@ -63,24 +76,29 @@ npm run shoot -- --help
 
 ```bash
 npm run gates                             # qa/gates.config.json, incl. Lighthouse (3 runs)
-npm run gates -- --no-lighthouse          # fast
+npm run gates -- --no-lighthouse --allow-partial   # fast; partial runs need --allow-partial to pass
 npm run gates -- --url http://localhost:4000/ --url http://localhost:4000/shop --out /abs/gates.json
-npm run gates -- --only contrast,overflow --url http://localhost:3000/__fixtures/bad
+npm run gates -- --only contrast,overflow --allow-partial --url http://localhost:3000/__fixtures/bad
 npm run gates -- --help
 ```
 
 Writes `qa/output/gates.json` (or `--out`) shaped as
-`{ "pass": bool, "gates": { "<gate>": { "pass", "skipped?", "details" } }, "meta": {…} }`
-and exits `1` when any gate fails (`2` on bad usage). A failed gate is never offset by another.
+`{ "pass": bool, "complete": bool, "gates": { "<gate>": { "pass", "skipped?", "details" } }, "meta": {…} }`
+and exits `1` when `pass` is false (`2` on bad usage). A failed gate is never offset by another.
+
+- A run with skipped gates (`--only`, `--no-lighthouse`) has `complete: false` and `pass: false`
+  unless `--allow-partial` is given; then `pass` reflects the gates that ran (`ranGatesPass`).
+- A target that does not load cleanly — HTTP ≥ 400, timeout, network error, bot wall — fails every
+  gate, Lighthouse included.
 
 | Gate | Check |
 |---|---|
-| `axe` | axe-core WCAG 2.x A/AA; fails on `serious`/`critical` (color-contrast reported separately) |
-| `contrast` | axe `color-contrast` (WCAG AA); any violation fails |
-| `focus-visible` | Tab through the page; each focused element must show an outline or change box-shadow/border/background |
+| `axe` | axe-core WCAG 2.x A/AA; fails on `serious`/`critical` (color-contrast reported separately). Runs after scrolling the whole page and finishing reveal animations |
+| `contrast` | axe `color-contrast` (WCAG AA); any violation fails. Nodes axe cannot decide (gradients, images, overlap) are pixel-sampled: element screenshot with vs without text, background under the glyphs, 10th-percentile contrast must be ≥ 4.5:1 (3:1 large text); unresolvable nodes fail |
+| `focus-visible` | Tab through the page; each focused element needs an indicator with ≥ 3:1 contrast — outline or box-shadow vs the adjacent background, or a border/background change (new vs old color). Fails if visible interactive elements exist but Tab reaches none |
 | `overflow` | `scrollWidth > clientWidth` fails, at 375/768/1440 (offending elements listed) |
-| `reduced-motion` | with `prefers-reduced-motion: reduce`, after load + scroll: any running or declared animation > 10ms on a non-essential element fails; motion transitions, autoplay video and text left at opacity < 0.1 are warnings. Mark essential motion with `data-motion="essential"` (also exempt: `role=progressbar`, `aria-busy=true`) |
-| `lighthouse` | performance category, mobile by default, 3 runs, median ≥ budget (default 0.7). `--lh-runs`, `--lh-budget`, `--lh-form-factor desktop` |
+| `reduced-motion` | with `prefers-reduced-motion: reduce`, after load + scroll. FAIL: running or declared CSS/WAAPI animation > 10ms; JS/rAF motion (computed transform/opacity changes between two samples 300ms apart); text left at opacity < 0.1 (ignores aria-hidden, inert, `visibility:hidden`, `pointer-events:none`). WARN: motion transitions, autoplay video. Essential motion is exempt: `data-motion="essential"`, `role=progressbar`, `aria-busy=true` |
+| `lighthouse` | performance category, mobile by default, 3 runs, median ≥ budget (default 0.7); needs ≥ ⌈runs/2⌉ successful runs. `--lh-runs`, `--lh-budget`, `--lh-form-factor desktop` |
 
 Config (`qa/gates.config.json`): `baseUrl`, `routes`, `a11yViewports`, `overflowViewports`,
 `axe.failImpacts`, `axe.exclude`, `focus.maxTabs`, `lighthouse.{runs,budget,formFactor,routes}`.
@@ -88,8 +106,8 @@ Config (`qa/gates.config.json`): `baseUrl`, `routes`, `a11yViewports`, `overflow
 ## Tests
 
 ```bash
-npm run test:e2e                                    # builds + starts a server on :3100, runs qa/tests
-E2E_BASE_URL=http://localhost:3000 npm run test:e2e # reuse a running server
+npm run test:e2e                                    # builds + runs start:qa on :3100 (E2E_PORT to change), runs qa/tests
+E2E_BASE_URL=http://localhost:3000 npm run test:e2e # reuse a running server (dev, or start:qa)
 ```
 
 `qa/tests/keyboard.spec.ts` drives every primitive with Tab, arrows, Enter, Space, Escape.
@@ -109,7 +127,8 @@ npm run tokens:use   -- styles/tokens/examples/default.css  # back to default
 ## App states
 
 `lib/states.ts` parses `?state=` (`default | loading | empty | error | many`); fake data lives in
-`lib/fixtures/`. Any page can follow the `/__states` pattern so critique can screenshot each state
+`lib/fixtures/`. The rendered state UI carries `data-state="<state>"` (shoot checks it); long tables grow
+with the page rather than scrolling inside a box, so screenshots show every row. Any page can follow the `/__states` pattern so critique can screenshot each state
 without a backend (`states` in the shoot config).
 
 ## Layout

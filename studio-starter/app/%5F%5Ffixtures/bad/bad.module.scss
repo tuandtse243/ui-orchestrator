@@ -1,5 +1,8 @@
 // Test fixture only: raw values here are intentional, to make gates fail.
 .main {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
   padding: var(--space-5);
 }
 
@@ -9,10 +12,41 @@
   padding: var(--space-3);
 }
 
+// White on #8f8f8f..#979797 ≈ 3.2:1..2.9:1 — axe reports gradients as "incomplete".
+.gradientButton {
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #8f8f8f, #979797);
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+}
+
+// Focus ring almost the same color as the page background (~1.1:1).
+.weakFocus {
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid #ece9e2;
+    outline-offset: 2px;
+  }
+}
+
 .tooWide {
   width: 600px;
   padding: var(--space-3);
   border: 1px solid var(--color-border);
+}
+
+// A reveal that never ran: content stays invisible.
+.neverRevealed {
+  opacity: 0;
 }
 
 @keyframes spin {
@@ -25,7 +59,12 @@
 .spinner.spinner {
   width: 48px;
   height: 48px;
-  margin-top: var(--space-5);
   background: var(--color-accent);
   animation: spin 1.2s linear infinite !important;
+}
+
+.rafBox {
+  width: 48px;
+  height: 48px;
+  background: var(--color-danger);
 }

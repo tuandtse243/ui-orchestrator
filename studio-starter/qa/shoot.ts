@@ -12,17 +12,27 @@
  *   --base-url URL       overrides config.baseUrl (also env BASE_URL)
  *   --viewports 1440,768,375
  *   --sections SELECTOR  section selector for every route ("" or --no-sections to skip)
- *   --iter N             write to <qa-dir>/iter-NN (qa-dir default: qa)
- *   --out DIR            write to DIR (wins over --iter)
+ *   --iter N             write to <qa-dir>/iter-NN; N must be a positive integer. Refuses to write into an
+ *                        existing non-empty iter folder unless --force
+ *   --qa-dir DIR         parent folder for --iter (default: qa, relative to the cwd)
+ *   --force              with --iter: delete and rewrite an existing iter-NN folder
+ *   --out DIR            write to DIR (wins over --iter; no overwrite check)
  *   --timeout MS         navigation timeout per page (default 30000)
  *   --concurrency N      parallel pages (default 2)
  *   --hide SELECTORS     comma list hidden before shooting (cookie banners etc.)
- *   --strict             exit 1 if any target failed (default: record in manifest, exit 0)
+ *   --strict             exit 1 if any job failed, counting `issues` (missing sections, waitFor, interaction or
+ *                        screenshot failures) as failures too. Default: record in manifest, exit 0.
  *
  * Output: <out>/<target-slug>/<width>/{full.png, section-<name>.png, <hover|focus>-<name>.png}
- *         <out>/manifest.json with per-target status (ok | http-error | blocked | timeout | error).
+ *         Duplicate section names get `__2`, `__3` suffixes (e.g. section-hero__2.png).
+ *         <out>/manifest.json with per-job status (ok | http-error | blocked | timeout | error | state-missing),
+ *         `issues` (count as failures under --strict) and `warnings` (never fail).
+ *
+ * States: with `states` on a route, the page opened with ?state=<s> must contain [data-state="<s>"].
+ * Missing → status `state-missing` for routes on baseUrl (assertState defaults to true for relative paths),
+ * only a warning for absolute URLs (assertState defaults to false). Override per route with `assertState`.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, resolve } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
@@ -65,6 +75,8 @@ export interface RouteSpec {
   interactions?: Interaction[];
   /** Selector to wait for before shooting. */
   waitFor?: string;
+  /** Require [data-state="<state>"] after opening a state (default: true for relative paths, false for URLs). */
+  assertState?: boolean;
 }
 
 export interface ShootConfig {
@@ -90,20 +102,34 @@ interface Job {
   state?: string;
   viewport: number;
   spec: RouteSpec;
+  assertState: boolean;
 }
+
+type ShotStatus = NavStatus | 'state-missing';
 
 interface ShotResult {
   target: string;
   url: string;
   state?: string;
   viewport: number;
-  status: NavStatus;
+  status: ShotStatus;
   httpStatus?: number;
   title?: string;
   error?: string;
   files: string[];
   sectionsFound: number;
+  /** Problems with requested shots; failures under --strict. */
+  issues: string[];
+  /** Informational only. */
   warnings: string[];
+}
+
+/** Unique name: base, base__2, base__3 … (never collides with an existing name). */
+function uniqueName(base: string, used: Set<string>): string {
+  let name = base;
+  for (let n = 2; used.has(name); n++) name = `${base}__${n}`;
+  used.add(name);
+  return name;
 }
 
 function usage(): never {
@@ -123,6 +149,7 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
     status: 'ok',
     files: [],
     sectionsFound: 0,
+    issues: [],
     warnings: [],
   };
   const context = await browser.newContext({
@@ -139,7 +166,7 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
       await fn(path);
       result.files.push(relative(outDir, path));
     } catch (e) {
-      result.warnings.push(`${name}: ${(e as Error).message.split('\n')[0]}`);
+      result.issues.push(`${name}: ${(e as Error).message.split('\n')[0]}`);
     }
   };
 
@@ -150,8 +177,19 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
 
     if (job.spec.waitFor) {
       await page.waitForSelector(job.spec.waitFor, { timeout: cfg.timeoutMs }).catch(() => {
-        result.warnings.push(`waitFor "${job.spec.waitFor}" not found`);
+        result.issues.push(`waitFor "${job.spec.waitFor}" not found`);
       });
+    }
+    if (job.state && result.status === 'ok') {
+      const sel = `[data-state="${job.state.replace(/"/g, '\\"')}"]`;
+      const found = await page.locator(sel).count().catch(() => 0);
+      if (!found) {
+        const msg = `state "${job.state}" not rendered: no ${sel} on page`;
+        if (job.assertState) {
+          result.status = 'state-missing';
+          result.error = msg;
+        } else result.warnings.push(`${msg} (app may not emit data-state)`);
+      }
     }
     if (cfg.hide?.length) {
       await page.addStyleTag({ content: `${cfg.hide.join(',')}{display:none !important}` }).catch(() => {});
@@ -165,18 +203,20 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
     if (sectionSel) {
       const handles = await page.$$(sectionSel);
       result.sectionsFound = handles.length;
-      const used = new Map<string, number>();
+      if (!handles.length) result.issues.push(`no sections match "${sectionSel}"`);
+      if (handles.length > cfg.maxSections) result.warnings.push(`${handles.length} sections, only first ${cfg.maxSections} shot`);
+      const used = new Set<string>();
       for (const [i, h] of handles.slice(0, cfg.maxSections).entries()) {
         const box = await h.boundingBox().catch(() => null);
-        if (!box || box.width < 2 || box.height < 2) continue;
+        if (!box || box.width < 2 || box.height < 2) {
+          result.warnings.push(`section #${i + 1} has no visible box; skipped`);
+          continue;
+        }
         const raw =
           (await h.getAttribute('data-section').catch(() => null)) ||
           (await h.getAttribute('id').catch(() => null)) ||
           String(i + 1).padStart(2, '0');
-        let name = slugify(raw);
-        const n = used.get(name) ?? 0;
-        used.set(name, n + 1);
-        if (n) name = `${name}-${n + 1}`;
+        const name = uniqueName(slugify(raw), used);
         await save(`section-${name}`, (path) => h.screenshot({ ...shotOpts, path }));
       }
     }
@@ -184,7 +224,7 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
     for (const it of job.spec.interactions ?? []) {
       await shootInteraction(page, it, async (name, clip) =>
         save(name, (path) => page.screenshot({ ...shotOpts, path, clip })),
-      ).catch((e) => result.warnings.push(`${it.action}-${it.name}: ${(e as Error).message.split('\n')[0]}`));
+      ).catch((e) => result.issues.push(`${it.action}-${it.name}: ${(e as Error).message.split('\n')[0]}`));
     }
   } finally {
     await context.close().catch(() => {});
@@ -262,12 +302,21 @@ export async function main(argv = process.argv.slice(2)) {
   const concurrency = num(args.concurrency, cfg.concurrency ?? 2);
 
   const iter = str(args.iter);
+  if (args.iter !== undefined && !(iter && /^[1-9]\d*$/.test(iter))) {
+    console.error(`shoot: --iter must be a positive integer (got "${iter ?? args.iter}")`);
+    process.exit(2);
+  }
   const outDir = resolve(
     str(args.out) ??
       (iter
-        ? join(str(args['qa-dir']) ?? 'qa', `iter-${String(Number(iter)).padStart(2, '0')}`)
+        ? join(str(args['qa-dir']) ?? 'qa', `iter-${iter.padStart(2, '0')}`)
         : join('qa', 'output', `shoot-${new Date().toISOString().replace(/[:.]/g, '-')}`)),
   );
+  if (iter && !str(args.out) && existsSync(outDir) && readdirSync(outDir).length && !args.force) {
+    console.error(`shoot: ${outDir} already exists; earlier rounds are kept. Use the next --iter, or --force to overwrite.`);
+    process.exit(2);
+  }
+  if (iter && !str(args.out) && args.force) rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
 
   // Expand routes × states × viewports into jobs.
@@ -283,14 +332,14 @@ export async function main(argv = process.argv.slice(2)) {
       console.error(`shoot: ${(e as Error).message}`);
       process.exit(2);
     }
-    let base = slugify(spec.name ?? (spec.url || /^https?:/.test(target) ? url : target === '/' ? 'home' : target));
-    while (usedSlugs.has(base)) base = `${base}-x`;
-    usedSlugs.add(base);
+    const absolute = Boolean(spec.url) || /^https?:/i.test(target);
+    const base = uniqueName(slugify(spec.name ?? (absolute ? url : target === '/' ? 'home' : target)), usedSlugs);
+    const assertState = spec.assertState ?? !absolute;
     const states = spec.states?.length ? spec.states : [undefined];
     for (const state of states) {
       const sUrl = state ? withParam(url, spec.stateParam ?? cfg.stateParam ?? 'state', state) : url;
       const slug = state ? `${base}--${slugify(state)}` : base;
-      for (const viewport of vps) jobs.push({ slug, url: sUrl, state, viewport, spec });
+      for (const viewport of vps) jobs.push({ slug, url: sUrl, state, viewport, spec, assertState });
     }
   }
 
@@ -302,13 +351,14 @@ export async function main(argv = process.argv.slice(2)) {
     results = await pool(jobs, concurrency, async (job) => {
       try {
         const r = await shootJob(browser, job, full, outDir);
-        const mark = r.status === 'ok' ? 'ok ' : r.status.toUpperCase();
-        console.log(`  ${mark} ${job.slug} @${job.viewport}: ${r.files.length} files${r.error ? ` (${r.error})` : ''}`);
+        const mark = r.status === 'ok' ? (r.issues.length ? 'ok*' : 'ok ') : r.status.toUpperCase();
+        const extra = [r.error, ...r.issues].filter(Boolean).join('; ');
+        console.log(`  ${mark} ${job.slug} @${job.viewport}: ${r.files.length} files${extra ? ` (${extra})` : ''}`);
         return r;
       } catch (e) {
         return {
           target: job.slug, url: job.url, state: job.state, viewport: job.viewport,
-          status: 'error' as const, error: (e as Error).message.split('\n')[0], files: [], sectionsFound: 0, warnings: [],
+          status: 'error' as const, error: (e as Error).message.split('\n')[0], files: [], sectionsFound: 0, issues: [], warnings: [],
         };
       }
     });
@@ -316,7 +366,9 @@ export async function main(argv = process.argv.slice(2)) {
     await browser.close();
   }
 
-  const failures = results.filter((r) => r.status !== 'ok');
+  const strict = args.strict === true;
+  const failures = results.filter((r) => r.status !== 'ok' || (strict && r.issues.length));
+  const issues = results.reduce((n, r) => n + r.issues.length, 0);
   const files = results.reduce((n, r) => n + r.files.length, 0);
   const manifest = {
     generatedAt: new Date().toISOString(),
@@ -325,12 +377,13 @@ export async function main(argv = process.argv.slice(2)) {
     config: cfgPath ?? null,
     baseUrl: baseUrl ?? null,
     viewports: vps,
-    summary: { jobs: results.length, files, failures: failures.length, byStatus: countBy(results.map((r) => r.status)) },
+    strict,
+    summary: { jobs: results.length, files, failures: failures.length, issues, byStatus: countBy(results.map((r) => r.status)) },
     results,
   };
   writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
-  console.log(`shoot: ${files} files, ${failures.length} failed jobs → ${join(outDir, 'manifest.json')}`);
-  if (failures.length && args.strict) process.exit(1);
+  console.log(`shoot: ${files} files, ${failures.length} failed jobs, ${issues} issues → ${join(outDir, 'manifest.json')}`);
+  if (failures.length && strict) process.exit(1);
 }
 
 function countBy(xs: string[]) {
