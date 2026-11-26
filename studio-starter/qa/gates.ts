@@ -775,7 +775,7 @@ export async function main(argv = process.argv.slice(2)) {
     const r = gates[g];
     const extra =
       g === 'lighthouse' && !r.skipped
-        ? ' ' + Object.entries(per.lighthouse).map(([u, v]) => `${u}=${(v as { median: number | null }).median}`).join(' ')
+        ? ' ' + Object.entries(per.lighthouse).map(([u, v]) => `${u}=${(v as { median?: number | null }).median ?? 'n/a'}`).join(' ')
         : '';
     console.log(`${r.skipped ? 'SKIP' : r.pass ? 'PASS' : 'FAIL'}  ${g}${extra}`);
   }

@@ -15,7 +15,7 @@
  *   --iter N             write to <qa-dir>/iter-NN; N must be a positive integer. Refuses to write into an
  *                        existing non-empty iter folder unless --force
  *   --qa-dir DIR         parent folder for --iter (default: qa, relative to the cwd)
- *   --force              allow --iter to overwrite an existing iter-NN folder
+ *   --force              with --iter: delete and rewrite an existing iter-NN folder
  *   --out DIR            write to DIR (wins over --iter; no overwrite check)
  *   --timeout MS         navigation timeout per page (default 30000)
  *   --concurrency N      parallel pages (default 2)
@@ -32,7 +32,7 @@
  * Missing → status `state-missing` for routes on baseUrl (assertState defaults to true for relative paths),
  * only a warning for absolute URLs (assertState defaults to false). Override per route with `assertState`.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, resolve } from 'node:path';
 import { chromium, type Browser, type Page } from 'playwright';
@@ -316,6 +316,7 @@ export async function main(argv = process.argv.slice(2)) {
     console.error(`shoot: ${outDir} already exists; earlier rounds are kept. Use the next --iter, or --force to overwrite.`);
     process.exit(2);
   }
+  if (iter && !str(args.out) && args.force) rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
 
   // Expand routes × states × viewports into jobs.
