@@ -25,7 +25,7 @@
 ## 4. M0 · Baseline
 
 - [x] 4.1 Chạy Claude chưa có skill trên 3 brief benchmark, mỗi brief trong một phiên mới với cùng prompt chuẩn, ghi prompt vào `benchmark/baseline/PROMPT.md`; kiểm tra mỗi brief có code chạy được
-- [ ] 4.2 Chụp baseline bằng `shoot.ts`, chạy `gates.ts`, lưu ảnh, JSON gate, phiên bản model, ngày, thời gian và token ước tính vào `benchmark/baseline/<brief>/`; kiểm tra đủ 3 thư mục
+- [x] 4.2 Chụp baseline bằng `shoot.ts`, chạy `gates.ts`, lưu ảnh, JSON gate, phiên bản model, ngày, thời gian và token ước tính vào `benchmark/baseline/<brief>/`; kiểm tra đủ 3 thư mục
 - [x] 4.3 Viết công cụ so sánh mù: một trang HTML hiển thị hai bộ ảnh nhãn X/Y ngẫu nhiên, ghi lựa chọn + lý do, giải mã sau khi chọn; kiểm tra thứ tự đổi giữa các lần mở
 
 ## 5. M0 · Spike nguồn research
