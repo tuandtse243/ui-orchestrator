@@ -1,9 +1,12 @@
 /**
  * Token file tool.
  *   tsx scripts/tokens.ts check <file>   validate a token file against FORMAT.md
- *   tsx scripts/tokens.ts use <file>     validate, then copy it to styles/tokens/tokens.css
+ *   tsx scripts/tokens.ts use <file>     validate, then write it to styles/tokens/tokens.css
+ *
+ * <file> is a token `.css` file or a direction page (`.html`/`.htm`); for a page, the contents of its single
+ * `<style id="tokens">` element are extracted and used verbatim (FORMAT.md rule 6).
  */
-import { readFileSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const REQUIRED_TOKENS = [
@@ -61,22 +64,49 @@ export function checkTokenFile(css: string): { errors: string[]; warnings: strin
   return { errors, warnings };
 }
 
+/** Extract the `<style id="tokens">` block of a direction page. Throws when there is not exactly one. */
+export function extractTokensFromHtml(html: string): string {
+  const blocks = [...html.matchAll(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi)].filter((m) =>
+    /\bid\s*=\s*(["']?)tokens\1(?=[\s>]|$)/i.test(m[1]),
+  );
+  if (blocks.length !== 1) {
+    throw new Error(`expected exactly one <style id="tokens"> element, found ${blocks.length}`);
+  }
+  return blocks[0][2].replace(/^\s*\n/, '').replace(/\s*$/, '\n');
+}
+
+/** Read a token source: a `.css` file as-is, or the tokens block of an `.html` direction page. */
+export function readTokenSource(file: string): string {
+  const raw = readFileSync(file, 'utf8');
+  return /\.html?$/i.test(file) ? extractTokensFromHtml(raw) : raw;
+}
+
 function main() {
   const [cmd, file] = process.argv.slice(2);
   if (!['check', 'use'].includes(cmd ?? '') || !file) {
-    console.error('usage: tsx scripts/tokens.ts <check|use> <token-file.css>');
+    console.error('usage: tsx scripts/tokens.ts <check|use> <token-file.css | direction.html>');
     process.exit(2);
   }
   const src = resolve(file);
-  const { errors, warnings } = checkTokenFile(readFileSync(src, 'utf8'));
+  let css: string;
+  try {
+    css = readTokenSource(src);
+  } catch (e) {
+    console.error(`error: ${src}: ${(e as Error).message}`);
+    process.exit(1);
+  }
+  const { errors, warnings } = checkTokenFile(css);
   for (const w of warnings) console.warn(`warn: ${w}`);
   for (const e of errors) console.error(`error: ${e}`);
   if (errors.length) process.exit(1);
   console.log(`ok: ${src} has all ${REQUIRED_TOKENS.length} required tokens`);
   if (cmd === 'use') {
     const dest = resolve('styles/tokens/tokens.css');
-    if (src !== dest) copyFileSync(src, dest);
-    console.log(`copied to ${dest}`);
+    if (src !== dest) {
+      const fromHtml = /\.html?$/i.test(src);
+      writeFileSync(dest, fromHtml ? `/* extracted from ${src.split('/').slice(-3).join('/')} <style id="tokens"> */\n${css}` : css);
+    }
+    console.log(`written to ${dest}`);
   }
 }
 

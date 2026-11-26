@@ -16,6 +16,8 @@
     "test:e2e": "playwright test",
     "tokens:check": "node --import tsx scripts/tokens.ts check",
     "tokens:use": "node --import tsx scripts/tokens.ts use",
+    "lint:tokens": "node --import tsx scripts/lint-tokens.ts",
+    "test:scripts": "node --import tsx --test scripts/scripts.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
