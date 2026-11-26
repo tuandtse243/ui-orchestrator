@@ -36,7 +36,7 @@
 
 ## 6. M0 · Điểm dừng
 
-- [ ] 6.1 Xác nhận: 3 bộ baseline đầy đủ, starter kit qua 3.7, `research-sources.md` thay bảng ước lượng bằng kết quả đã thử; người dùng duyệt trước khi sang M1
+- [x] 6.1 Xác nhận: 3 bộ baseline đầy đủ, starter kit qua 3.7, `research-sources.md` thay bảng ước lượng bằng kết quả đã thử; người dùng duyệt trước khi sang M1
 
 ## 7. M1 · Workflow và ledger
 
