@@ -82,6 +82,7 @@
     grid.append(col);
   });
   let record;
+  document.querySelector('#f textarea').addEventListener('input', (ev) => ev.target.setCustomValidity(''));
   const loadLabels = () => new Promise((ok, fail) => {
     // Labels live in reveal.js and are only fetched after the pick.
     const sc = document.createElement('script');
@@ -95,7 +96,8 @@
     const fd = new FormData(e.target);
     const pick = fd.get('pick');
     const reason = String(fd.get('reason') || '').trim();
-    if (!reason) return;
+    const ta = e.target.querySelector('textarea');
+    if (!reason) { ta.setCustomValidity('Ghi lý do (không chỉ khoảng trắng).'); ta.reportValidity(); return; }
     e.target.querySelectorAll('input,textarea,button').forEach((el) => (el.disabled = true));
     let labels;
     try { labels = await loadLabels(); } catch (err) { document.getElementById('revealText').textContent = String(err); document.getElementById('reveal').style.display = 'block'; return; }
