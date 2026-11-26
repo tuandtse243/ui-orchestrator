@@ -1,0 +1,4 @@
+/* lint:tokens fixture (plain CSS module). */
+.a { color: var(--color-text); }
+.b { color: #abcdef; } /* BAD */
+.c { font-size: 14px; } /* BAD */

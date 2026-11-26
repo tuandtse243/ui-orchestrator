@@ -1,5 +1,6 @@
 /** Shared helpers for qa/shoot.ts and qa/gates.ts. */
 import { existsSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import type { Browser, BrowserContext, Page } from 'playwright';
 
 export type Args = Record<string, string | boolean | string[]>;
@@ -50,8 +51,20 @@ export function loadJson<T>(path: string | undefined, fallbackPath?: string): { 
 /** http(s) URLs, and file:// URLs for local self-contained pages (e.g. direction HTML files). */
 export const isAbsoluteUrl = (s: string) => /^(https?|file):\/\//i.test(s);
 
+/** `file:///a b/x.html` (raw, unencoded) → a valid file URL; already-encoded URLs are kept. */
+export function normalizeFileUrl(u: string): string {
+  if (!/^file:\/\//i.test(u)) return u;
+  let path = u.replace(/^file:\/\//i, '');
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    /* keep raw */
+  }
+  return pathToFileURL(path).href;
+}
+
 export function resolveUrl(baseUrl: string | undefined, pathOrUrl: string): string {
-  if (isAbsoluteUrl(pathOrUrl)) return pathOrUrl;
+  if (isAbsoluteUrl(pathOrUrl)) return normalizeFileUrl(pathOrUrl);
   if (!baseUrl) throw new Error(`relative route "${pathOrUrl}" needs a baseUrl (--base-url or config.baseUrl)`);
   return new URL(pathOrUrl, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`).toString();
 }
