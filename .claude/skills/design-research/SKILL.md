@@ -24,18 +24,20 @@ Thêm góc khi brief cần (ví dụ bảng giá, onboarding). Tổng ngân sác
 
 Tầng truy cập: cờ tầng 2 trong ledger **tắt** (mặc định) → mọi researcher chỉ `tier1`. Bật → `tier1+tier2` kèm nguồn được phép. Không tự bật cờ.
 
-## 2. Fan-out song song
+## 2. Fan-out song song — pha 1: shortlist
 
-Gọi Agent tool với `subagent_type: design-researcher`, **một agent cho mỗi góc, tất cả trong cùng một message** để chạy song song. Prompt mỗi agent gồm: đường dẫn tuyệt đối repo, `slug`, đường dẫn `brief.md`, góc (id, câu hỏi, ngoài ngành?), số card tối đa, tầng cho phép, tiền tố id (`R1-`, `R2-`…). Không gửi lịch sử hội thoại.
+Gọi Agent tool với `subagent_type: design-researcher`, **một agent cho mỗi góc, tất cả trong cùng một message** để chạy song song. Prompt mỗi agent: `mode: shortlist`, đường dẫn tuyệt đối repo, `slug`, đường dẫn `brief.md`, góc (id, câu hỏi), số ứng viên tối đa cho góc, tầng cho phép (và nguồn tầng 2 được phép nếu cờ bật), tiền tố id ứng viên (`R1-`, `R2-`…). Không gửi lịch sử hội thoại. Ghi lại id của từng agent để gửi tiếp ở pha 2.
 
-Chờ tất cả trả về. Gom `cards` và `limits`.
+Researcher **chưa viết card** ở pha này; mỗi agent trả về shortlist: id ứng viên, URL, tên, ngành, lý do một dòng, đường dẫn ảnh đã chụp, trạng thái chụp, và `limits`.
 
-## 3. Lọc còn ≤ 12 card
+## 3. Chọn ≤ 12 rồi mới làm card — pha 2
 
-1. Đọc từng card (không cần mở hết ảnh; mở ảnh khi phải so hai card trùng).
-2. Loại: trùng site/trùng ý (giữ card có ảnh tốt hơn), kém liên quan đến câu hỏi brief, không có ảnh mà cũng không có giá trị riêng.
-3. Giữ tối đa **12**, trong đó **≥ 3** `outside_industry: true`. Thiếu card ngoài ngành → chạy thêm một researcher góc ngoài ngành, không hạ chuẩn.
-4. Card giữ lại: đổi tên thành `research/cards/C01.md` … `C12.md` (sửa `id` trong frontmatter); mỗi card có mục "Vì sao chọn" cụ thể. Card bị loại: chuyển sang `research/rejected/` kèm một dòng lý do loại trong `source-log.md`. Ảnh giữ nguyên chỗ.
+1. Gom shortlist vào `research/candidates.md` (một bảng, mọi ứng viên, kể cả ứng viên bị loại).
+2. **Bạn** quyết định `outside_industry` cho từng ứng viên bằng cách so ngành của ứng viên với ngành trong brief (mục Phân loại), không dùng nhãn tự gán của researcher.
+3. Loại: trùng site/trùng ý (mở ảnh để so), kém liên quan đến câu hỏi brief, không chụp được mà không có giá trị riêng.
+4. Chọn tối đa **12**, trong đó **≥ 3** ngoài ngành, mỗi ứng viên được chọn có một câu "vì sao chọn". Thiếu ứng viên ngoài ngành → chạy thêm một researcher góc ngoài ngành (pha 1), không hạ chuẩn. Gán id card `C01…C12`.
+5. Gửi danh sách được chọn cho đúng researcher đã tìm ra chúng bằng **SendMessage** (giữ context của agent): `mode: cards`, các cặp `<id ứng viên> → <Cnn>`, `outside_industry` do bạn quyết, câu "vì sao chọn". Researcher viết card đầy đủ tại `research/cards/Cnn.md`. Nếu không gửi tiếp được, gọi researcher mới với `mode: cards` kèm URL + đường dẫn ảnh của ứng viên.
+6. Ứng viên không được chọn chỉ nằm trong `candidates.md` (kèm lý do loại) và `source-log.md` — không có file card.
 
 ## 4. `research/source-log.md`
 
