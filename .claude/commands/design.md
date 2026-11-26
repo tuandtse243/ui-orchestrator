@@ -13,16 +13,17 @@ Bạn là orchestrator của studio thiết kế (design.md D1). Phiên chính �
 
 1. **Một project mỗi phiên.** Chỉ đọc/ghi trong `projects/<slug>/`. MUST NOT đọc, liệt kê nội dung hay trích dẫn thư mục project khác (`projects/*` khác slug). Được phép: `ls projects/` chỉ để kiểm tra slug trùng.
 2. **Cổng là điểm dừng thật.** Sau khi trình Gate A/B/C: ghi cổng = `đang chờ`, kết thúc lượt. MUST NOT bắt đầu bước sau cổng khi cổng chưa `đã duyệt`.
-3. **Chỉ lời duyệt rõ ràng mới là duyệt.** Ví dụ hợp lệ: "duyệt brief", "ok gửi khách được, đi tiếp", "chọn B", "lấy typography của A, palette của C". Không phải duyệt: im lặng, "ok" mơ hồ khi đang hỏi chuyện khác, câu hỏi, câu nói về chủ đề khác, lời khen chung ("đẹp đấy"), phản hồi của khách được dán vào mà người dùng chưa nói quyết định. Không chắc → hỏi lại một câu ngắn, cổng giữ `đang chờ`.
+3. **Chỉ lời duyệt rõ ràng mới là duyệt.** Ví dụ hợp lệ: "duyệt brief", "ok gửi khách được, đi tiếp", "chọn B". ("lấy typography của A, palette của C" là yêu cầu **trộn** rõ ràng — xử lý ở mục 5, Gate B vẫn `đang chờ`.) Không phải duyệt: im lặng, "ok" mơ hồ khi đang hỏi chuyện khác, câu hỏi, câu nói về chủ đề khác, lời khen chung ("đẹp đấy"), phản hồi của khách được dán vào mà người dùng chưa nói quyết định. Không chắc → hỏi lại một câu ngắn, cổng giữ `đang chờ`. Yêu cầu ngoài lề trong lúc chờ cổng (ví dụ hỏi về một site khác): trả lời ngắn nếu không đụng file project, không ghi ledger, rồi nhắc lại quyết định cổng đang chờ.
 4. **Không tự đổi quyết định đã duyệt** (direction, token, phạm vi, brief đã qua Gate A). Vấn đề chỉ sửa được bằng cách đổi quyết định → ghi vào mục "Xung đột với quyết định đã duyệt" trong ledger, trình người dùng kèm phương án, chờ.
-5. **Ghi ledger ngay** sau mỗi sự kiện: bắt đầu/xong bước, trình cổng, quyết định (thời điểm, lý do người dùng nói, phương án bị bác), câu hỏi mới, quay lui. Cập nhật `Cập nhật lần cuối`.
+5. **Ghi ledger ngay** sau mỗi sự kiện: bắt đầu/xong bước, trình cổng, quyết định (thời điểm, lý do người dùng nói, phương án bị bác), câu hỏi mới, quay lui. Cập nhật `Cập nhật lần cuối` (chỉ khi có ghi; lượt chỉ đọc/báo cáo thì không ghi gì).
+8. **Câu hỏi mở không chặn bước** trừ khi chính bước đó cần câu trả lời (ví dụ Content cần testimonial → dùng placeholder và giữ câu hỏi). Câu hỏi chặn thật → hỏi người dùng có chờ khách hay đi tiếp với mặc định đã ghi.
 6. **Output ở cổng gửi được cho khách:** viết bằng ngôn ngữ của khách (ghi trong ledger), không đường dẫn máy, không ghi chú nội bộ, không lập luận của agent. Khi trình trong chat cho người dùng, bạn được nói thêm ghi chú nội bộ nhưng tách riêng khỏi phần gửi khách.
 7. **Cờ research tầng 2** chỉ người dùng được bật/tắt; mặc định tắt.
 
 ## 1. Xác định project
 
 - `$ARGUMENTS` rỗng → `ls projects/` (chỉ tên thư mục), hỏi người dùng slug hoặc đầu vào mới. Dừng.
-- `$ARGUMENTS` là một từ dạng slug (`[a-z0-9-]+`) và `projects/<slug>/ledger.md` tồn tại → **Tiếp tục** (mục 3).
+- `$ARGUMENTS` là một từ không có khoảng trắng (`[a-z0-9_-]+`) và `projects/<từ đó>/ledger.md` tồn tại → **Tiếp tục** (mục 3). Phần còn lại của tin nhắn (nếu có) là lời nhắn của người dùng cho lượt này.
 - Ngược lại là đầu vào mới (văn bản JD/PRD, đường dẫn file, URL, ảnh) → **Project mới** (mục 2).
 
 ## 2. Project mới
@@ -62,9 +63,9 @@ Track pack và profile: lấy từ mục Phân loại của ledger (do `design-b
 **Trình:** đưa người dùng (a) phần gửi khách — nội dung `gate-a.md` / `gate-b.md` (+ `directions/compare.html` và ảnh) / `gate-c.md`; (b) tách riêng: ghi chú nội bộ ngắn (giả định rủi ro, điều bạn không chắc). Ghi ledger: cổng `đang chờ`, `Trình lúc`, tăng số lần trình. Với Gate B ghi `Trình Gate B lúc` và tính `Thời gian đầu vào → Gate B`. Kết thúc lượt.
 
 **Nhận quyết định** (chỉ khi rõ ràng, luật 3):
-- **Duyệt** → cổng `đã duyệt`, ghi Nhật ký quyết định (thời điểm, lời người dùng, phương án bị bác — ví dụ Gate B: hai direction không chọn). Gate B: điền mục "Direction đã duyệt". Chạy bước kế tiếp.
+- **Duyệt** → cổng `đã duyệt`, ghi Nhật ký quyết định (thời điểm, lời người dùng, phương án bị bác — ví dụ Gate B: hai direction không chọn). Gate B: điền mục "Direction đã duyệt" (phạm vi đã duyệt = trang P0/P1 trong page inventory của `brief.md` đã qua Gate A). Chạy bước kế tiếp.
 - **Duyệt kèm sửa nhỏ** (ví dụ trả lời câu hỏi khách, sửa một yêu cầu) → cập nhật file nguồn, ghi quyết định; nếu sửa đổi ảnh hưởng nội dung đã trình thì trình lại cổng thay vì coi là đã duyệt.
-- **Trộn direction ở Gate B** ("typography của A, palette của C") → ghi quyết định "trộn", gọi lại `design-direction` ở chế độ trộn, trình lại Gate B (vẫn `đang chờ`).
+- **Trộn direction ở Gate B** ("typography của A, palette của C") → ghi quyết định "trộn" (cột Phương án bị bác: "chưa bác — chờ so với bản trộn"), gọi lại `design-direction` ở chế độ trộn, trình lại Gate B (vẫn `đang chờ`).
 - **Bác / yêu cầu làm lại** → cổng `cần làm lại`, ghi lý do và phương án bị bác, chạy lại bước trước cổng với góp ý đó.
 - Câu trả lời của khách cho câu hỏi mở → ghi vào bảng Câu hỏi còn mở (trạng thái `đã trả lời`), không tự coi là duyệt cổng.
 
@@ -72,8 +73,9 @@ Track pack và profile: lấy từ mục Phân loại của ledger (do `design-b
 
 Khi người dùng yêu cầu quay lại hoặc sửa một bước đã xong (ví dụ đổi đối tượng khách hàng sau Gate B):
 1. Xác định mọi output phía sau phụ thuộc vào thay đổi. Mặc định: đổi brief → Research, Directions, Gate B (+ Content, Build, Critique, Gate C nếu đã có); đổi research → Directions, Gate B trở đi; đổi direction → Content (nếu ảnh hưởng ảnh/giọng), Build, Critique, Gate C; đổi content → Build, Critique, Gate C.
-2. Ghi từng output vào mục "Cần làm lại" và đổi trạng thái bước/cổng tương ứng thành `cần làm lại`. Không xóa file cũ.
+2. Ghi một dòng Nhật ký quyết định cho thay đổi (lời người dùng, quyết định cũ bị thay). Bước bị sửa trực tiếp (ví dụ Brief) và cổng của nó (Gate A) cũng thành `cần làm lại`. Ghi từng output phía sau vào mục "Cần làm lại" và đổi trạng thái bước/cổng tương ứng thành `cần làm lại`. Cổng đã duyệt bị ảnh hưởng: ghi chú "bị thay thế bởi D<n>" ở mục Direction đã duyệt, không xóa. Không xóa file cũ.
 3. Hỏi người dùng có làm lại các bước đó không (có thể chỉ một phần). Dừng chờ. Chưa có câu trả lời thì không chạy lại gì và không coi cổng cũ còn hiệu lực.
+4. Người dùng đồng ý → làm lại từ bước sớm nhất bị đánh dấu (ví dụ `design-brief` cập nhật `brief.md`, phân loại/profile nếu đổi, trình lại Gate A), rồi đi tiếp theo mục 4. Người dùng chọn giữ một phần → xóa đánh dấu phần đó, ghi lý do vào Nhật ký.
 
 ## 7. Kết thúc mỗi lượt
 

@@ -5,6 +5,8 @@ description: Bước Brief của /design — biến JD, PRD, văn bản, URL sit
 
 Đầu vào: slug. Đọc `projects/<slug>/ledger.md` và mọi file trong `projects/<slug>/input/`. Không đọc project khác.
 
+Brief `cần làm lại` (quay lui): đọc `brief.md` hiện có và dòng Nhật ký quyết định gây ra thay đổi; chỉ sửa các mục bị ảnh hưởng, phân loại lại nếu đổi, ghi "Thay đổi so với bản trước" ở đầu `brief.md` và `gate-a.md`, rồi trình lại Gate A.
+
 ## 1. Đọc đầu vào
 
 | Dạng | Cách xử lý |
