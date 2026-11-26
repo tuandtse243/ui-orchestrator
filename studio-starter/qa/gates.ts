@@ -161,13 +161,18 @@ async function sampleContrast(page: Page, selector: string): Promise<SampleResul
     if (!box || box.width < 1 || box.height < 1) return { target: selector, ok: false, reason: 'element has no box' };
     const info = await handle.evaluate((el) => {
       const cs = getComputedStyle(el);
-      return { color: cs.color, size: parseFloat(cs.fontSize), weight: Number(cs.fontWeight) || 400 };
+      // SVG text is painted with `fill`, not `color`.
+      const svg = el instanceof SVGElement;
+      const color = svg && cs.fill && !cs.fill.startsWith('url(') && cs.fill !== 'none' ? cs.fill : cs.color;
+      return { color, svg, size: parseFloat(cs.fontSize), weight: Number(cs.fontWeight) || 400 };
     });
     const withText = (await handle.screenshot({ animations: 'disabled' })).toString('base64');
     await handle.evaluate((el) => el.setAttribute('data-gate-hide-text', ''));
     const style = await page.addStyleTag({
       content:
-        '[data-gate-hide-text],[data-gate-hide-text] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important;text-decoration-color:transparent!important}',
+        '[data-gate-hide-text],[data-gate-hide-text] *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important;text-decoration-color:transparent!important}' +
+        // SVG <text>/<tspan>: hide the glyph paint only (shapes behind the text stay).
+        'text[data-gate-hide-text],[data-gate-hide-text] text,[data-gate-hide-text] tspan{fill:transparent!important;stroke:transparent!important}',
     });
     const noText = (await handle.screenshot({ animations: 'disabled' })).toString('base64');
     await style.evaluate((n) => (n as Element).remove());

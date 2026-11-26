@@ -37,5 +37,7 @@
     "budget": 0.7,
     "note": "served by `next start` on localhost; scores are an upper bound vs a real network"
   },
-  "captured_at": "2026-11-26T16:57:35.216Z"
+  "captured_at": "2026-11-26T16:57:35.216Z",
+  "gates_version": "post-review-fixes",
+  "gates_captured_at": "2026-11-26T17:18:10.064Z"
 }
