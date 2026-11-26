@@ -7,6 +7,7 @@
 - Cập nhật lần cuối: {{YYYY-MM-DD HH:MM}}
 - Đầu vào gốc: {{JD dán vào / đường dẫn file / URL}} → lưu ở `input/`
 - Ngôn ngữ trao đổi với khách: {{vi | en | …}} · Ngôn ngữ site: {{en | vi | …}}
+- Phiên bản starter kit (`studio-starter/package.json` → `version`, ghi khi scaffold): {{—}}
 
 ## Bước hiện tại
 
@@ -16,13 +17,15 @@
 |---|---|---|---|---|
 | 1 | Brief | chưa tới | `brief.md`, `gate-a.md` | |
 | 2 | Gate A | chưa tới | | |
-| 3 | Research | chưa tới | `research/cards/`, `research/synthesis.md`, `research/source-log.md` | |
+| 3 | Research | chưa tới | `research/cards/`, `research/synthesis.md`, `research/source-log.md` | card: {{n}}/12 · ngoài ngành: {{k}} (≥3) |
 | 4 | Directions | chưa tới | `directions/{a,b,c}/`, `directions/compare.html`, `gate-b.md` | |
 | 5 | Gate B | chưa tới | | |
 | 6 | Content | chưa tới | `content.md` | |
-| 7 | Build | chưa tới | `site/` | |
-| 8 | Critique | chưa tới | `qa/iter-NN/`, `qa/report.md` | vòng: 0/3 |
+| 7 | Build | chưa tới | `site/` | trang đầu tiên (cho Gate C) |
+| 8 | Critique | chưa tới | `qa/iter-NN/`, `qa/report.md` | xem bảng "Critique theo trang" |
 | 9 | Gate C | chưa tới | `gate-c.md` | |
+| 10 | Các trang còn lại (Build + Critique) | chưa tới | `site/` | xem bảng "Trang trong phạm vi build" |
+| 11 | Bàn giao | chưa tới | `site/README.md`, `site/qa-report/gates.json` | |
 
 ## Phân loại
 
@@ -51,9 +54,25 @@ Chỉ chuyển một cổng sang `đã duyệt` khi người dùng nói rõ duy�
 ## Direction đã duyệt
 
 - Direction: {{chưa có | a | b | c | m1 (bản trộn)}} — tên: {{…}}
-- File: `directions/{{x}}/index.html`, `directions/{{x}}/direction.md`, ảnh: `directions/shots/{{x}}/…`
-- Token set: `<style id="tokens">` trong `directions/{{x}}/index.html`
-- Phạm vi đã duyệt (trang/section): {{…}}
+- File: `directions/{{x}}/index.html`, `directions/{{x}}/direction.md`, ảnh: `directions/shots/{{x}}-index.html/{1440,375}/…`
+- Token set: `<style id="tokens">` trong `directions/{{x}}/index.html` (đối chiếu bằng `npm run tokens:verify -- <file này>`)
+- Phạm vi build: theo cột "Trong phạm vi build" của page inventory trong `brief.md` (đã qua Gate A, Gate B xác nhận lại) — không chép lại ở đây.
+
+## Trang trong phạm vi build
+
+Một dòng mỗi trang có "Trong phạm vi build = có" trong `brief.md`. `design-build` / `design-critique` cập nhật.
+
+| Trang (route) | Ưu tiên | Build | Critique | Ghi chú |
+|---|---|---|---|---|
+| {{/}} | P0 | chưa tới | chưa tới | trang cho Gate C |
+
+## Critique theo trang
+
+Thư mục `qa/iter-NN/` đánh số **toàn cục** (tiếp tục qua các trang, không bao giờ ghi đè). Giới hạn 3 vòng tính **theo trang**; "vòng trước" = iter trước của **cùng trang**.
+
+| Trang (route) | Số vòng (tối đa 3, trừ khi người dùng cho thêm) | Iter đầu | Iter cuối | Kết quả | Người dùng cho thêm vòng? |
+|---|---|---|---|---|---|
+| {{/}} | 0 | | | | không |
 
 ## Nhật ký quyết định
 
@@ -110,5 +129,7 @@ Vấn đề chỉ sửa được bằng cách đổi direction, token hoặc ph�
 | Thời gian đầu vào → Gate B | |
 | Số vòng critique | 0 |
 | Kết quả gate cuối (`qa/iter-NN/gates.json`) | |
-| Token / chi phí ước tính | |
+| Token / chi phí ước tính đến Gate B | |
+| Trình Gate C lúc | |
+| Token / chi phí ước tính đến Gate C | |
 | Số lần trình mỗi cổng (A / B / C) | 0 / 0 / 0 |

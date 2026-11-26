@@ -26,7 +26,7 @@ Viết bằng tiếng Việt (ngôn ngữ làm việc với người dùng); tr�
 5. **Ràng buộc** — kỹ thuật (Next.js, host), a11y, hiệu năng, thương hiệu, nội dung có/không có (ví dụ "chưa có testimonial, logo"), ngân sách/thời gian, ngôn ngữ và thị trường.
 6. **Ngôn ngữ site** — ngôn ngữ đích của site (theo thị trường trong đầu vào) và ngôn ngữ của khách khi trao đổi. Ghi cả hai vào ledger.
 7. **Hiện trạng** (chỉ khi có URL/screenshot site cũ) — hai danh sách tách bạch: *Quan sát* (chỉ điều thấy trong ảnh, trỏ ảnh `input/current-site/…`) và *Suy luận* (kèm mức tin cậy thấp/vừa/cao).
-8. **Sitemap và page inventory** — bảng: trang, ưu tiên `P0/P1/P2`, mục tiêu trang, **hành động chính**, section dự kiến, trong phạm vi build hay không. Trang chưa xác định được hành động chính → để `?` và MUST thêm câu hỏi khách.
+8. **Sitemap và page inventory** — bảng: trang, ưu tiên `P0/P1/P2`, mục tiêu trang, **hành động chính**, section dự kiến, cột `Trong phạm vi build` (có/không — nguồn duy nhất cho phạm vi build của mọi bước sau). Trang chưa xác định được hành động chính → để `?` và MUST thêm câu hỏi khách.
 9. **Trạng thái cần thiết kế** — bắt buộc khi là ứng dụng hoặc e-commerce có luồng giao dịch: với mỗi màn hình chính liệt kê `loading, empty, error, success, disabled` cái nào áp dụng; màn hình danh sách/bảng MUST có thêm trạng thái "rất nhiều dòng". Site marketing thuần: liệt kê trạng thái form (lỗi, thành công, đang gửi) nếu có form.
 10. **Phân loại** — mục 3 dưới đây.
 11. **Giả định** — đánh số `A1, A2…`, mỗi giả định nói nếu sai thì ảnh hưởng gì.
