@@ -10,6 +10,7 @@
 ## 2. M0 · Bộ brief benchmark
 
 - [ ] 2.1 Người dùng cung cấp 3 JD Upwork thật (landing, e-commerce, dashboard); ẩn danh hóa và lưu ở `benchmark/briefs/{landing,ecommerce,dashboard}.md`; kiểm tra không còn tên khách, email, URL công ty
+  - Không làm, theo quyết định của người dùng: dùng 3 JD tổng hợp (synthetic) ở `benchmark/briefs/` thay cho JD Upwork thật. Để mở có chủ đích khi archive (2026-11-27).
 - [x] 2.2 Ghi phạm vi trang cho từng brief (landing: trang chủ; e-commerce: trang chủ + PDP; dashboard: danh sách + chi tiết + 4 trạng thái) ở đầu mỗi file; kiểm tra mỗi brief có mục "Phạm vi benchmark"
 
 ## 3. M0 · Starter kit
@@ -83,6 +84,8 @@
 - [x] 14.1 Chạy `/design` cho brief dashboard, ghi chỉ số; người dùng so mù với baseline; đạt khi chọn bản có skill và 0 gate trượt
 - [x] 14.2 Viết `design-knowledge/lessons/candidates.md` và quy trình đề xuất lesson cuối project (tối đa 3, ẩn danh hóa, promote khi ≥2 project + người dùng duyệt); kiểm tra lesson từ 3 lần chạy benchmark chỉ nằm ở danh sách ứng viên
 - [x] 14.3 Chạy lại benchmark landing sau mọi thay đổi skill ở M2 để kiểm tra regression; ghi so sánh vào `benchmark/runs/`
+
+M2 người dùng duyệt 2026-11-27 ("Yes 1, 2, 3": duyệt M2, archive change, promote L-001).
 
 ## Workflow follow-up
 
