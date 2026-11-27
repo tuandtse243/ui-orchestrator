@@ -45,6 +45,7 @@ Component chỉ dùng `var(--…)` và mixin trong `styles/_mixins.scss`. Không
   ```
 - **Component**: tách component dùng lại khi cùng một UI xuất hiện ≥2 lần; dùng Radix wrapper có sẵn trong `components/ui/` cho dialog, menu, tabs, popover, select; style bằng SCSS module.
 - **Responsive**: thiết kế chủ đích ở 375, 768, 1440 (không chỉ co lại); không tràn ngang; vùng chạm ≥ 44px trên mobile; chữ và nội dung giữ lề ≥ 12px ở 375 — chỉ ảnh/nền tràn mép có chủ đích được gắn `data-bleed`.
+- **375 trước** (mọi track, bài học L-001; bổ sung cho mục Responsive ở trên): 375 là nơi gate trượt đầu tiên — lề chữ < 12px, tràn ngang, CTA chính ngoài màn hình đầu, vùng cuộn ngang thiếu phần tử focus được. Chữ ẩn trực quan dùng mixin `visually-hidden` của starter (sr-only tự chế không clip vẫn bị gate tính là sát mép). Dựng xong mỗi section thì xem ở 375 (server đang chạy, khung 375) trước khi tinh chỉnh 1440; trước khi chuyển sang Critique chạy bước "375 trước" ở mục 5.
 - **CTA chính** của mỗi trang gắn `data-primary-cta` và MUST nằm trong màn hình đầu ở 1440 và 375 (gate `layout` kiểm).
 - **Tương tác**: mọi phần tử tương tác có hover, `:focus-visible` nhìn thấy được (dùng `--color-focus`, `--focus-ring-width`), và `disabled` khi phù hợp (nút gửi khi đang gửi, hết hàng…).
 - **Motion**: theo mức motion của direction; animation trang trí tắt dưới `prefers-reduced-motion: reduce` (globals đã thu ngắn duration; JS/rAF motion phải tự kiểm tra `matchMedia`). Nội dung không được bắt đầu ở opacity 0 mà không có phương án reduced-motion.
@@ -74,6 +75,13 @@ npm run lint:tokens && npm run build && npm run typecheck   # build trước: t�
 STUDIO_QA_ROUTES=1 node node_modules/next/dist/bin/next start -p 44NN   # nền; không dùng `npx next start`
 npm run check:composition -- --base-url http://localhost:44NN --routes <route>
 ```
+**375 trước** (L-001): với server đang chạy, chụp riêng 375 rồi chạy gate nhanh; sửa hết lỗi 375 trước khi soát 768/1440:
+```
+npm run shoot -- --out $TMPDIR/smoke-375 --viewports 375   # không --strict: capture/interaction có "viewports" không gồm 375 bị tính issue "share no width" khi chỉ chụp 375
+npm run gates -- --no-lighthouse --allow-partial --out $TMPDIR/gates-375.json   # mọi gate trừ Lighthouse, ở mọi viewport cấu hình; đọc trước các mục 375: layout (lề 12px, CTA @375), overflow @375, axe/contrast @375
+```
+Đọc dòng tổng kết của shoot (hoặc `manifest.json`): `summary.failures` MUST = 0 (không `--strict` thì shoot vẫn exit 0 khi có `state-missing`/`http-error`). Mở các ảnh 375 (mọi trạng thái) xem lề, tràn ngang, CTA trong màn hình đầu.
+
 Mở nhanh từng route và trạng thái (curl hoặc `npm run shoot -- --out $TMPDIR/smoke --strict`; dùng config, không dùng `--routes` vì nó bỏ `states`/`captures`) để chắc mọi route trả 200 và `data-state` đúng. Tắt server sau khi xong. Bất kỳ lệnh nào lỗi → sửa, không chuyển bước.
 
 ## 6. Bàn giao (khi trang cuối đã qua Critique và Gate C đã duyệt)
