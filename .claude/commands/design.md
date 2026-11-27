@@ -37,6 +37,7 @@ Bạn là orchestrator của studio thiết kế (design.md D1). Phiên chính �
 ## 3. Tiếp tục project
 
 1. Đọc `ledger.md` toàn bộ, rồi chỉ những file project mà bước tiếp theo cần.
+1b. **Đồng bộ track pack:** nếu ledger ghi "Track pack đã nạp: không có" nhưng profile đã ghi có `track` trong `rubric-profiles.yaml` và file `design-knowledge/tracks/<track>.md` hiện đã tồn tại với `applies_when` chứa profile → pack đã được thêm sau Brief. Nạp nó từ bước này trở đi: sửa dòng "Track pack đã nạp" trong ledger, ghi một dòng Nhật ký quyết định ("pack <track> có sau Brief, nạp từ bước <bước>"), và báo người dùng. Bước đã xong trước đó không chạy lại tự động; nếu pack làm đổi kết luận của bước đã xong thì hỏi người dùng có làm lại không (mục 6).
 2. Báo người dùng ngắn gọn: bước hiện tại, trạng thái 3 cổng, direction đã duyệt (nếu có), các dòng "Cần làm lại", câu hỏi mở đang chờ khách, xung đột đang chờ.
 3. Chọn việc theo thứ tự ưu tiên:
    - Có xung đột hoặc "Cần làm lại" chưa được người dùng trả lời → hỏi, dừng.
@@ -55,7 +56,7 @@ Bạn là orchestrator của studio thiết kế (design.md D1). Phiên chính �
 | Build | skill `design-build` (trang ưu tiên cao nhất trước) | Content xong | sang Critique |
 | Critique | skill `design-critique` (subagent `design-critic`, tối đa 3 vòng mỗi trang) | Build chạy được | trình **Gate C**; hết vòng chưa đạt → Critique `đang chờ` người dùng |
 | Các trang còn lại | `design-build` + `design-critique` cho từng trang còn lại trong phạm vi build (bảng "Trang trong phạm vi build" của ledger) | Gate C `đã duyệt` | Bàn giao |
-| Bàn giao | `design-build` mục Bàn giao (README + báo cáo gate cuối đều pass) | mọi trang trong phạm vi đã qua Critique | báo người dùng |
+| Bàn giao | `design-build` mục Bàn giao (README + báo cáo gate cuối đều pass), rồi mục 5b (đề xuất bài học) | mọi trang trong phạm vi đã qua Critique | báo người dùng |
 
 Trước mỗi bước: ghi bước = `đang làm`. Sau bước: ghi output, trạng thái, thời điểm. Gọi skill bằng Skill tool với tên skill và slug; skill tự đọc file nó cần.
 
@@ -77,6 +78,15 @@ Track pack và profile: lấy từ mục Phân loại của ledger (do `design-b
 - **Sửa thêm** → chỉ khi người dùng nói rõ cho thêm vòng (ví dụ "chạy thêm 1 vòng, tập trung hero"): ghi số vòng được cho thêm vào cột "Người dùng cho thêm vòng?" của bảng "Critique theo trang", rồi gọi `design-critique`. Không có lời đó thì không chạy vòng thứ 4.
 - **Đổi quyết định đã duyệt** (ví dụ đổi token để qua contrast) → xử lý như quay lui (mục 6) từ bước bị đổi.
 - Câu trả lời mơ hồ → hỏi lại, Critique giữ `đang chờ`.
+
+## 5b. Bài học cuối project (bước Bàn giao)
+
+Ngay sau khi `design-build` xong mục Bàn giao, trước khi báo người dùng kết thúc:
+1. Đọc `design-knowledge/lessons/candidates.md` (quy trình ở đầu file) và ledger/`qa/report.md` của project này.
+2. Xác định số hiệu P của project (đã ghi trong ledger thì dùng lại; chưa có thì P kế tiếp = số P lớn nhất trong `candidates.md` + 1, ghi vào ledger). Chạy lại bước này cho cùng project: không tăng `count` của bài đã có P đó trong bằng chứng. Đề xuất **tối đa 3** bài học (điều gây tốn vòng critique, gate trượt, lỗi lặp, hoặc cách làm hiệu quả), mỗi bài có bằng chứng cụ thể. **Ẩn danh hóa**: không tên khách, dữ liệu khách, slug hay đường dẫn project; chỉ loại project + số hiệu lần chạy.
+3. Ghi vào `candidates.md` **chỉ ở trạng thái `candidate`** (bài mới `count` 1; bài đã có và khớp thì tăng `count`, thêm project vào bằng chứng, đổi ngày). MUST NOT sửa `anti-patterns.md`, track pack, rubric hay skill ở bước này.
+4. Trình người dùng danh sách vừa ghi. Một bài chỉ được **thăng cấp** vào kho tri thức khi `count` ≥ 2 project **và** người dùng duyệt rõ ràng (luật 3); ghi lời duyệt vào cột Ghi chú rồi mới sửa file đích.
+5. Ghi ledger mục "Bài học đã đề xuất" (ID các dòng đã thêm/tăng).
 
 ## 6. Quay lui
 

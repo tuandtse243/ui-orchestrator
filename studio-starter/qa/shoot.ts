@@ -37,6 +37,8 @@
  *         viewport.png: first screen (route or config `"viewport": true`).
  *         capture-<name>.png: viewport-sized shot after `scrollY` px (sticky header, sticky add-to-cart…) and/or
  *         after clicking `click` (open mobile menu, FAQ item, cart drawer); route key `captures`.
+ *         A capture or interaction with `viewports: [768, 375]` is skipped at other widths with a manifest warning
+ *         (element hidden there). A list with non-numbers, or sharing no width with the shot widths, is an issue.
  *         Duplicate section names get `__2`, `__3` suffixes (e.g. section-hero__2.png).
  *         <out>/manifest.json with per-job status (ok | http-error | blocked | timeout | error | state-missing),
  *         `issues` (count as failures under --strict) and `warnings` (never fail).
@@ -57,6 +59,8 @@ import {
   installEvalShim,
   list,
   loadJson,
+  appliesAtViewport,
+  viewportListProblems,
   num,
   parseArgs,
   pool,
@@ -73,6 +77,8 @@ export interface Interaction {
   name: string;
   selector: string;
   action: 'hover' | 'focus';
+  /** Only shoot at these viewport widths (same semantics as Capture.viewports). */
+  viewports?: number[];
   /** px around the element in the clip (default 24) */
   padding?: number;
   /** Scroll the page to this Y first (e.g. hover a sticky bar that only appears after scrolling). */
@@ -88,6 +94,8 @@ export interface Capture {
   click?: string;
   /** Extra wait after scroll/click in ms (default 400). */
   waitMs?: number;
+  /** Only shoot at these viewport widths (e.g. [768, 375] for a menu toggle hidden at 1440). Default: every viewport. */
+  viewports?: number[];
 }
 
 export interface RouteSpec {
@@ -141,6 +149,8 @@ interface Job {
   url: string;
   state?: string;
   viewport: number;
+  /** Every width of this run (to validate per-capture `viewports`). */
+  allViewports: number[];
   spec: RouteSpec;
   assertState: boolean;
   reveal: boolean;
@@ -220,6 +230,11 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
   };
 
   try {
+    if (job.viewport === job.allViewports[0]) {
+      // Validate once per target (first viewport): a viewports list that can never match is a config error.
+      for (const c of job.spec.captures ?? []) result.issues.push(...viewportListProblems(`capture ${c.name}`, c, job.allViewports));
+      for (const it of job.spec.interactions ?? []) result.issues.push(...viewportListProblems(`${it.action}-${it.name}`, it, job.allViewports));
+    }
     const nav = await gotoAndSettle(page, job.url, cfg.timeoutMs, cfg.settleMs);
     Object.assign(result, nav);
     if (nav.status === 'error') return result; // nothing rendered (DNS, refused, ...)
@@ -305,6 +320,10 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
     }
 
     for (const it of job.spec.interactions ?? []) {
+      if (!appliesAtViewport(it, job.viewport)) {
+        result.warnings.push(`${it.action}-${it.name} skipped at ${job.viewport} (viewports: ${JSON.stringify(it.viewports)})`);
+        continue;
+      }
       if (it.scrollY !== undefined) await scrollToY(it.scrollY, 400);
       await shootInteraction(page, it, async (name, clip) =>
         save(name, (path) => page.screenshot({ ...shotOpts, path, clip })),
@@ -313,7 +332,11 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
 
     const usedCaptures = new Set<string>();
     for (const c of job.spec.captures ?? []) {
-      const name = `capture-${uniqueName(slugify(c.name), usedCaptures)}`;
+      const name = `capture-${uniqueName(slugify(c.name), usedCaptures)}`; // reserve the name even when skipped, so names match across widths
+      if (!appliesAtViewport(c, job.viewport)) {
+        result.warnings.push(`${name} skipped at ${job.viewport} (viewports: ${JSON.stringify(c.viewports)})`);
+        continue;
+      }
       try {
         await scrollToY(c.scrollY ?? 0, c.click ? 200 : (c.waitMs ?? 400));
         if (c.click) {
@@ -452,7 +475,7 @@ export async function main(argv = process.argv.slice(2)) {
     for (const state of states) {
       const sUrl = state ? withParam(url, spec.stateParam ?? cfg.stateParam ?? 'state', state) : url;
       const slug = state ? `${base}--${slugify(state)}` : base;
-      for (const viewport of vps) jobs.push({ slug, url: sUrl, state, viewport, spec, assertState, reveal });
+      for (const viewport of vps) jobs.push({ slug, url: sUrl, state, viewport, allViewports: vps, spec, assertState, reveal });
     }
   }
 

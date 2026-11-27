@@ -49,7 +49,7 @@ profiles:
     weights: { hierarchy: 14, typography: 10, composition: 10, art_direction: 10, color_imagery: 14, ux_usability: 20, consistency: 8, responsive: 10, motion: 4 }
   dashboard:
     label: Dashboard / web app
-    track: dashboard   # pack viết ở M2 (task 13.1); trước đó critic dùng checklist trạng thái trong brief
+    track: dashboard   # pack: design-knowledge/tracks/dashboard.md (M2, task 13.1)
     reference_only: false
     focus: Quét dữ liệu nhanh, thứ bậc thông tin, trạng thái, nhất quán, bàn phím.
     weights: { hierarchy: 18, typography: 10, composition: 10, art_direction: 4, color_imagery: 6, ux_usability: 24, consistency: 16, responsive: 8, motion: 4 }

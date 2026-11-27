@@ -120,6 +120,14 @@ Vấn đề chỉ sửa được bằng cách đổi direction, token hoặc ph�
 |---|---|---|---|---|
 | | | | | |
 
+## Bài học đã đề xuất
+
+Điền ở bước Bàn giao (`/design` mục 5b); ghi số hiệu P của project này (P kế tiếp = số P lớn nhất trong `candidates.md` + 1, giữ nguyên khi chạy lại): ID các dòng trong `design-knowledge/lessons/candidates.md` đã thêm/tăng count (tối đa 3). Chỉ ghi ID và một dòng tóm tắt đã ẩn danh; không chép tên khách.
+
+| ID | Tóm tắt (ẩn danh) | Thêm mới / tăng count |
+|---|---|---|
+| | | |
+
 ## Chỉ số benchmark
 
 | Chỉ số | Giá trị |

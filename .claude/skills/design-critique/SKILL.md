@@ -5,7 +5,7 @@ description: Bước Critique của /design — mỗi vòng chụp ảnh có h�
 
 Đầu vào: slug, trang (route) vừa build. Điều kiện: `site/` build được. Không đọc project khác.
 
-Đọc: `ledger.md` (profile, track pack, direction đã duyệt, bảng "Critique theo trang", khác biệt có chủ ý, xung đột), `site/qa/shoot.config.json`, `site/qa/gates.config.json`.
+Đọc: `ledger.md` (profile, track pack — nếu ledger ghi "không có" mà file pack của profile nay đã tồn tại với `applies_when` khớp thì nạp và ghi lại vào ledger theo `/design` mục 3 bước 1b; direction đã duyệt, bảng "Critique theo trang", khác biệt có chủ ý, xung đột), `site/qa/shoot.config.json`, `site/qa/gates.config.json`.
 
 Đường dẫn: `S=<abs>/projects/<slug>/site`, `Q=<abs>/projects/<slug>/qa`, `D=<abs>/projects/<slug>/directions/<duyệt>/index.html`. Lệnh chạy trong `$S`. Chromium cần Bash `dangerouslyDisableSandbox: true`. Cổng 4400–4499; tắt server khi xong vòng.
 
@@ -14,7 +14,8 @@ description: Bước Critique của /design — mỗi vòng chụp ảnh có h�
 - **Số iter toàn cục:** `NN` = số lớn nhất trong `$Q/iter-*` + 1 (01 nếu chưa có). Thư mục iter không bao giờ ghi đè, không dùng `--force` — kể cả khi chuyển sang trang khác.
 - **Giới hạn theo trang:** đọc dòng của trang trong bảng "Critique theo trang". Số vòng của trang ≥ 3 (cộng số vòng người dùng đã cho thêm) → không chạy, sang mục 6.
 - **Vòng trước** = iter cuối của **cùng trang** (cột "Iter cuối"), không phải `iter-(NN-1)` nếu iter đó là trang khác.
-- Shoot config MUST phủ trang này: full-page 1440/768/375, từng section (`[data-section]`), hover + focus của tương tác chính, **mọi trạng thái ứng dụng trong brief**, và mục "Chụp thêm" của track pack đã nạp (nếu có). Thiếu → bổ sung config trước khi chụp. Chỉ chụp trang này (`--routes`), để iter chỉ chứa một trang.
+- Shoot config MUST phủ trang này: full-page 1440/768/375, từng section (`[data-section]`), hover + focus của tương tác chính, **mọi trạng thái ứng dụng trong brief**, và mục "Chụp thêm" của track pack đã nạp (nếu có). Thiếu → bổ sung config trước khi chụp. Mục "Chụp thêm" của pack là **bắt buộc**, không phải gợi ý: đối chiếu từng dòng với config (ví dụ pack dashboard đòi đủ `default/loading/empty/error/many`); dòng nào thiếu thì thêm khóa tương ứng, không bỏ qua. Quy tắc config: `captures` chạy ở **mọi** trạng thái của route (cần captures riêng cho một trạng thái → tách route theo trạng thái); capture bấm phần tử bị ẩn ở một số viewport → thêm `"viewports": [...]` cho capture đó (nếu không `--strict` trượt).
+- Để iter chỉ chứa một trang: tạo `$Q/shoot-<trang>.json` (đường dẫn tuyệt đối, ngay trong `$Q`, ngoài các thư mục `iter-*`, giữ lại để kiểm tra) là bản sao `qa/shoot.config.json` chỉ giữ route của trang này (giữ nguyên `states`, `captures`, `interactions`) và chụp bằng `--config`. MUST NOT dùng `shoot --routes` — nó thay config nên **bỏ mất** `states`/`captures`/`interactions`. (`gates` và `check:composition` vẫn dùng `--routes` được.)
 
 ## 1. Token, chụp và gate (đủ, không chạy một phần)
 
@@ -22,7 +23,7 @@ description: Bước Critique của /design — mỗi vòng chụp ảnh có h�
 npm run tokens:verify -- $D
 npm run lint:tokens && npm run build
 STUDIO_QA_ROUTES=1 node node_modules/next/dist/bin/next start -p 44NN        # nền
-npm run shoot -- --iter NN --qa-dir $Q --base-url http://localhost:44NN --routes <route>[,<route>?state=…] --strict
+npm run shoot -- --config $Q/shoot-<trang>.json --iter NN --qa-dir $Q --base-url http://localhost:44NN --strict
 npm run check:composition -- --base-url http://localhost:44NN --routes <route> --out $Q/iter-NN/composition.json
 cp styles/tokens/tokens.css $Q/iter-NN/approved-tokens.css   # đã khớp token duyệt (tokens:verify) → input cho critic
 npm run gates -- --base-url http://localhost:44NN --routes <route>[,…] --out $Q/iter-NN/gates.json
@@ -64,11 +65,12 @@ Issue thuộc "Xung đột quyết định đã duyệt" → không sửa; chuy�
 
 ## 4. Điều kiện dừng
 
-Vòng **đạt** khi cả bốn:
+Vòng **đạt** khi cả năm:
 1. `tokens:verify` khớp (hoặc khác biệt đã được người dùng đồng ý trong bảng Xung đột);
 2. `gates.json` có `"pass": true` và `"complete": true`;
 3. không còn issue mức cao (kể cả issue cao đang tranh luận);
-4. so cặp với vòng trước của cùng trang: không tiêu chí nào "kém hơn". (Vòng đầu của trang: chỉ xét 1–3.)
+4. so cặp với vòng trước của cùng trang: không tiêu chí nào "kém hơn". (Vòng đầu của trang: chỉ xét 1–3 và 5);
+5. **đủ bằng chứng theo pack**: mọi trạng thái và capture mà mục "Chụp thêm" của track pack đã nạp bắt buộc (và mọi trạng thái trong brief) đều có trong `$Q/iter-NN/manifest.json` — đủ cả ba viewport (trừ capture có `viewports` chủ ý), không job `state-missing`, không `issues` của shoot. Tự kiểm tra bằng manifest trước khi gọi critic; thiếu → sửa config/build và chụp vòng mới, không gọi critic với bộ ảnh thiếu. Nếu critic vẫn báo thiếu (issue `Ảnh: manifest.json`), vòng không đạt dù không còn issue nào khác.
 
 Không dùng điểm tuyệt đối để quyết định dừng. Đạt → mục 7.
 

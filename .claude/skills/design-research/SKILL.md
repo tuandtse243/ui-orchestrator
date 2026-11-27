@@ -5,7 +5,7 @@ description: Bước Research của /design — lập kế hoạch nhiều góc,
 
 Đầu vào: slug. Điều kiện: Gate A `đã duyệt` trong `projects/<slug>/ledger.md`. Không đọc project khác.
 
-Đọc: `ledger.md` (phân loại, profile, track pack, **cờ tầng 2**), `brief.md`. Nếu ledger có track pack: đọc `design-knowledge/tracks/<track>.md` (mục Pattern đáng tin, Cliché) — chỉ pack đã ghi trong ledger.
+Đọc: `ledger.md` (phân loại, profile, track pack, **cờ tầng 2**; nếu ledger ghi pack "không có" mà `design-knowledge/tracks/<track>.md` của profile nay đã tồn tại với `applies_when` khớp → nạp nó và ghi lại vào ledger theo `/design` mục 3 bước 1b), `brief.md`. Nếu ledger có track pack: đọc `design-knowledge/tracks/<track>.md` (mục Pattern đáng tin, Cliché) — chỉ pack đã ghi trong ledger.
 
 ## 1. Kế hoạch research → `research/plan.md`
 

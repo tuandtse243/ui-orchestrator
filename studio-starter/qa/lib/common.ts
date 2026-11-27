@@ -94,6 +94,38 @@ export function desktopUserAgent(browser: Browser): string {
   return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version()} Safari/537.36`;
 }
 
+/** Coerce a `viewports` list from JSON ("375" → 375). Returns the numbers and any entries that are not valid widths. */
+export function parseViewportList(v: unknown): { widths: number[]; invalid: unknown[] } {
+  const raw = Array.isArray(v) ? v : v === undefined || v === null ? [] : [v];
+  const widths: number[] = [];
+  const invalid: unknown[] = [];
+  for (const x of raw) {
+    const n = typeof x === 'string' && x.trim() === '' ? NaN : Number(x);
+    if (Number.isFinite(n) && n > 0) widths.push(n);
+    else invalid.push(x);
+  }
+  return { widths, invalid };
+}
+
+/** A capture or interaction with a `viewports` list applies only at those widths (e.g. a menu toggle hidden on desktop). */
+export const appliesAtViewport = (spec: { viewports?: unknown }, width: number): boolean => {
+  if (spec.viewports === undefined || spec.viewports === null) return true;
+  const { widths } = parseViewportList(spec.viewports);
+  return widths.includes(width); // a present-but-unusable list never silently applies everywhere
+};
+
+/** Problems with a `viewports` list against the widths actually shot (empty = fine). */
+export function viewportListProblems(label: string, spec: { viewports?: unknown }, shot: number[]): string[] {
+  if (spec.viewports === undefined || spec.viewports === null) return [];
+  const { widths, invalid } = parseViewportList(spec.viewports);
+  const out: string[] = [];
+  if (invalid.length) out.push(`${label}: viewports has non-numeric entries ${JSON.stringify(invalid)}`);
+  if (!widths.some((w) => shot.includes(w))) {
+    out.push(`${label}: viewports ${JSON.stringify(spec.viewports)} share no width with the shot widths [${shot.join(', ')}]; it is never taken`);
+  }
+  return out;
+}
+
 export const viewportHeight = (w: number) => (w <= 480 ? 812 : w <= 1024 ? 1024 : 900);
 
 export type NavStatus = 'ok' | 'http-error' | 'blocked' | 'timeout' | 'error';
