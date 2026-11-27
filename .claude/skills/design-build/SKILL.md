@@ -70,7 +70,7 @@ Cập nhật `qa/shoot.config.json` và `qa/gates.config.json` cho các trang th
 
 ```
 npm run tokens:verify -- <abs>/projects/<slug>/directions/<duyệt>/index.html
-npm run lint:tokens && npm run typecheck && npm run build
+npm run lint:tokens && npm run build && npm run typecheck   # build trước: tái tạo .next/types sau khi xóa /__states, tránh TS2307 từ type cũ
 STUDIO_QA_ROUTES=1 node node_modules/next/dist/bin/next start -p 44NN   # nền; không dùng `npx next start`
 npm run check:composition -- --base-url http://localhost:44NN --routes <route>
 ```

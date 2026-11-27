@@ -434,11 +434,13 @@ export async function main(argv = process.argv.slice(2)) {
   } as const;
   const concurrency = num(args.concurrency, cfg.concurrency ?? 2);
 
-  const iter = str(args.iter);
-  if (args.iter !== undefined && !(iter && /^[1-9]\d*$/.test(iter))) {
-    console.error(`shoot: --iter must be a positive integer (got "${iter ?? args.iter}")`);
+  // Accept zero-padded values ("01") as the skills write NN; normalise to the integer.
+  const iterRaw = str(args.iter);
+  if (args.iter !== undefined && !(iterRaw && /^\d+$/.test(iterRaw) && Number(iterRaw) >= 1)) {
+    console.error(`shoot: --iter must be a positive integer (got "${iterRaw ?? args.iter}")`);
     process.exit(2);
   }
+  const iter = iterRaw === undefined ? undefined : String(Number(iterRaw));
   const outDir = resolve(
     str(args.out) ??
       (iter
