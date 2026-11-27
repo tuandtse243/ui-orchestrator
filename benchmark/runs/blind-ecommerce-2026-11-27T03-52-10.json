@@ -1,0 +1,8 @@
+{
+  "brief": "ecommerce",
+  "pickedAt": "2026-11-27T03:52:10.809Z",
+  "pick": "Y",
+  "pickedSource": "skill",
+  "reason": "Y has a seperately style, the X is very generic, so slop",
+  "mapping": { "X": "baseline", "Y": "skill" }
+}

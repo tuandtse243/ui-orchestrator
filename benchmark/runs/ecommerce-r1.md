@@ -46,4 +46,4 @@ Baseline (`benchmark/baseline/ecommerce/gates.json`): **axe FAIL**, others pass,
 
 ## Blind compare (12.2)
 
-Pending — record JSON from the compare page goes next to this file.
+User picked **skill** (2026-11-27, 15 paired full-page slots at 375/768/1440; mapping X=baseline, Y=skill). Reason: "Y has a separate style, the X is very generic, so slop". Record: `blind-ecommerce-2026-11-27T03-52-10.json`. Caveat: not fully blind (user had seen skill screenshots at the gates).

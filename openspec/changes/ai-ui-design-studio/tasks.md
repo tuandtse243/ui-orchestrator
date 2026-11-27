@@ -70,7 +70,7 @@
 ## 12. M1 · Điểm dừng
 
 - [x] 12.1 Chạy toàn bộ `/design` cho brief landing và e-commerce đến Gate C + critique; ghi chỉ số (thời gian JD → Gate B, số vòng, gate, token) vào `benchmark/runs/`
-- [ ] 12.2 Người dùng so mù với baseline cho 2 brief; đạt khi chọn bản có skill ở cả 2 brief, 0 gate trượt, và Gate B có 3 direction khác biệt rõ. Ghi kết quả; chưa đạt thì sửa skill và chạy lại trước khi sang M2
+- [x] 12.2 Người dùng so mù với baseline cho 2 brief; đạt khi chọn bản có skill ở cả 2 brief, 0 gate trượt, và Gate B có 3 direction khác biệt rõ. Ghi kết quả; chưa đạt thì sửa skill và chạy lại trước khi sang M2
 
 ## 13. M2 · Dashboard track
 

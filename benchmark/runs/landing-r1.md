@@ -46,4 +46,4 @@ Baseline (`benchmark/baseline/landing/gates.json`): all PASS, Lighthouse 1.0 (lo
 
 ## Blind compare (12.2)
 
-Pending — record JSON from `benchmark/compare/` goes next to this file.
+User picked **skill** (2026-11-27, 3 paired full-page slots at 375/768/1440; mapping X=baseline, Y=skill). Reason: "Y has a separate style, the X is very generic, so slop". Record: `blind-landing-2026-11-27T03-51-07.json`. Caveat: not fully blind (user had seen skill screenshots at the gates).
