@@ -2,7 +2,7 @@
 
 Bộ skill + subagent + starter kit để Claude Code thiết kế và dựng site Next.js cho dự án khách hàng (landing, e-commerce, dashboard), có cổng duyệt bằng hình ảnh, critique bằng screenshot và benchmark so với Claude chưa có skill.
 
-Động cơ, quyết định kiến trúc và yêu cầu: `openspec/changes/ai-ui-design-studio/` (`proposal.md`, `design.md`, `specs/`, `tasks.md`). Bản định hướng gốc: `AI-UI-Design-System-Handover.md`.
+Động cơ, quyết định kiến trúc và yêu cầu: `openspec/specs/` (spec chính, 9 capability); lịch sử change: `openspec/changes/archive/2026-11-27-ai-ui-design-studio/` (`proposal.md`, `design.md`, `tasks.md`). Bản định hướng gốc: `AI-UI-Design-System-Handover.md`.
 
 ## Trạng thái
 
