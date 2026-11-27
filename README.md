@@ -6,7 +6,9 @@ Bộ skill + subagent + starter kit để Claude Code thiết kế và dựng si
 
 ## Trạng thái
 
-Mốc **M0** (baseline + starter kit + spike nguồn research) đã xong phần việc của máy và đang chờ người dùng duyệt (task 6.1). M1 (workflow `/design`, 6 skill, 2 subagent) và M2 (dashboard track) chưa bắt đầu.
+- **M0** (baseline + starter kit + spike nguồn research): xong, người dùng đã duyệt. Brief benchmark là JD tự tạo (synthetic), theo quyết định của người dùng.
+- **M1** (workflow `/design`, 6 skill, 2 subagent, knowledge base landing/ecommerce): đã dựng và chạy thử. Đang chạy benchmark 12.1 (landing + ecommerce) và chờ so mù 12.2.
+- **M2** (dashboard track): chưa bắt đầu. Chỉ làm sau khi 12.2 đạt và người dùng duyệt.
 
 ## Cấu trúc thư mục (design.md D8)
 
@@ -27,7 +29,20 @@ design-knowledge/
 projects/                       Dữ liệu từng project khách — gitignored, không commit
 ```
 
-Sẽ thêm ở M1/M2 (chưa tồn tại, theo D8): lệnh `/design` trong `.claude/commands`, 6 skill `design-*` trong `.claude/skills`, 2 subagent `design-researcher` và `design-critic` trong `.claude/agents`, và trong `design-knowledge`: anti-patterns, rubric-profiles, track packs (landing, ecommerce, dashboard), lessons/candidates. Mỗi project sẽ có `projects/<slug>/` gồm ledger, brief, research, directions, content, site, qa.
+Đã có ở M1:
+
+```
+.claude/commands/design.md      Lệnh /design: Brief → Gate A → Research → Directions → Gate B → Content → Build → Critique → Gate C
+.claude/skills/design-*/        6 skill: brief, research, direction, content, build, critique
+.claude/agents/                 design-researcher, design-critic
+design-knowledge/
+  anti-patterns.md              AP-01..AP-18
+  rubric-profiles.yaml          Trọng số rubric theo profile + bảng chọn profile
+  tracks/                       landing.md, ecommerce.md
+  templates/                    ledger, reference card, synthesis
+```
+
+Mỗi project nằm ở `projects/<slug>/` gồm ledger, brief, research, directions, content, site, qa. Sẽ thêm ở M2: `design-knowledge/tracks/dashboard.md` và lessons/candidates.
 
 ## Lệnh thường dùng
 
