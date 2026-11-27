@@ -109,3 +109,7 @@ The next P would be P3. Proposals:
 ## Verdict
 
 **No regression.** With the M2 skills, landing passed the full stop condition in 1 round (r1: 3 rounds, not passed). All 7 gates pass, including on the first round (r1 round 1 failed `layout`). There were 0 high issues, the baseline comparison came out 7 better / 2 equal / 0 worse (r1 final: 5/4/0), and critic tokens dropped from ~292k to ~81k. The new rules fired as designed: the per-page config was used, `viewports` gave a skip warning instead of a misleading 1440 shot, and stop condition 5 was checked and met. The two frictions found predate M2.
+
+## Re-check after the last M2 tool fixes (2026-11-27)
+
+After `1db2b09` (zero-padded `--iter`, build-before-typecheck) and `58391f5` (gutter gate ignores sr-only text, standard sr-only mixin), the current `studio-starter/qa/gates.ts` was run against the r2 landing build (`next start`, all gates incl. Lighthouse): axe, contrast, focus-visible, overflow, reduced-motion, layout PASS; Lighthouse 1.0 (localhost); overall PASS. No regression.

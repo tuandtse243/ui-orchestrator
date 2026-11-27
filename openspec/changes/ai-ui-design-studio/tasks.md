@@ -74,15 +74,15 @@
 
 ## 13. M2 · Dashboard track
 
-- [ ] 13.1 Viết `design-knowledge/tracks/dashboard.md` (bảng, form, filter, mật độ, trạng thái, cliché dashboard); kiểm tra critic chụp thêm 4 trạng thái khi pack được nạp
-- [ ] 13.2 Bật research tầng 2 cho brief dashboard theo quy tắc ở `research-sources.md`; kiểm tra card có nguồn tầng 2 ghi rõ cách truy cập
-- [ ] 13.3 Bổ sung vào `design-build` hướng dẫn cho màn hình ứng dụng (bảng dài, form validate, trạng thái qua dữ liệu giả); kiểm tra trên brief dashboard mở được mọi trạng thái
+- [x] 13.1 Viết `design-knowledge/tracks/dashboard.md` (bảng, form, filter, mật độ, trạng thái, cliché dashboard); kiểm tra critic chụp thêm 4 trạng thái khi pack được nạp
+- [x] 13.2 Bật research tầng 2 cho brief dashboard theo quy tắc ở `research-sources.md`; kiểm tra card có nguồn tầng 2 ghi rõ cách truy cập
+- [x] 13.3 Bổ sung vào `design-build` hướng dẫn cho màn hình ứng dụng (bảng dài, form validate, trạng thái qua dữ liệu giả); kiểm tra trên brief dashboard mở được mọi trạng thái
 
 ## 14. M2 · Điểm dừng và kiến thức
 
 - [ ] 14.1 Chạy `/design` cho brief dashboard, ghi chỉ số; người dùng so mù với baseline; đạt khi chọn bản có skill và 0 gate trượt
-- [ ] 14.2 Viết `design-knowledge/lessons/candidates.md` và quy trình đề xuất lesson cuối project (tối đa 3, ẩn danh hóa, promote khi ≥2 project + người dùng duyệt); kiểm tra lesson từ 3 lần chạy benchmark chỉ nằm ở danh sách ứng viên
-- [ ] 14.3 Chạy lại benchmark landing sau mọi thay đổi skill ở M2 để kiểm tra regression; ghi so sánh vào `benchmark/runs/`
+- [x] 14.2 Viết `design-knowledge/lessons/candidates.md` và quy trình đề xuất lesson cuối project (tối đa 3, ẩn danh hóa, promote khi ≥2 project + người dùng duyệt); kiểm tra lesson từ 3 lần chạy benchmark chỉ nằm ở danh sách ứng viên
+- [x] 14.3 Chạy lại benchmark landing sau mọi thay đổi skill ở M2 để kiểm tra regression; ghi so sánh vào `benchmark/runs/`
 
 ## Workflow follow-up
 
