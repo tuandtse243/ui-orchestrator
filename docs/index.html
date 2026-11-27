@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI UI Design Studio: How It Works</title>
+<meta name="description" content="Flow, architecture and day-one guide for the AI UI Design Studio repo.">
+<style>
+:root{
+  --bg:#f7f7f4; --surface:#ffffff; --ink:#1b1d21; --muted:#5b6068; --line:#d9dbd6;
+  --accent:#2f5bea; --accent-ink:#ffffff; --gate:#c2410c; --ok:#15803d; --code-bg:#eef0eb;
+  --radius:10px; --gutter:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111317; --surface:#181b21; --ink:#e8eaee; --muted:#9aa1ad; --line:#2b303a;
+    --accent:#7c9bff; --accent-ink:#0b1020; --gate:#fb923c; --ok:#4ade80; --code-bg:#1d2129;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111317; --surface:#181b21; --ink:#e8eaee; --muted:#9aa1ad; --line:#2b303a;
+  --accent:#7c9bff; --accent-ink:#0b1020; --gate:#fb923c; --ok:#4ade80; --code-bg:#1d2129;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--gutter)}
+header.hero{padding:48px 0 24px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3.4vw,30px);margin:0 0 8px;letter-spacing:-.01em}
+h3{font-size:18px;margin:24px 0 6px}
+p{margin:0 0 12px}
+.lede{font-size:18px;color:var(--muted);max-width:68ch}
+ul.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+ul.toc a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--surface)}
+ul.toc a:hover,ul.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{padding:36px 0;border-top:1px solid var(--line)}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+code{background:var(--code-bg);padding:1px 6px;border-radius:5px}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:var(--radius);overflow:auto;line-height:1.5}
+pre code{background:none;padding:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.gate{color:var(--gate);border-color:var(--gate)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--code-bg)}
+tr:last-child td{border-bottom:none}
+.scroll-x{overflow-x:auto}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Animated pipeline */
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;overflow-x:auto}
+.flow svg{display:block;min-width:760px;width:100%;height:auto}
+.flow text{font:600 13px system-ui,sans-serif;fill:var(--ink)}
+.flow .sub{font:500 11px system-ui,sans-serif;fill:var(--muted)}
+.flow .step rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.flow .gatebox rect{fill:none;stroke:var(--gate);stroke-width:2}
+.flow .gatebox text{fill:var(--gate)}
+.flow .rail{stroke:var(--line);stroke-width:3;fill:none}
+.flow .loop{stroke:var(--accent);stroke-width:2;fill:none;stroke-dasharray:5 5}
+.flow .back{stroke:var(--gate);stroke-width:1.5;fill:none;stroke-dasharray:3 4}
+.dot{offset-path:path('M40 100 H1060');offset-rotate:0deg;animation:travel 14s linear infinite}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.dash{animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion: reduce){
+  .dot,.pulse,.dash{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* Diagram viewer */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.frame iframe{display:block;width:100%;height:min(78vh,720px);border:0}
+.frame-note{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* Repo map */
+.tree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;line-height:1.75}
+.tree div{display:flex;gap:12px;flex-wrap:wrap}
+.tree .p{flex:0 1 320px;min-width:0;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.tree .d{font-family:system-ui,sans-serif;color:var(--muted);flex:1 1 260px}
+.tree .i1 .p{padding-left:20px;flex-basis:320px}
+
+ol.rules{padding-left:20px}
+ol.rules li{margin-bottom:8px}
+footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:600px){ header.hero{padding-top:32px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="tag">Start here</span>
+  <h1>AI UI Design Studio: how it works</h1>
+  <p class="lede">A set of Claude Code skills, subagents and a starter kit that turns a client brief into a reviewed, tested Next.js site. You approve at three gates. Screenshots and automated checks do the judging in between.</p>
+  <ul class="toc">
+    <li><a href="#picture">The picture</a></li>
+    <li><a href="#explore">Explore the diagrams</a></li>
+    <li><a href="#map">Repo map</a></li>
+    <li><a href="#steps">Step by step</a></li>
+    <li><a href="#rules">Rules that matter</a></li>
+    <li><a href="#first">Your first 15 minutes</a></li>
+    <li><a href="#where">Where do I look when…</a></li>
+  </ul>
+</header>
+
+<section id="picture">
+  <h2>The picture in 60 seconds</h2>
+  <p>You run <code>/design</code> with a job description, a file or a URL. The main Claude Code session acts as the orchestrator: it reads the project's <strong>ledger</strong>, decides the next step, and calls one skill per step. It stops at every gate and waits for your explicit approval.</p>
+  <div class="flow" role="img" aria-label="Pipeline: Brief, Gate A, Research, Directions, Gate B, Content, Build, Critique, Gate C, Hand-off. Critique repeats up to three rounds per page.">
+    <svg viewBox="0 0 1100 220" aria-hidden="true">
+      <path class="rail" d="M40 100 H1060"/>
+      <g class="step"><rect x="20" y="75" width="82" height="50" rx="8"/><text x="61" y="105" text-anchor="middle">Brief</text></g>
+      <g class="gatebox"><rect class="pulse" x="116" y="75" width="82" height="50" rx="25"/><text x="157" y="105" text-anchor="middle">Gate A</text></g>
+      <g class="step"><rect x="212" y="75" width="92" height="50" rx="8"/><text x="258" y="98" text-anchor="middle">Research</text><text class="sub" x="258" y="114" text-anchor="middle">parallel agents</text></g>
+      <g class="step"><rect x="318" y="75" width="92" height="50" rx="8"/><text x="364" y="98" text-anchor="middle">Directions</text><text class="sub" x="364" y="114" text-anchor="middle">3 options</text></g>
+      <g class="gatebox"><rect class="pulse" x="424" y="75" width="82" height="50" rx="25"/><text x="465" y="105" text-anchor="middle">Gate B</text></g>
+      <g class="step"><rect x="520" y="75" width="82" height="50" rx="8"/><text x="561" y="98" text-anchor="middle">Content</text><text class="sub" x="561" y="114" text-anchor="middle">copy deck</text></g>
+      <g class="step"><rect x="616" y="75" width="82" height="50" rx="8"/><text x="657" y="98" text-anchor="middle">Build</text><text class="sub" x="657" y="114" text-anchor="middle">Next.js</text></g>
+      <g class="step"><rect x="712" y="75" width="92" height="50" rx="8"/><text x="758" y="98" text-anchor="middle">Critique</text><text class="sub" x="758" y="114" text-anchor="middle">shots + gates</text></g>
+      <g class="gatebox"><rect class="pulse" x="818" y="75" width="82" height="50" rx="25"/><text x="859" y="105" text-anchor="middle">Gate C</text></g>
+      <g class="step"><rect x="914" y="75" width="92" height="50" rx="8"/><text x="960" y="98" text-anchor="middle">Remaining</text><text class="sub" x="960" y="114" text-anchor="middle">pages</text></g>
+      <g class="step"><rect x="1018" y="75" width="64" height="50" rx="8"/><text x="1050" y="105" text-anchor="middle">Hand-off</text></g>
+      <!-- Build <-> Critique loop -->
+      <path class="loop dash" d="M758 128 V168 H657 V128"/>
+      <text class="sub" x="708" y="186" text-anchor="middle">fix and re-run, at most 3 rounds per page</text>
+      <!-- Rework arrows -->
+      <path class="back dash" d="M157 72 V40 H61 V72"/>
+      <path class="back dash" d="M465 72 V40 H364 V72"/>
+      <path class="back dash" d="M859 72 V40 H758 V72"/>
+      <text class="sub" x="465" y="24" text-anchor="middle">a rejected gate sends you back to the step before it</text>
+      <circle class="dot" r="6" fill="var(--accent)"/>
+    </svg>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><span class="tag gate">Gates</span><h3 style="margin-top:8px">You decide</h3><p>Gate A approves the brief. Gate B picks or blends one of three directions. Gate C approves the first full page. Only explicit words count as approval. Silence, a bare "ok" or a question never does.</p></div>
+    <div class="card"><span class="tag">Code</span><h3 style="margin-top:8px">Measured, not guessed</h3><p>Screenshots, contrast, accessibility, overflow and motion checks run as code in <code>studio-starter/qa</code>. The pass/fail result never depends on a model's opinion.</p></div>
+    <div class="card"><span class="tag">Files</span><h3 style="margin-top:8px">State lives on disk</h3><p>Everything about a project lives in <code>projects/&lt;slug&gt;/</code>, mainly <code>ledger.md</code>. A new session resumes from those files, not from chat memory.</p></div>
+  </div>
+</section>
+
+<section id="explore">
+  <h2>Explore the diagrams</h2>
+  <p>Each diagram is interactive: pan, zoom, search, switch theme and trace a relationship. Pick one below, or open it in its own tab.</p>
+  <div class="tabs" role="tablist" aria-label="Diagrams">
+    <button role="tab" aria-selected="true" data-src="diagrams/pipeline.html">Pipeline</button>
+    <button role="tab" aria-selected="false" data-src="diagrams/architecture.html">Architecture</button>
+    <button role="tab" aria-selected="false" data-src="diagrams/gate-states.html">Gate states</button>
+    <button role="tab" aria-selected="false" data-src="diagrams/critique-round.html">One critique round</button>
+  </div>
+  <div class="frame"><iframe id="dg" title="Interactive diagram" src="diagrams/pipeline.html" loading="lazy"></iframe></div>
+  <p class="frame-note">Not loading? Open <a id="dg-link" href="diagrams/pipeline.html" target="_blank" rel="noopener">the diagram directly</a>.</p>
+</section>
+
+<section id="map">
+  <h2>Repo map</h2>
+  <p>Four ideas to keep in mind: <strong>commands and skills</strong> decide what to do, <strong>knowledge files</strong> hold the taste and rules, the <strong>starter kit</strong> is the code that measures, and <strong>projects</strong> hold the client work.</p>
+  <div class="card tree" role="group" aria-label="Repository layout">
+    <div><span class="p">.claude/commands/design.md</span><span class="d">The <code>/design</code> orchestrator: picks the next step, enforces the gates and the rules.</span></div>
+    <div><span class="p">.claude/skills/design-*/</span><span class="d">Six skills, one per step: brief, research, direction, content, build, critique.</span></div>
+    <div><span class="p">.claude/agents/</span><span class="d">Two subagents: <code>design-researcher</code> (one research angle each) and <code>design-critic</code> (isolated reviewer).</span></div>
+    <div><span class="p">design-knowledge/</span><span class="d">Reusable taste and rules, loaded only when they apply.</span></div>
+    <div class="i1"><span class="p">anti-patterns.md</span><span class="d">The AI-slop list (AP-01 to AP-18) the critic checks against.</span></div>
+    <div class="i1"><span class="p">rubric-profiles.yaml</span><span class="d">Rubric weights per profile, plus the table that picks a profile.</span></div>
+    <div class="i1"><span class="p">tracks/</span><span class="d">Track packs: landing, ecommerce, dashboard (trusted patterns, clichés, UX checklist).</span></div>
+    <div class="i1"><span class="p">templates/</span><span class="d">Ledger, reference card and synthesis templates.</span></div>
+    <div class="i1"><span class="p">lessons/candidates.md</span><span class="d">Lessons learned at the end of each project. Promoted only with 2+ projects and your approval.</span></div>
+    <div><span class="p">studio-starter/</span><span class="d">Next.js + TypeScript + SCSS + Radix template, design tokens, and the QA tools.</span></div>
+    <div class="i1"><span class="p">qa/shoot.ts</span><span class="d">Playwright screenshots by route, viewport, section and app state.</span></div>
+    <div class="i1"><span class="p">qa/gates.ts</span><span class="d">Pass/fail gates: layout, overflow, axe, contrast, focus, reduced motion, Lighthouse.</span></div>
+    <div><span class="p">projects/&lt;slug&gt;/</span><span class="d">One folder per client job (gitignored, never committed): ledger, brief, research, directions, content, site, qa.</span></div>
+    <div><span class="p">benchmark/</span><span class="d">Three briefs, a no-skill baseline, run records and a blind-compare tool that measures the studio against plain Claude.</span></div>
+    <div><span class="p">openspec/</span><span class="d">Requirements as 9 capability specs, plus the archived change with the design decisions and task history.</span></div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>Step by step</h2>
+  <div class="scroll-x">
+  <table>
+    <thead><tr><th>Step</th><th>What happens</th><th>Main outputs</th><th>Stops for you?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Brief</strong><br><code>design-brief</code></td><td>Turns the JD, PRD, URL or screenshot into a classified brief: business type, style, experience, architecture, expression, density. Picks the rubric profile and track pack.</td><td><code>brief.md</code>, <code>gate-a.md</code></td><td><span class="tag gate">Gate A</span></td></tr>
+      <tr><td><strong>Research</strong><br><code>design-research</code></td><td>Several <code>design-researcher</code> subagents run in parallel, one angle each. Up to 12 reference cards, at least 3 from outside the client's industry.</td><td><code>research/cards/</code>, <code>research/synthesis.md</code></td><td>No</td></tr>
+      <tr><td><strong>Directions</strong><br><code>design-direction</code></td><td>Renders exactly three real, self-contained HTML directions (hero plus a key section) with a token set, screenshots them and builds a comparison page.</td><td><code>directions/{a,b,c}/</code>, <code>gate-b.md</code></td><td><span class="tag gate">Gate B</span></td></tr>
+      <tr><td><strong>Content</strong><br><code>design-content</code></td><td>Writes the copy deck and image plan in the site language. Does not invent proof: missing testimonials or numbers become marked placeholders.</td><td><code>content.md</code></td><td>No</td></tr>
+      <tr><td><strong>Build</strong><br><code>design-build</code></td><td>Scaffolds <code>site/</code> from the starter kit, ports the approved tokens, builds the page to match the direction, responsive at 375, 768 and 1440, with fake data for every app state.</td><td><code>site/</code></td><td>No</td></tr>
+      <tr><td><strong>Critique</strong><br><code>design-critique</code></td><td>Each round: screenshots, all gates, then the isolated <code>design-critic</code>. Issues without evidence are dropped. Fix and repeat until gates pass and no high issue remains, at most 3 rounds per page.</td><td><code>qa/iter-NN/</code>, <code>qa/report.md</code></td><td><span class="tag gate">Gate C</span> after the first page</td></tr>
+      <tr><td><strong>Remaining pages</strong></td><td>Build and critique each other page in the build scope, the same way.</td><td><code>site/</code></td><td>No</td></tr>
+      <tr><td><strong>Hand-off</strong></td><td>Writes the site README and the final gates report, then proposes at most 3 anonymized lessons.</td><td><code>site/README.md</code>, <code>site/qa-report/gates.json</code></td><td>Reports to you</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Rules that make it trustworthy</h2>
+  <ol class="rules">
+    <li><strong>One project per session.</strong> The orchestrator reads and writes only inside <code>projects/&lt;slug&gt;/</code>. Client data never leaks between jobs.</li>
+    <li><strong>Gates are real stops.</strong> After presenting a gate, the session ends its turn. Nothing after the gate starts until you approve in explicit words.</li>
+    <li><strong>Approved means approved.</strong> The orchestrator never changes an approved direction, token set or scope on its own. If a problem needs that, it records a conflict and asks you.</li>
+    <li><strong>The ledger is the memory.</strong> Every event (step start/finish, gate, decision, question, rollback) is written to <code>ledger.md</code>. Resume any time with <code>/design &lt;slug&gt;</code>.</li>
+    <li><strong>The critic is isolated.</strong> It sees screenshots, gate results, the brief, the approved direction, the rubric and anti-patterns, not the chat or the build notes. Judging is pairwise (this round vs the last), not an absolute score.</li>
+    <li><strong>Measured things are measured by code.</strong> Gates in <code>qa/gates.ts</code> decide pass/fail. An accepted failing gate still shows as FAIL in the report.</li>
+    <li><strong>Lessons are earned.</strong> A lesson becomes shared knowledge only after it shows up in 2+ projects and you approve it.</li>
+  </ol>
+</section>
+
+<section id="first">
+  <h2>Your first 15 minutes</h2>
+  <h3>1. Install the QA tooling</h3>
+<pre><code>cd studio-starter
+npm ci &amp;&amp; npx playwright install chromium</code></pre>
+  <h3>2. Start a project (in Claude Code, at the repo root)</h3>
+<pre><code>/design &lt;paste a job description, a file path, or a URL&gt;</code></pre>
+  <p>The session creates <code>projects/&lt;slug&gt;/</code>, writes the ledger, runs the Brief step and stops at Gate A with a client-facing <code>gate-a.md</code>.</p>
+  <h3>3. Approve in clear words, then continue</h3>
+  <p>Say what you approve, for example "approve the brief" or "pick direction B". Then run <code>/design &lt;slug&gt;</code> again to resume from the ledger, in this session or a new one.</p>
+  <h3>4. Useful commands</h3>
+<pre><code>cd studio-starter
+npm run build                 # production build
+npm run shoot -- --help       # screenshots by viewport, section, state
+npm run gates -- --help       # run the pass/fail gates
+npm run test:e2e              # keyboard + blind-compare tests</code></pre>
+  <p>For the blind comparison against plain Claude, see <code>benchmark/compare/README.md</code>.</p>
+</section>
+
+<section id="where">
+  <h2>Where do I look when…</h2>
+  <div class="scroll-x">
+  <table>
+    <thead><tr><th>Question</th><th>Look at</th></tr></thead>
+    <tbody>
+      <tr><td>Where is a project now, and what is pending?</td><td><code>projects/&lt;slug&gt;/ledger.md</code></td></tr>
+      <tr><td>What exactly does a step do?</td><td><code>.claude/skills/design-&lt;step&gt;/SKILL.md</code></td></tr>
+      <tr><td>What are the orchestrator's hard rules?</td><td><code>.claude/commands/design.md</code></td></tr>
+      <tr><td>Why did a gate fail?</td><td><code>projects/&lt;slug&gt;/qa/iter-NN/gates.json</code> and <code>qa/report.md</code></td></tr>
+      <tr><td>What counts as AI slop?</td><td><code>design-knowledge/anti-patterns.md</code></td></tr>
+      <tr><td>How is the critic scored?</td><td><code>design-knowledge/rubric-profiles.yaml</code></td></tr>
+      <tr><td>What do landing, ecommerce and dashboard each require?</td><td><code>design-knowledge/tracks/</code></td></tr>
+      <tr><td>Which design tokens exist, and in what format?</td><td><code>studio-starter/styles/tokens/FORMAT.md</code></td></tr>
+      <tr><td>Does the studio beat plain Claude?</td><td><code>benchmark/runs/</code></td></tr>
+      <tr><td>Why was it designed this way?</td><td><code>openspec/changes/archive/2026-11-27-ai-ui-design-studio/design.md</code></td></tr>
+      <tr><td>What must the system do (requirements)?</td><td><code>openspec/specs/</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  AI UI Design Studio · onboarding guide · diagrams in <code>docs/diagrams/</code> are standalone HTML and work offline.
+</footer>
+</div>
+
+<script>
+(function(){
+  var frame=document.getElementById('dg'), link=document.getElementById('dg-link');
+  var tabs=document.querySelectorAll('.tabs button');
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+      b.setAttribute('aria-selected','true');
+      var s=b.getAttribute('data-src'); frame.src=s; link.href=s;
+    });
+  });
+})();
+</script>
+</body>
+</html>

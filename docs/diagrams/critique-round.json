@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Critique Round",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1080,
+      600
+    ]
+  },
+  "participants": [
+    {
+      "id": "main",
+      "type": "frontend",
+      "label": "Main session"
+    },
+    {
+      "id": "skill",
+      "type": "backend",
+      "label": "design-critique",
+      "sublabel": "skill"
+    },
+    {
+      "id": "shoot",
+      "type": "cloud",
+      "label": "shoot.ts"
+    },
+    {
+      "id": "gates",
+      "type": "security",
+      "label": "gates.ts"
+    },
+    {
+      "id": "critic",
+      "type": "external",
+      "label": "design-critic",
+      "sublabel": "subagent"
+    },
+    {
+      "id": "site",
+      "type": "database",
+      "label": "Site",
+      "sublabel": "Next.js build"
+    }
+  ],
+  "messages": [
+    {
+      "id": "run",
+      "from": "main",
+      "to": "skill",
+      "y": 170,
+      "label": "run round N",
+      "variant": "emphasis"
+    },
+    {
+      "id": "capture",
+      "from": "skill",
+      "to": "shoot",
+      "y": 205,
+      "label": "capture 1440/768/375 + states"
+    },
+    {
+      "id": "shots",
+      "from": "shoot",
+      "to": "skill",
+      "y": 240,
+      "label": "screenshots",
+      "variant": "return"
+    },
+    {
+      "id": "rungates",
+      "from": "skill",
+      "to": "gates",
+      "y": 275,
+      "label": "run gates",
+      "variant": "security"
+    },
+    {
+      "id": "gatesjson",
+      "from": "gates",
+      "to": "skill",
+      "y": 310,
+      "label": "gates.json",
+      "variant": "return"
+    },
+    {
+      "id": "ask",
+      "from": "skill",
+      "to": "critic",
+      "y": 345,
+      "label": "shots + gates + brief + direction + rubric, no chat",
+      "variant": "emphasis"
+    },
+    {
+      "id": "issues",
+      "from": "critic",
+      "to": "skill",
+      "y": 380,
+      "label": "issues + pairwise verdict",
+      "variant": "return"
+    },
+    {
+      "id": "fix",
+      "from": "skill",
+      "to": "site",
+      "y": 450,
+      "label": "fix evidence-backed issues"
+    },
+    {
+      "id": "result",
+      "from": "skill",
+      "to": "main",
+      "y": 485,
+      "label": "round result",
+      "variant": "return",
+      "note": "Stop when all gates pass, no high issues, pairwise not worse. Max 3 rounds per page, then ask the user."
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Stop rule",
+      "items": [
+        "All gates pass",
+        "No high issues, pairwise not worse"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Limits",
+      "items": [
+        "Critic sees no chat history",
+        "Max 3 rounds per page, then ask the user"
+      ]
+    }
+  ]
+}

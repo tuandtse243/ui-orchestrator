@@ -1,87 +1,87 @@
 ---
 track: dashboard
-applies_when: [dashboard]        # profile id trong ledger. rubric-profiles.yaml → dashboard: business_types saas_app/internal_tool × (low|medium|high, dense) hoặc (low, medium), và dòng chung fallback {low, dense}; pack chỉ được nạp khi profile của project khớp
+applies_when: [dashboard]        # profile id in the ledger. rubric-profiles.yaml → dashboard: business_types saas_app/internal_tool × (low|medium|high, dense) or (low, medium), and the generic fallback row {low, dense}; the pack is loaded only when the project's profile matches
 loaded_by: [design-research, design-direction, design-content, design-build, design-critic]
 ---
 
 # Track pack · Dashboard / web app
 
-Kiến thức nạp có điều kiện (design.md D3). Chỉ nạp khi `ledger.md` ghi profile `dashboard`. Phạm vi M2: màn hình danh sách dữ liệu (bảng + lọc + hành động hàng loạt), màn hình chi tiết bản ghi và form. Người dùng là người làm việc cả ngày: ưu tiên quét nhanh, thao tác nhanh, bàn phím; không ưu tiên gây ấn tượng.
+Conditionally loaded knowledge (design.md D3). Load only when `ledger.md` records the `dashboard` profile. M2 scope: data list screens (table + filters + bulk actions), record detail screens and forms. Users work all day: prioritize fast scanning, fast actions and keyboard; do not prioritize making an impression.
 
-## Pattern đáng tin
+## Trusted patterns
 
-**Bảng (dữ liệu dày)**
-- Một cột nhận diện (mã/tên) là điểm neo: đậm hơn, cố định bên trái khi cuộn ngang (sticky first column); header bảng dính khi cuộn dọc.
-- Số căn phải, chữ căn trái, dùng `font-variant-numeric: tabular-nums`; đơn vị/tiền tệ nhất quán một chỗ (header hoặc ô, không cả hai).
-- Trạng thái là nhãn chữ (có thể kèm màu/chấm), không chỉ màu (AP-17). Cột ngày dùng một định dạng.
-- Sắp xếp: header bấm được là nút, có `aria-sort`, chỉ báo chiều rõ ràng; sort mặc định có lý do (ví dụ ngày giao gần nhất).
-- Chọn hàng + hành động hàng loạt: thanh hành động xuất hiện khi có hàng chọn, nói rõ số hàng đã chọn; chọn tất cả nói rõ phạm vi (trang này hay mọi kết quả).
-- Nhiều dòng: phân trang khi người dùng cần vị trí/đếm và hành động theo trang; cuộn ảo hoặc "tải thêm" khi quét liên tục. Chọn một và hiển thị tổng số. Bảng ≥200 dòng không được khiến trang cuộn dài vô tận không có header dính.
-- Hàng bấm được vào chi tiết có vùng chạm cả hàng hoặc một link rõ ở cột nhận diện; hover/focus hàng nhìn thấy.
+**Table (dense data)**
+- One identifying column (code/name) is the anchor: bolder, fixed on the left when scrolling horizontally (sticky first column); the table header is sticky when scrolling vertically.
+- Numbers right-aligned, text left-aligned, use `font-variant-numeric: tabular-nums`; units/currency consistent in one place (header or cell, not both).
+- Status is a text label (may come with color/dot), not color alone (AP-17). The date column uses one format.
+- Sorting: clickable headers are buttons, have `aria-sort`, a clear direction indicator; the default sort has a reason (for example nearest delivery date).
+- Row selection + bulk actions: the action bar appears when rows are selected and states the number of selected rows; select-all states its scope (this page or all results).
+- Many rows: pagination when users need position/count and per-page actions; virtual scrolling or "load more" for continuous scanning. Choose one and show the total. A table with ≥200 rows must not make the page scroll endlessly without a sticky header.
+- A row that is clickable into detail has a whole-row touch area or one clear link in the identifying column; row hover/focus is visible.
 
-**Bộ lọc và tìm kiếm**
-- Tìm kiếm + 2–4 bộ lọc dùng nhiều nhất hiện sẵn; bộ lọc còn lại gom vào một nút "Filters".
-- Bộ lọc đang áp dụng hiện thành chip có nút bỏ từng chip và "Clear all"; số kết quả cập nhật cạnh chip.
-- Saved view / preset cho nhóm lọc lặp lại hằng ngày (ví dụ "Due today") khi brief nêu quy trình lặp lại; không bịa thêm.
-- Kết quả lọc rỗng khác với dữ liệu rỗng: nói bộ lọc nào đang áp dụng và có nút bỏ lọc.
+**Filters and search**
+- Search + the 2–4 most-used filters are visible; remaining filters are grouped into one "Filters" button.
+- Applied filters show as chips with a remove button on each chip and "Clear all"; the result count updates next to the chips.
+- Saved view / preset for filter groups repeated daily (for example "Due today") when the brief describes a repeated workflow; do not invent more.
+- Filtered-empty results differ from empty data: say which filters are applied and provide a clear-filters button.
 
-**Form**
-- Nhãn luôn hiện (không placeholder thay nhãn), nhóm theo ý nghĩa, một cột trừ cặp trường liên quan chặt (ngày bắt đầu/kết thúc).
-- Kiểm tra inline khi rời trường (blur) và khi gửi; thông báo lỗi nằm cạnh trường, nối `aria-describedby`, nêu cách sửa.
-- Khi gửi lỗi: error summary ở đầu form (link nhảy tới từng trường lỗi), focus chuyển vào summary; lỗi kiểu server (không gắn trường nào) hiện ở summary, giữ nguyên dữ liệu đã nhập.
-- Nút gửi disabled + nhãn "Saving…" khi đang gửi, chống bấm lặp; thành công có phản hồi tại chỗ (toast/inline), không chuyển trang vô cớ.
-- Hành động phá hủy hoặc không hoàn tác (hủy đơn) cần xác nhận nêu rõ hậu quả.
+**Forms**
+- Labels always visible (no placeholder as label), grouped by meaning, one column except for closely related field pairs (start/end date).
+- Inline validation on leaving a field (blur) and on submit; error messages sit next to the field, linked with `aria-describedby`, and state how to fix.
+- On submit error: an error summary at the top of the form (links jumping to each error field), focus moves into the summary; server-type errors (not tied to any field) appear in the summary, keeping the entered data.
+- Submit button disabled + label "Saving…" while submitting, guarding against repeated clicks; success gets in-place feedback (toast/inline), no unnecessary page navigation.
+- Destructive or irreversible actions (cancel order) need a confirmation that states the consequences.
 
-**Mật độ (density)**
-- Mặc định "comfortable" hợp màn hình lớn; có chế độ "compact" (hàng thấp hơn) khi brief nói người dùng quét nhiều dòng. Đổi mật độ bằng token (`--space-*`/chiều cao hàng), không viết cứng.
-- Vùng chạm ≥ 44px trên tablet/mobile ngay cả khi desktop dày; không thu nhỏ chữ dưới thang của direction để nhồi thêm cột.
+**Density**
+- Default "comfortable" suits large screens; offer a "compact" mode (shorter rows) when the brief says users scan many rows. Change density via tokens (`--space-*`/row height), not hard-coded.
+- Touch areas ≥ 44px on tablet/mobile even when desktop is dense; do not shrink text below the direction's scale to cram in more columns.
 
-**Trạng thái ứng dụng (mỗi màn hình dữ liệu có đủ)**
-- **Loading:** skeleton đúng hình dạng nội dung (cùng số cột, cùng chiều cao hàng) để không nhảy layout; `aria-busy`; không spinner giữa trang trống.
-- **Empty:** nói vì sao rỗng và việc tiếp theo (nút tạo/nhập, hoặc bỏ lọc), không minh họa chung chung.
-- **Error:** thông điệp nói chuyện gì xảy ra bằng lời thường + nút thử lại, giữ nguyên bộ lọc/sắp xếp; `role="alert"`.
-- **Partial / permission:** dữ liệu tải được một phần hoặc người dùng không đủ quyền: nói rõ phần nào thiếu, vẫn dùng được phần còn lại.
-- **Long data:** tên khách dài, ghi chú nhiều dòng, 200+ dòng, số lớn: cắt có chủ đích (`text-overflow` + tooltip/`title` hoặc xuống dòng), không phá layout.
+**Application states (every data screen has all of them)**
+- **Loading:** a skeleton matching the content shape (same column count, same row height) so the layout does not jump; `aria-busy`; no spinner in the middle of an empty page.
+- **Empty:** say why it is empty and the next step (create/import button, or clear filters), no generic illustration.
+- **Error:** the message says what happened in plain words + a retry button, keeping the filters/sort; `role="alert"`.
+- **Partial / permission:** data loaded only in part or the user lacks permission: state clearly which part is missing, the rest stays usable.
+- **Long data:** long customer names, multi-line notes, 200+ rows, large numbers: deliberate truncation (`text-overflow` + tooltip/`title` or wrapping), do not break the layout.
 
 **Responsive**
-- Bảng rộng ở 375: cuộn ngang **bên trong** vùng có nhãn (`role="region"`, `aria-label`, `tabIndex={0}`), không để trang tràn ngang (gate `overflow`); cột nhận diện dính. Chi tiết: hàng đơn/trường chuyển thành khối xếp dọc.
-- Hành động chính (đổi trạng thái, đánh dấu đã thanh toán) với tới được ở cả 3 viewport; `data-primary-cta` trên hành động chính của màn hình chi tiết.
+- A wide table at 375: horizontal scroll **inside** a labeled region (`role="region"`, `aria-label`, `tabIndex={0}`), never letting the page overflow horizontally (`overflow` gate); the identifying column is sticky. Detail: single rows/fields turn into vertically stacked blocks.
+- The primary action (change status, mark as paid) is reachable at all 3 viewports; `data-primary-cta` on the primary action of the detail screen.
 
-## Checklist UX bắt buộc
+## Mandatory UX checklist
 
-- [ ] Danh sách có đủ **4 trạng thái bắt buộc** + mặc định, mở được bằng `?state=` và `data-state`: `default`, `loading`, `empty`, `error`, `many` (≥200 dòng). Không trạng thái nào chỉ tồn tại trong tưởng tượng.
-- [ ] Màn hình chi tiết có trạng thái `loading`, `error` (không tìm thấy/không tải được) và trạng thái nghiệp vụ nổi bật nếu có (ví dụ đơn đã hủy).
-- [ ] Số căn phải + tabular-nums; header dính; cột nhận diện dính khi cuộn ngang.
-- [ ] Sắp xếp: `aria-sort`, chỉ báo chiều, nhấn bằng bàn phím.
-- [ ] Lọc: chip + "Clear all" + số kết quả; trạng thái rỗng do lọc nêu bộ lọc.
-- [ ] Chọn hàng loạt: số đã chọn, hành động nêu tên, xác nhận khi phá hủy.
-- [ ] Bàn phím đi hết luồng chính: tìm/lọc → hàng → hành động; focus nhìn thấy rõ trên hàng, ô chọn, header sort; không bẫy focus.
-- [ ] Form: nhãn, lỗi inline, error summary, trạng thái gửi, lỗi server giả lập bằng dữ liệu giả.
-- [ ] 375: bảng cuộn ngang trong vùng có nhãn, không tràn trang; vùng chạm ≥ 44px.
-- [ ] Trạng thái không chỉ bằng màu (AP-17); màu lỗi khác màu brand/accent.
-- [ ] Không KPI/biểu đồ/số liệu bịa; chỉ hiện chỉ số có trong brief (AP-11, AP-18).
-- [ ] Copy là microcopy thật cho tác vụ (không "Lorem", không "Welcome back!" lặp) — AP-12.
+- [ ] The list has all **4 mandatory states** + default, reachable via `?state=` and `data-state`: `default`, `loading`, `empty`, `error`, `many` (≥200 rows). No state exists only in imagination.
+- [ ] The detail screen has `loading`, `error` (not found/failed to load) and a prominent business state if any (for example a cancelled order).
+- [ ] Numbers right-aligned + tabular-nums; sticky header; identifying column sticky on horizontal scroll.
+- [ ] Sorting: `aria-sort`, direction indicator, keyboard activation.
+- [ ] Filtering: chips + "Clear all" + result count; the filtered-empty state names the filters.
+- [ ] Bulk selection: selected count, named actions, confirmation when destructive.
+- [ ] The keyboard covers the whole main flow: search/filter → row → action; focus is clearly visible on rows, checkboxes, sort headers; no focus traps.
+- [ ] Forms: labels, inline errors, error summary, submitting state, server error simulated with mock data.
+- [ ] 375: the table scrolls horizontally inside a labeled region, no page overflow; touch areas ≥ 44px.
+- [ ] States not by color alone (AP-17); the error color differs from the brand/accent color.
+- [ ] No fabricated KPIs/charts/figures; show only metrics that are in the brief (AP-11, AP-18).
+- [ ] Copy is real task microcopy (no "Lorem", no repeated "Welcome back!") — AP-12.
 
-## Chụp thêm (critic)
+## Extra captures (critic)
 
-**Bắt buộc** khi pack được nạp: critique MUST có ảnh của đủ 4 trạng thái bắt buộc + mặc định cho màn hình danh sách, ở cả 1440/768/375. Thiếu ảnh bất kỳ trạng thái nào = vòng chưa đạt (ghi vào "Thiếu bằng chứng" và sửa config trước khi gọi critic). Khóa cấu hình trong `site/qa/shoot.config.json` (xem `studio-starter/README.md` mục Shoot):
+**Mandatory** when the pack is loaded: critique MUST have images of all 4 mandatory states + default for the list screen, at all of 1440/768/375. A missing image for any state = the round has not passed (record it under "Missing evidence" and fix the config before calling the critic). Config keys in `site/qa/shoot.config.json` (see `studio-starter/README.md` section Shoot):
 
-- Danh sách ở mọi trạng thái: `"states": ["default", "loading", "empty", "error", "many"]` (`?state=`, cần `data-state="<state>"` trên phần tử gốc của trạng thái; thiếu → job `state-missing`).
-- Captures chạy ở **mọi trạng thái** của route. Chỉ đặt captures trên route chính ở trạng thái `default`; muốn chụp thêm cho `many` hoặc `error` thì **tách route theo trạng thái** (hai object route cùng `path` khác `name`, mỗi cái một `states` riêng).
-- Chi tiết đơn/bản ghi: route riêng, `"states": ["default", "loading", "error"]` (+ trạng thái nghiệp vụ); `"viewport": true` để thấy hành động chính trong màn hình đầu.
-- Header dính + cột nhận diện dính khi cuộn: `"captures": [{ "name": "sticky-header", "scrollY": 1200 }]` trên route `many` → `capture-sticky-header.png`.
-- Chọn hàng + thanh hành động hàng loạt: `"captures": [{ "name": "bulk-bar", "click": "[data-shoot=row-select]" }]` → `capture-bulk-bar.png`.
-- Panel bộ lọc / menu mở: `"captures": [{ "name": "filters-open", "click": "[data-shoot=filters-toggle]" }]`. Nếu nút chỉ hiện ở một số viewport (ví dụ nút mở filter chỉ có ở 768/375), thêm `"viewports": [768, 375]` để không trượt `--strict`.
-- Hover + focus hàng, nút sort, hành động chính: `"interactions": [{ "name": "row", "selector": "[data-shoot=row]", "action": "hover" }, { …, "action": "focus" }, { "name": "sort", "selector": "[data-shoot=sort]", "action": "focus" }, { "name": "primary", "selector": "[data-primary-cta]", "action": "focus" }]`.
-- Form lỗi: route form với `"states": ["default", "error", "success"]`; summary lỗi phải hiện trong ảnh `error`.
-- Mỗi vùng bảng/bộ lọc/chi tiết gắn `data-section` để có `section-*.png` ở 768 và 375 (cuộn ngang trong vùng có nhãn nhìn được).
+- List in every state: `"states": ["default", "loading", "empty", "error", "many"]` (`?state=`, needs `data-state="<state>"` on the state's root element; missing → job `state-missing`).
+- Captures run in **every state** of the route. Put captures only on the main route in the `default` state; to capture more for `many` or `error`, **split routes by state** (two route objects with the same `path` and different `name`, each with its own `states`).
+- Order/record detail: its own route, `"states": ["default", "loading", "error"]` (+ business states); `"viewport": true` to see the primary action in the first screen.
+- Sticky header + sticky identifying column on scroll: `"captures": [{ "name": "sticky-header", "scrollY": 1200 }]` on the `many` route → `capture-sticky-header.png`.
+- Row selection + bulk action bar: `"captures": [{ "name": "bulk-bar", "click": "[data-shoot=row-select]" }]` → `capture-bulk-bar.png`.
+- Filter panel / menu open: `"captures": [{ "name": "filters-open", "click": "[data-shoot=filters-toggle]" }]`. If the button only appears at some viewports (for example the filter-open button exists only at 768/375), add `"viewports": [768, 375]` so `--strict` does not fail.
+- Hover + focus of rows, sort button, primary action: `"interactions": [{ "name": "row", "selector": "[data-shoot=row]", "action": "hover" }, { …, "action": "focus" }, { "name": "sort", "selector": "[data-shoot=sort]", "action": "focus" }, { "name": "primary", "selector": "[data-primary-cta]", "action": "focus" }]`.
+- Form errors: the form route with `"states": ["default", "error", "success"]`; the error summary must appear in the `error` image.
+- Attach `data-section` to each table/filter/detail region to get `section-*.png` at 768 and 375 (horizontal scrolling inside the labeled region is visible).
 
-## Cliché
+## Clichés
 
-- Hàng 4 thẻ KPI có sparkline ở đầu mọi trang + biểu đồ đường chung chung + donut không ai cần (AP-18); chỉ dùng chỉ số có trong brief.
-- Sparkline giả và số liệu tăng trưởng "+12.5%" màu xanh mà không có nguồn (AP-11).
-- Sidebar kính mờ/gradient (AP-04, AP-03), icon-only không nhãn.
-- Chuyển màu tím–xanh cho mọi accent, bo góc 16–24px đồng loạt (AP-05, AP-06).
-- Avatar tròn + "Welcome back, Alex 👋" chiếm đầu trang thay cho việc chính.
-- Bảng không có trạng thái rỗng/lỗi/loading (AP-18); trạng thái chỉ bằng màu (AP-17).
-- Minh họa vector 3 người cầm biểu đồ ở trạng thái rỗng.
+- A row of 4 KPI cards with sparklines at the top of every page + a generic line chart + a donut nobody needs (AP-18); use only metrics that are in the brief.
+- Fake sparklines and green "+12.5%" growth figures with no source (AP-11).
+- Frosted-glass/gradient sidebar (AP-04, AP-03), icon-only items with no label.
+- Purple–blue gradient for every accent, uniform 16–24px rounding (AP-05, AP-06).
+- Round avatar + "Welcome back, Alex 👋" taking the top of the page instead of the main task.
+- Tables with no empty/error/loading states (AP-18); states by color alone (AP-17).
+- Vector illustration of 3 people holding a chart in the empty state.

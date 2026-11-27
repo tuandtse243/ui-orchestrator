@@ -1,28 +1,28 @@
-# Bài học ứng viên (lessons)
+# Candidate lessons
 
-Bài học rút ra cuối mỗi project (task 14.2). Chỉ là **ứng viên**: không phải tri thức đã duyệt và các skill/agent không đọc file này khi chạy.
+Lessons drawn at the end of each project (task 14.2). They are only **candidates**: not approved knowledge, and skills/agents do not read this file when running.
 
-## Quy trình
+## Process
 
-1. **Đề xuất khi bàn giao** (`/design` bước Bàn giao): tối đa **3** bài học mỗi project (đếm theo số bài trích P đó làm bằng chứng) — điều đáng làm khác đi hoặc giữ lại ở project sau, kèm bằng chứng cụ thể (iter, gate, ảnh).
-2. **Ẩn danh hóa**: không tên khách, không dữ liệu khách, không slug/đường dẫn project, không URL. Bằng chứng ghi dạng loại project (`landing`, `ecommerce`, `dashboard`) + số hiệu lần chạy (`P1`, `P2`…), không tên.
-3. **Số hiệu project (P)**: P kế tiếp = số P lớn nhất đang có trong file này + 1, ghi vào ledger của project (mục "Bài học đã đề xuất") ở lần đề xuất đầu tiên. Chạy lại bước bàn giao cho cùng project dùng lại P đó; chỉ tăng `count` khi P đó **chưa có** trong cột bằng chứng của bài. Bằng chứng phải trích từ file thật của project (`qa/report.md`, ledger, bản ghi benchmark), không suy đoán.
-4. **Chỉ thêm làm ứng viên**: thêm dòng mới (`count` = 1), hoặc nếu đã có bài tương tự thì tăng `count`, thêm project vào cột bằng chứng và cập nhật ngày. Không tự sửa `anti-patterns.md`, track pack, rubric hay skill.
-5. **Thăng cấp (promoted)** chỉ khi **cả hai**: `count` ≥ 2 project khác nhau **và** người dùng duyệt rõ ràng (ghi lời duyệt vào cột Ghi chú). Khi đó mới đưa vào đúng nơi (track pack, `anti-patterns.md`, skill) và đổi trạng thái thành `promoted`.
-6. Người dùng bác → `rejected` kèm lý do; không đề xuất lại bài đã bị bác trừ khi có bằng chứng mới.
+1. **Propose at hand-off** (`/design` Hand-off step): at most **3** lessons per project (counted by the number of lessons citing that P as evidence) — what is worth doing differently or keeping in later projects, with concrete evidence (iter, gate, image).
+2. **Anonymize**: no client name, no client data, no project slug/path, no URL. Write evidence as project type (`landing`, `ecommerce`, `dashboard`) + run number (`P1`, `P2`…), no names.
+3. **Project number (P)**: the next P = the largest P currently in this file + 1, recorded in the project's ledger (section "Lessons proposed") at the first proposal. Re-running the hand-off step for the same project reuses that P; only increase `count` when that P is **not yet** in the lesson's evidence column. Evidence must be quoted from real project files (`qa/report.md`, ledger, benchmark records), not guessed.
+4. **Add as candidates only**: add a new row (`count` = 1), or if a similar lesson exists, increase `count`, add the project to the evidence column and update the date. Never edit `anti-patterns.md`, track packs, rubrics or skills on your own.
+5. **Promote (promoted)** only when **both**: `count` ≥ 2 different projects **and** the user explicitly approves (record the approval wording in the Notes column). Only then move it to the right place (track pack, `anti-patterns.md`, skill) and change the status to `promoted`.
+6. User rejects → `rejected` with a reason; do not propose a rejected lesson again unless there is new evidence.
 
-## Danh sách
+## List
 
-Trạng thái: `candidate` | `promoted` | `rejected`.
+Status: `candidate` | `promoted` | `rejected`.
 
-| ID | Bài học | Bằng chứng (project ẩn danh) | Count | Trạng thái | Ngày | Ghi chú |
+| ID | Lesson | Evidence (anonymized project) | Count | Status | Date | Notes |
 |---|---|---|---|---|---|---|
-| L-001 | Mobile 375 là nơi gate trượt đầu tiên (lề chữ < 12px, tràn ngang, CTA ngoài màn hình đầu); kiểm 375 trước khi tinh chỉnh desktop. | P1 (landing): iter-01 gate `layout` gutter 375. P2 (ecommerce): iter-01 overflow 386px + gutter 375, iter-03 CTA thêm vào giỏ ngoài màn hình đầu ở 375. P3 (dashboard): iter-01 + iter-05 gate `layout` gutter 375 (phần tử ẩn trực quan kiểu sr-only chiếm hộp sát mép), iter-03 axe trượt chỉ ở 375 (vùng cuộn ngang của nhóm nút không còn phần tử focus được) | 3 | promoted | 2026-11-27 | Đã nằm trong Checklist ecommerce. Promoted 2026-11-27 vào `design-build` (mục 3 "375 trước" + bước "375 trước" ở mục 5) cho mọi track; lời duyệt: "Yes" cho câu 3 "Promote L-001?" (người dùng trả lời "Yes 1, 2, 3") |
-| L-002 | Chỉnh typography "cho đẹp" (bỏ/thêm `text-wrap: balance` trên h1) có thể làm hỏng direction ở một viewport khác; so ảnh direction ở cả 768 và 375 trước khi giữ thay đổi. | P1 (landing): regression typography iter-02 (375) rồi iter-03 (768) | 1 | candidate | 2026-11-27 | |
-| L-003 | Thay đổi khác direction thêm **sau** Gate C mà chưa trình người dùng làm lệch thứ đã duyệt; ghi vào "Khác biệt có chủ ý" và trình lại khi thay đổi lớn. | P2 (ecommerce): khác biệt K5–K7 của PDP thêm sau Gate C, chưa trình (`benchmark/runs/ecommerce-r1.md`) | 1 | candidate | 2026-11-27 | |
-| L-004 | Sửa một issue nhỏ thường gây lỗi mới ở trạng thái/viewport khác (bật/tắt hay ẩn control theo trạng thái, phóng vùng chạm). Sau mỗi sửa kiểu này, tự soát ảnh của mọi trạng thái và viewport chịu ảnh hưởng (và chạy gate a11y/layout) trước khi đóng vòng. | P3 (dashboard): iter-02 consistency kém (vùng chạm 44px làm ô chọn lệch ở 768), iter-03 axe trượt (disable nhóm nút ở trạng thái empty), iter-05 consistency kém (ẩn thanh hành động khi loading gây nhảy layout) — ba regression mất ba vòng | 1 | candidate | 2026-11-27 | |
-| L-005 | Dữ liệu giả cho màn hình dữ liệu phải sinh bằng hàm có ràng buộc (tổng = Σ dòng, số hiệu tăng theo ngày tạo, trạng thái thanh toán khớp hạn, timeline sắp theo thời gian); critic đọc số trên ảnh và bắt mâu thuẫn như lỗi UX. | P3 (dashboard): dòng mẫu của direction sai số học (4 × $17.69 ≠ $70.75); iter-02 issue TB số đơn ngược ngày đặt so với chú thích "newest first"; iter-06 issue TB timeline không theo thứ tự | 1 | candidate | 2026-11-27 | |
+| L-001 | Mobile 375 is where gates fail first (text margin < 12px, horizontal overflow, CTA off the first screen); check 375 before refining desktop. | P1 (landing): iter-01 gate `layout` gutter 375. P2 (ecommerce): iter-01 overflow 386px + gutter 375, iter-03 add-to-cart CTA off the first screen at 375. P3 (dashboard): iter-01 + iter-05 gate `layout` gutter 375 (a visually hidden sr-only-style element occupying a box against the edge), iter-03 axe failed only at 375 (the button group's horizontal scroll region no longer has a focusable element) | 3 | promoted | 2026-11-27 | Already in the ecommerce checklist. Promoted 2026-11-27 into `design-build` (section 3 "375 first" + the "375 first" step in section 5) for all tracks; approval wording: "Yes" to question 3 "Promote L-001?" (the user replied "Yes 1, 2, 3") |
+| L-002 | "Polishing" typography (removing/adding `text-wrap: balance` on h1) can break the direction at another viewport; compare the direction image at both 768 and 375 before keeping the change. | P1 (landing): typography regression iter-02 (375) then iter-03 (768) | 1 | candidate | 2026-11-27 | |
+| L-003 | A deviation from the direction added **after** Gate C without presenting it to the user drifts from what was approved; record it in "Intentional deviations from direction" and re-present when the change is large. | P2 (ecommerce): PDP deviations K5–K7 added after Gate C, not presented (`benchmark/runs/ecommerce-r1.md`) | 1 | candidate | 2026-11-27 | |
+| L-004 | Fixing one small issue often causes a new bug in another state/viewport (toggling or hiding controls by state, enlarging touch areas). After each such fix, self-check the images of every affected state and viewport (and run the a11y/layout gates) before closing the round. | P3 (dashboard): iter-02 consistency worse (44px touch area made the checkbox misalign at 768), iter-03 axe failed (disabling the button group in the empty state), iter-05 consistency worse (hiding the action bar while loading caused layout jump) — three regressions cost three rounds | 1 | candidate | 2026-11-27 | |
+| L-005 | Fake data for data screens must be generated by a constrained function (total = Σ rows, numbers increasing with creation date, payment status matching due date, timeline sorted by time); the critic reads the numbers in the image and catches contradictions as UX errors. | P3 (dashboard): the direction's sample row had wrong arithmetic (4 × $17.69 ≠ $70.75); iter-02 medium issue: order numbers reversed against order date vs the caption "newest first"; iter-06 medium issue: timeline not in order | 1 | candidate | 2026-11-27 | |
 
-## Sửa công cụ (không phải bài học)
+## Tool fixes (not lessons)
 
-Đã làm thẳng vào skill/starter trong M2 vì là lỗi công cụ, không cần chờ ≥2 project: `shoot --routes` bỏ `states`/`captures`/`interactions` (critique chụp bằng `--config`); capture bấm phần tử ẩn ở một số viewport trượt `--strict` (thêm `viewports` cho capture). Nguồn: ghi chú công cụ trong `qa/report.md` của lần chạy ecommerce.
+Done directly in the skill/starter in M2 because they were tool bugs, with no need to wait for ≥2 projects: `shoot --routes` dropped `states`/`captures`/`interactions` (critique captures via `--config`); a capture clicking an element hidden at some viewports failed `--strict` (added `viewports` to the capture). Source: tool notes in `qa/report.md` of the ecommerce run.

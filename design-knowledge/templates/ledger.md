@@ -1,143 +1,143 @@
 # Ledger · {{slug}}
 
-> Nguồn sự thật của project (spec design-workflow "Ledger là nguồn sự thật"). Phiên mới khôi phục trạng thái chỉ từ file này và các file trong `projects/{{slug}}/`. Chỉ `/design` và các skill `design-*` ghi vào đây; mỗi lần ghi cập nhật `Cập nhật lần cuối`.
-> Trạng thái cổng: `chưa tới` · `đang chờ` · `đã duyệt` · `cần làm lại`. Trạng thái bước: `chưa tới` · `đang làm` · `xong` · `cần làm lại` (Critique có thể `đang chờ` người dùng sau 3 vòng).
+> The project's source of truth (design-workflow spec "Ledger là nguồn sự thật" (ledger is the source of truth)). A new session restores state only from this file and the files in `projects/{{slug}}/`. Only `/design` and the `design-*` skills write here; every write updates `Last updated`.
+> Gate status: `not started` · `pending` · `approved` · `needs rework`. Step status: `not started` · `in progress` · `done` · `needs rework` (Critique may be `pending` on the user after 3 rounds).
 
-- Tạo lúc: {{YYYY-MM-DD HH:MM}}
-- Cập nhật lần cuối: {{YYYY-MM-DD HH:MM}}
-- Đầu vào gốc: {{JD dán vào / đường dẫn file / URL}} → lưu ở `input/`
-- Ngôn ngữ trao đổi với khách: {{vi | en | …}} · Ngôn ngữ site: {{en | vi | …}}
-- Phiên bản starter kit (`studio-starter/package.json` → `version`, ghi khi scaffold): {{—}}
+- Created: {{YYYY-MM-DD HH:MM}}
+- Last updated: {{YYYY-MM-DD HH:MM}}
+- Original input: {{pasted JD / file path / URL}} → saved in `input/`
+- Client communication language: {{vi | en | …}} · Site language: {{en | vi | …}}
+- Starter kit version (`studio-starter/package.json` → `version`, recorded at scaffold): {{—}}
 
-## Bước hiện tại
+## Current step
 
-`{{Brief | Gate A | Research | Directions | Gate B | Content | Build | Critique | Gate C | Bàn giao}}`
+`{{Brief | Gate A | Research | Directions | Gate B | Content | Build | Critique | Gate C | Hand-off}}`
 
-| # | Bước | Trạng thái | Output | Ghi chú |
+| # | Step | Status | Output | Notes |
 |---|---|---|---|---|
-| 1 | Brief | chưa tới | `brief.md`, `gate-a.md` | |
-| 2 | Gate A | chưa tới | | |
-| 3 | Research | chưa tới | `research/cards/`, `research/synthesis.md`, `research/source-log.md` | card: {{n}}/12 · ngoài ngành: {{k}} (≥3) |
-| 4 | Directions | chưa tới | `directions/{a,b,c}/`, `directions/compare.html`, `gate-b.md` | |
-| 5 | Gate B | chưa tới | | |
-| 6 | Content | chưa tới | `content.md` | |
-| 7 | Build | chưa tới | `site/` | trang đầu tiên (cho Gate C) |
-| 8 | Critique | chưa tới | `qa/iter-NN/`, `qa/report.md` | xem bảng "Critique theo trang" |
-| 9 | Gate C | chưa tới | `gate-c.md` | |
-| 10 | Các trang còn lại (Build + Critique) | chưa tới | `site/` | xem bảng "Trang trong phạm vi build" |
-| 11 | Bàn giao | chưa tới | `site/README.md`, `site/qa-report/gates.json` | |
+| 1 | Brief | not started | `brief.md`, `gate-a.md` | |
+| 2 | Gate A | not started | | |
+| 3 | Research | not started | `research/cards/`, `research/synthesis.md`, `research/source-log.md` | cards: {{n}}/12 · out-of-industry: {{k}} (≥3) |
+| 4 | Directions | not started | `directions/{a,b,c}/`, `directions/compare.html`, `gate-b.md` | |
+| 5 | Gate B | not started | | |
+| 6 | Content | not started | `content.md` | |
+| 7 | Build | not started | `site/` | first page (for Gate C) |
+| 8 | Critique | not started | `qa/iter-NN/`, `qa/report.md` | see the "Critique per page" table |
+| 9 | Gate C | not started | `gate-c.md` | |
+| 10 | Remaining pages (Build + Critique) | not started | `site/` | see the "Pages in build scope" table |
+| 11 | Hand-off | not started | `site/README.md`, `site/qa-report/gates.json` | |
 
-## Phân loại
+## Classification
 
-| Chiều | Giá trị | Lý do ngắn |
+| Dimension | Value | Short reason |
 |---|---|---|
-| Business type (`business_types` trong `rubric-profiles.yaml`) | {{saas_app \| internal_tool \| ecommerce \| marketing_landing \| saas_marketing \| service_business \| corporate \| portfolio \| editorial}} · ngành: {{…}} | |
+| Business type (`business_types` in `rubric-profiles.yaml`) | {{saas_app \| internal_tool \| ecommerce \| marketing_landing \| saas_marketing \| service_business \| corporate \| portfolio \| editorial}} · industry: {{…}} | |
 | Design style | {{…}} | |
 | Experience | {{…}} | |
 | Architecture | {{…}} | |
 | Expression | {{low \| medium \| high}} | |
 | Density | {{sparse \| medium \| dense}} | |
 
-- Profile rubric: `{{landing | ecommerce | dashboard | creative | editorial | corporate}}` (dòng `mapping` khớp: {{…}}; tie-break: {{không | lý do}})
-- Track pack đã nạp: `{{design-knowledge/tracks/<track>.md | không có}}` — chỉ nạp khi `applies_when` chứa profile trên.
+- Rubric profile: `{{landing | ecommerce | dashboard | creative | editorial | corporate}}` (matching `mapping` line: {{…}}; tie-break: {{none | reason}})
+- Track pack loaded: `{{design-knowledge/tracks/<track>.md | none}}` — load only when `applies_when` contains the profile above.
 
-## Trạng thái cổng
+## Gate status
 
-| Cổng | Trạng thái | Trình lúc | Quyết định lúc | File trình khách |
+| Gate | Status | Presented at | Decided at | Client-facing file |
 |---|---|---|---|---|
-| Gate A (brief) | chưa tới | | | `gate-a.md` |
-| Gate B (direction) | chưa tới | | | `gate-b.md`, `directions/compare.html` |
-| Gate C (trang đầy đủ đầu tiên) | chưa tới | | | `gate-c.md` |
+| Gate A (brief) | not started | | | `gate-a.md` |
+| Gate B (direction) | not started | | | `gate-b.md`, `directions/compare.html` |
+| Gate C (first full page) | not started | | | `gate-c.md` |
 
-Chỉ chuyển một cổng sang `đã duyệt` khi người dùng nói rõ duyệt (và với Gate B: nói rõ chọn direction nào hoặc trộn gì). Im lặng hoặc câu trả lời không liên quan → giữ `đang chờ`.
+Move a gate to `approved` only when the user explicitly approves (and for Gate B: explicitly says which direction to choose or what to mix). Silence or an unrelated reply → keep `pending`.
 
-## Direction đã duyệt
+## Approved direction
 
-- Direction: {{chưa có | a | b | c | m1 (bản trộn)}} — tên: {{…}}
-- File: `directions/{{x}}/index.html`, `directions/{{x}}/direction.md`, ảnh: `directions/shots/{{x}}-index.html/{1440,375}/…`
-- Token set: `<style id="tokens">` trong `directions/{{x}}/index.html` (đối chiếu bằng `npm run tokens:verify -- <file này>`)
-- Phạm vi build: theo cột "Trong phạm vi build" của page inventory trong `brief.md` (đã qua Gate A, Gate B xác nhận lại) — không chép lại ở đây.
+- Direction: {{none yet | a | b | c | m1 (mix)}} — name: {{…}}
+- Files: `directions/{{x}}/index.html`, `directions/{{x}}/direction.md`, screenshots: `directions/shots/{{x}}-index.html/{1440,375}/…`
+- Token set: `<style id="tokens">` in `directions/{{x}}/index.html` (verify with `npm run tokens:verify -- <this file>`)
+- Build scope: per the "In build scope" column of the page inventory in `brief.md` (passed Gate A, reconfirmed at Gate B) — not copied here.
 
-## Trang trong phạm vi build
+## Pages in build scope
 
-Một dòng mỗi trang có "Trong phạm vi build = có" trong `brief.md`. `design-build` / `design-critique` cập nhật.
+One row per page with "In build scope = yes" in `brief.md`. `design-build` / `design-critique` update it.
 
-| Trang (route) | Ưu tiên | Build | Critique | Ghi chú |
+| Page (route) | Priority | Build | Critique | Notes |
 |---|---|---|---|---|
-| {{/}} | P0 | chưa tới | chưa tới | trang cho Gate C |
+| {{/}} | P0 | not started | not started | page for Gate C |
 
-## Critique theo trang
+## Critique per page
 
-Thư mục `qa/iter-NN/` đánh số **toàn cục** (tiếp tục qua các trang, không bao giờ ghi đè). Giới hạn 3 vòng tính **theo trang**; "vòng trước" = iter trước của **cùng trang**.
+The `qa/iter-NN/` folders are numbered **globally** (continuing across pages, never overwritten). The 3-round limit is counted **per page**; "previous round" = the previous iter of the **same page**.
 
-| Trang (route) | Số vòng (tối đa 3, trừ khi người dùng cho thêm) | Iter đầu | Iter cuối | Kết quả | Người dùng cho thêm vòng? |
+| Page (route) | Rounds (max 3, unless the user allows more) | First iter | Last iter | Result | User granted extra rounds? |
 |---|---|---|---|---|---|
-| {{/}} | 0 | | | | không |
+| {{/}} | 0 | | | | no |
 
-## Nhật ký quyết định
+## Decision log
 
-Mỗi quyết định ở cổng hoặc khi người dùng chốt/bác một phương án. Không xóa dòng cũ; quyết định bị thay thế thì thêm dòng mới trỏ về dòng cũ.
+Every decision at a gate, or when the user settles on or rejects an option. Do not delete old rows; when a decision is superseded, add a new row pointing back to the old one.
 
-| # | Thời điểm | Bước/Cổng | Quyết định | Chấp nhận / Bác | Phương án bị bác | Lý do (lời người dùng, nếu có) |
+| # | When | Step/Gate | Decision | Accepted / Rejected | Rejected option | Reason (user's words, if any) |
 |---|---|---|---|---|---|---|
 | D1 | | | | | | |
 
-## Research tầng 2
+## Tier-2 research
 
-- Cờ cho phép tầng 2 (browser đã đăng nhập): **tắt**
-- Bật lúc / bởi: {{—}} · Nguồn được phép: {{—}}
-- Chỉ người dùng được bật cờ này. Quy tắc dùng: `design-knowledge/research-sources.md` mục 3.
+- Tier-2 permission flag (logged-in browser): **off**
+- Enabled at / by: {{—}} · Allowed sources: {{—}}
+- Only the user may turn this flag on. Usage rules: `design-knowledge/research-sources.md` section 3.
 
-## Câu hỏi còn mở
+## Open questions
 
-Câu hỏi gửi khách (từ brief, content…) và câu hỏi cho người dùng. Đóng câu hỏi bằng cách ghi câu trả lời và thời điểm, không xóa.
+Questions sent to the client (from brief, content…) and questions for the user. Close a question by recording the answer and the time, do not delete it.
 
-| # | Câu hỏi | Vì sao ảnh hưởng thiết kế | Nguồn (bước) | Hỏi ai | Trạng thái | Trả lời |
+| # | Question | Why it affects the design | Source (step) | Ask whom | Status | Answer |
 |---|---|---|---|---|---|---|
-| Q1 | | | | khách | mở | |
+| Q1 | | | | client | open | |
 
-## Cần làm lại
+## Needs rework
 
-Ghi khi người dùng quay lại một bước (spec design-workflow "Người dùng có thể ngắt và sửa"). Mỗi output phía sau bị ảnh hưởng một dòng; xóa đánh dấu chỉ khi đã làm lại hoặc người dùng nói giữ nguyên.
+Record when the user goes back to a step (design-workflow spec "Người dùng có thể ngắt và sửa" (the user can interrupt and correct)). One row per affected downstream output; remove the mark only once it has been redone or the user says to keep it as is.
 
-| Output / bước | Lý do | Đánh dấu lúc | Người dùng đã trả lời làm lại? |
+| Output / step | Reason | Marked at | Has the user answered about redoing? |
 |---|---|---|---|
 | | | | |
 
-## Khác biệt có chủ ý so với direction
+## Intentional deviations from direction
 
-Mọi chỗ bản build khác direction đã duyệt ở hero và section đầu (bố cục, typography, palette) — spec design-build "Bám direction". Khác biệt không có ở đây bị critic báo là lỗi bám direction.
+Every place where the build differs from the approved direction in the hero and first sections (layout, typography, palette) — design-build spec "Bám direction" (direction fidelity). A deviation not listed here is flagged by the critic as a direction-fidelity error.
 
-| # | Vị trí (trang · section · viewport) | Khác thế nào | Lý do | Người dùng đã biết? |
+| # | Location (page · section · viewport) | How it differs | Reason | Does the user know? |
 |---|---|---|---|---|
 | | | | | |
 
-## Xung đột với quyết định đã duyệt
+## Conflicts with approved decisions
 
-Vấn đề chỉ sửa được bằng cách đổi direction, token hoặc phạm vi đã duyệt. Không tự đổi; chờ người dùng.
+Problems that can only be fixed by changing the approved direction, tokens or scope. Do not change them yourself; wait for the user.
 
-| # | Vấn đề | Bằng chứng | Phương án đề xuất | Trạng thái |
+| # | Problem | Evidence | Proposed option | Status |
 |---|---|---|---|---|
 | | | | | |
 
-## Bài học đã đề xuất
+## Lessons proposed
 
-Điền ở bước Bàn giao (`/design` mục 5b); ghi số hiệu P của project này (P kế tiếp = số P lớn nhất trong `candidates.md` + 1, giữ nguyên khi chạy lại): ID các dòng trong `design-knowledge/lessons/candidates.md` đã thêm/tăng count (tối đa 3). Chỉ ghi ID và một dòng tóm tắt đã ẩn danh; không chép tên khách.
+Fill in at the Hand-off step (`/design` section 5b); record this project's P number (next P = the largest P number in `candidates.md` + 1, kept unchanged on re-runs): the IDs of the rows in `design-knowledge/lessons/candidates.md` that were added/had their count increased (max 3). Record only the ID and an anonymized one-line summary; do not copy the client's name.
 
-| ID | Tóm tắt (ẩn danh) | Thêm mới / tăng count |
+| ID | Summary (anonymized) | Newly added / count increased |
 |---|---|---|
 | | | |
 
-## Chỉ số benchmark
+## Benchmark metrics
 
-| Chỉ số | Giá trị |
+| Metric | Value |
 |---|---|
-| Bắt đầu (nhận đầu vào) | {{YYYY-MM-DD HH:MM}} |
-| Trình Gate B lúc | |
-| Thời gian đầu vào → Gate B | |
-| Số vòng critique | 0 |
-| Kết quả gate cuối (`qa/iter-NN/gates.json`) | |
-| Token / chi phí ước tính đến Gate B | |
-| Trình Gate C lúc | |
-| Token / chi phí ước tính đến Gate C | |
-| Số lần trình mỗi cổng (A / B / C) | 0 / 0 / 0 |
+| Start (input received) | {{YYYY-MM-DD HH:MM}} |
+| Gate B presented at | |
+| Time from input → Gate B | |
+| Number of critique rounds | 0 |
+| Final gate result (`qa/iter-NN/gates.json`) | |
+| Estimated tokens / cost up to Gate B | |
+| Gate C presented at | |
+| Estimated tokens / cost up to Gate C | |
+| Number of presentations per gate (A / B / C) | 0 / 0 / 0 |

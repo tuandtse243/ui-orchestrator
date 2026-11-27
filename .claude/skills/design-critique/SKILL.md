@@ -1,91 +1,91 @@
 ---
 name: design-critique
-description: Bước Critique của /design — mỗi vòng chụp ảnh có hệ thống + chạy đủ gate, gọi subagent design-critic với đúng đầu vào cho phép, lọc issue thiếu bằng chứng, sửa và chạy lại; dừng khi mọi gate pass, không còn issue cao và so cặp không kém; tối đa 3 vòng mỗi trang rồi báo người dùng. Ảnh lưu ở projects/<slug>/qa/iter-NN/ (đánh số toàn cục).
+description: Critique step of /design — each round takes systematic screenshots + runs all gates, calls the design-critic subagent with exactly the permitted inputs, filters out issues lacking evidence, fixes and reruns; stops when every gate passes, no high issues remain and the paired comparison is no worse; at most 3 rounds per page, then reports to the user. Screenshots are stored in projects/<slug>/qa/iter-NN/ (numbered globally).
 ---
 
-Đầu vào: slug, trang (route) vừa build. Điều kiện: `site/` build được. Không đọc project khác.
+Input: slug, the page (route) just built. Precondition: `site/` builds. Do not read other projects.
 
-Đọc: `ledger.md` (profile, track pack — nếu ledger ghi "không có" mà file pack của profile nay đã tồn tại với `applies_when` khớp thì nạp và ghi lại vào ledger theo `/design` mục 3 bước 1b; direction đã duyệt, bảng "Critique theo trang", khác biệt có chủ ý, xung đột), `site/qa/shoot.config.json`, `site/qa/gates.config.json`.
+Read: `ledger.md` (profile, track pack — if the ledger says "none" but the profile's pack file now exists with a matching `applies_when`, load it and record it in the ledger per `/design` section 3 step 1b; approved direction, the "Critique per page" table, intentional deviations, conflicts), `site/qa/shoot.config.json`, `site/qa/gates.config.json`.
 
-Đường dẫn: `S=<abs>/projects/<slug>/site`, `Q=<abs>/projects/<slug>/qa`, `D=<abs>/projects/<slug>/directions/<duyệt>/index.html`. Lệnh chạy trong `$S`. Chromium cần Bash `dangerouslyDisableSandbox: true`. Cổng 4400–4499; tắt server khi xong vòng.
+Paths: `S=<abs>/projects/<slug>/site`, `Q=<abs>/projects/<slug>/qa`, `D=<abs>/projects/<slug>/directions/<approved>/index.html`. Run commands in `$S`. Chromium needs Bash `dangerouslyDisableSandbox: true`. Ports 4400–4499; shut the server down when the round is done.
 
-## 0. Chuẩn bị vòng
+## 0. Round preparation
 
-- **Số iter toàn cục:** `NN` = số lớn nhất trong `$Q/iter-*` + 1 (01 nếu chưa có). Thư mục iter không bao giờ ghi đè, không dùng `--force` — kể cả khi chuyển sang trang khác.
-- **Giới hạn theo trang:** đọc dòng của trang trong bảng "Critique theo trang". Số vòng của trang ≥ 3 (cộng số vòng người dùng đã cho thêm) → không chạy, sang mục 6.
-- **Vòng trước** = iter cuối của **cùng trang** (cột "Iter cuối"), không phải `iter-(NN-1)` nếu iter đó là trang khác.
-- Shoot config MUST phủ trang này: full-page 1440/768/375, từng section (`[data-section]`), hover + focus của tương tác chính, **mọi trạng thái ứng dụng trong brief**, và mục "Chụp thêm" của track pack đã nạp (nếu có). Thiếu → bổ sung config trước khi chụp. Mục "Chụp thêm" của pack là **bắt buộc**, không phải gợi ý: đối chiếu từng dòng với config (ví dụ pack dashboard đòi đủ `default/loading/empty/error/many`); dòng nào thiếu thì thêm khóa tương ứng, không bỏ qua. Quy tắc config: `captures` chạy ở **mọi** trạng thái của route (cần captures riêng cho một trạng thái → tách route theo trạng thái); capture bấm phần tử bị ẩn ở một số viewport → thêm `"viewports": [...]` cho capture đó (nếu không `--strict` trượt).
-- Để iter chỉ chứa một trang: tạo `$Q/shoot-<trang>.json` (đường dẫn tuyệt đối, ngay trong `$Q`, ngoài các thư mục `iter-*`, giữ lại để kiểm tra) là bản sao `qa/shoot.config.json` chỉ giữ route của trang này (giữ nguyên `states`, `captures`, `interactions`) và chụp bằng `--config`. MUST NOT dùng `shoot --routes` — nó thay config nên **bỏ mất** `states`/`captures`/`interactions`. (`gates` và `check:composition` vẫn dùng `--routes` được.)
+- **Global iter number:** `NN` = the largest number in `$Q/iter-*` + 1 (01 if none exist). An iter directory is never overwritten, never use `--force` — even when switching to a different page.
+- **Per-page limit:** read the page's row in the "Critique per page" table. The page's round count ≥ 3 (plus any extra rounds the user has granted) → do not run, go to section 6.
+- **Previous round** = the last iter of the **same page** (the "Last iter" column), not `iter-(NN-1)` if that iter belongs to another page.
+- The shoot config MUST cover this page: full-page 1440/768/375, each section (`[data-section]`), hover + focus of the main interactions, **every application state in the brief**, and the "Extra captures" section of the loaded track pack (if any). Missing → add to the config before shooting. The pack's "Extra captures" section is **mandatory**, not a suggestion: check it line by line against the config (for example the dashboard pack requires all of `default/loading/empty/error/many`); for any missing line, add the corresponding key, do not skip it. Config rules: `captures` run in **every** state of the route (need captures for only one state → split the route by state); a capture that clicks an element hidden at some viewports → add `"viewports": [...]` to that capture (otherwise `--strict` fails).
+- To make an iter contain a single page: create `$Q/shoot-<page>.json` (absolute path, directly in `$Q`, outside the `iter-*` directories, keep it for auditing) as a copy of `qa/shoot.config.json` keeping only this page's route (keep `states`, `captures`, `interactions` unchanged) and shoot with `--config`. MUST NOT use `shoot --routes` — it replaces the config and so **drops** `states`/`captures`/`interactions`. (`gates` and `check:composition` can still use `--routes`.)
 
-## 1. Token, chụp và gate (đủ, không chạy một phần)
+## 1. Tokens, shooting and gates (all of it, no partial runs)
 
 ```
 npm run tokens:verify -- $D
 npm run lint:tokens && npm run build
-STUDIO_QA_ROUTES=1 node node_modules/next/dist/bin/next start -p 44NN        # nền
-npm run shoot -- --config $Q/shoot-<trang>.json --iter NN --qa-dir $Q --base-url http://localhost:44NN --strict
+STUDIO_QA_ROUTES=1 node node_modules/next/dist/bin/next start -p 44NN        # background
+npm run shoot -- --config $Q/shoot-<page>.json --iter NN --qa-dir $Q --base-url http://localhost:44NN --strict
 npm run check:composition -- --base-url http://localhost:44NN --routes <route> --out $Q/iter-NN/composition.json
-cp styles/tokens/tokens.css $Q/iter-NN/approved-tokens.css   # đã khớp token duyệt (tokens:verify) → input cho critic
+cp styles/tokens/tokens.css $Q/iter-NN/approved-tokens.css   # matches approved tokens (tokens:verify) → input for the critic
 npm run gates -- --base-url http://localhost:44NN --routes <route>[,…] --out $Q/iter-NN/gates.json
 ```
-- **`tokens:verify` khác** (token đã duyệt bị đổi): nếu khác biệt **không** có trong bảng "Xung đột với quyết định đã duyệt" của ledger với trạng thái người dùng đã đồng ý → **vòng trượt** ngay: ghi vào `$Q/report.md`, khôi phục token bằng `npm run tokens:use -- $D` (hoặc báo người dùng nếu thay đổi là cố ý), không chụp, không gọi critic.
-- `lint:tokens` lỗi là lỗi build (giá trị viết cứng) — sửa trước khi chụp.
-- `check:composition` fail (cùng composition > 2 lần, hoặc section thiếu `data-composition`) → issue mức trung bình, tiêu chí `composition`, đưa thẳng vào `triage.md` với bằng chứng là `composition.json` + ảnh section.
-- `shoot --iter` từ chối ghi đè iter đã có (exit 2) — đúng ý: ảnh vòng trước MUST được giữ. Vì vậy shoot chạy trước, các file khác của vòng (`composition.json`, `approved-tokens.css`, `gates.json`) ghi vào sau.
-- Gates chạy **đủ** (axe, contrast, focus-visible, overflow, reduced-motion, layout, Lighthouse). MUST NOT dùng `--only`, `--no-lighthouse`, `--allow-partial`; MUST NOT nới `budget`, `failImpacts`, `layout.minGutter`, thêm `axe.exclude`, gắn `data-bleed` cho nội dung không thật sự tràn mép, hay bớt route của trang để qua gate. Gate `layout` cần CTA chính của trang có `data-primary-cta` (thiếu → báo build bổ sung).
-- Tắt server sau khi chụp + gate xong: `kill $(lsof -tiTCP:44NN -sTCP:LISTEN)` (Bash `dangerouslyDisableSandbox: true`; tiến trình đổi tên thành `next-server` nên `pkill -f "next start"` có thể không bắt được).
+- **`tokens:verify` differs** (approved tokens were changed): if the difference is **not** in the ledger's "Conflicts with approved decisions" table with a status where the user has agreed → the round **fails** immediately: record it in `$Q/report.md`, restore the tokens with `npm run tokens:use -- $D` (or tell the user if the change was intentional), do not shoot, do not call the critic.
+- A `lint:tokens` error is a build error (hardcoded value) — fix it before shooting.
+- `check:composition` fails (same composition > 2 times, or a section missing `data-composition`) → a medium-level issue, criterion `composition`, put it straight into `triage.md` with `composition.json` + the section screenshot as evidence.
+- `shoot --iter` refuses to overwrite an existing iter (exit 2) — intended: the previous round's screenshots MUST be kept. That is why shoot runs first, and the round's other files (`composition.json`, `approved-tokens.css`, `gates.json`) are written afterwards.
+- Gates run **in full** (axe, contrast, focus-visible, overflow, reduced-motion, layout, Lighthouse). MUST NOT use `--only`, `--no-lighthouse`, `--allow-partial`; MUST NOT loosen `budget`, `failImpacts`, `layout.minGutter`, add `axe.exclude`, put `data-bleed` on content that does not genuinely bleed to the edge, or drop the page's routes to get past a gate. The `layout` gate needs the page's primary CTA to have `data-primary-cta` (missing → tell build to add it).
+- Shut the server down after shooting + gates are done: `kill $(lsof -tiTCP:44NN -sTCP:LISTEN)` (Bash `dangerouslyDisableSandbox: true`; the process is renamed `next-server` so `pkill -f "next start"` may not catch it).
 
-## 2. Gọi critic (context độc lập)
+## 2. Calling the critic (independent context)
 
-Gọi Agent tool `subagent_type: design-critic`. Prompt **chỉ** chứa đường dẫn tuyệt đối tới:
-1. `$Q/iter-NN/` (ảnh + `manifest.json`), `$Q/iter-NN/gates.json`, `$Q/iter-NN/composition.json`
+Call the Agent tool with `subagent_type: design-critic`. The prompt contains **only** absolute paths to:
+1. `$Q/iter-NN/` (screenshots + `manifest.json`), `$Q/iter-NN/gates.json`, `$Q/iter-NN/composition.json`
 2. `brief.md`
-3. `directions/<duyệt>/direction.md`, thư mục ảnh `directions/shots/<duyệt>-index.html/`, và `$Q/iter-NN/approved-tokens.css`
-4. id profile (từ ledger) + `design-knowledge/rubric-profiles.yaml`
-5. iter vòng trước **của cùng trang** (nếu có); baseline `benchmark/baseline/<brief>/shots/` chỉ khi đang chạy benchmark
+3. `directions/<approved>/direction.md`, the screenshot directory `directions/shots/<approved>-index.html/`, and `$Q/iter-NN/approved-tokens.css`
+4. the profile id (from the ledger) + `design-knowledge/rubric-profiles.yaml`
+5. the previous round's iter **of the same page** (if any); the baseline `benchmark/baseline/<brief>/shots/` only when running a benchmark
 6. `design-knowledge/anti-patterns.md`
-7. track pack đã nạp (nếu ledger ghi)
-8. từ ledger, **chỉ các cột** `Vị trí`, `Khác thế nào`, `Người dùng đã biết?` của bảng "Khác biệt có chủ ý so với direction" (KHÔNG chép cột `Lý do`), và bảng "Xung đột với quyết định đã duyệt"
-9. file output `$Q/iter-NN/critique.md`
+7. the loaded track pack (if the ledger records one)
+8. from the ledger, **only the columns** `Location`, `How it differs`, `Does the user know?` of the "Intentional deviations from direction" table (do NOT copy the `Reason` column), and the "Conflicts with approved decisions" table
+9. the output file `$Q/iter-NN/critique.md`
 
-MUST NOT đưa: lịch sử hội thoại, tóm tắt của bạn về thiết kế, lý do của bên build, `BUILD-NOTES.md`, `content.md`, mã nguồn, nhận xét kiểu "vòng này đã sửa X". Lưu nguyên prompt đã gửi vào `$Q/iter-NN/critic-input.md` để kiểm tra được.
+MUST NOT include: conversation history, your summary of the design, the builder's reasoning, `BUILD-NOTES.md`, `content.md`, source code, remarks like "this round fixed X". Save the prompt exactly as sent to `$Q/iter-NN/critic-input.md` so it can be audited.
 
-## 3. Lọc issue → `$Q/iter-NN/triage.md`
+## 3. Filter issues → `$Q/iter-NN/triage.md`
 
-Chỉ được **loại** một issue khi:
-- thiếu một trong các trường bắt buộc: vị trí (trang · section · viewport), ảnh, mức độ, tiêu chí rubric, cách sửa cụ thể (ví dụ "hierarchy chưa tốt" không có vị trí/ảnh); hoặc
-- đường dẫn ảnh không tồn tại trong `$Q/` hay `directions/shots/`.
-Issue bị loại ghi vào mục "Bị loại: thiếu bằng chứng" kèm trường thiếu.
+An issue may be **rejected** only when:
+- one of the required fields is missing: location (page · section · viewport), screenshot, severity, rubric criterion, concrete fix (for example "hierarchy is weak" with no location/screenshot); or
+- the screenshot path does not exist under `$Q/` or `directions/shots/`.
+A rejected issue is recorded in the section "Rejected: missing evidence" together with the missing field.
 
-**Kiểm chứng sự thật:** mọi nhận định của issue về palette, font, thang chữ hay token (ví dụ "màu trắng không có trong palette") MUST được đối chiếu với `$Q/iter-NN/approved-tokens.css`. Nhận định sai (ví dụ `#fff` chính là `--color-surface`) → issue được đánh dấu **"bác — sai sự thật"** kèm bằng chứng (dòng token trích nguyên văn) trong `triage.md` và trong `$Q/report.md` mục "Issue bị bác"; không xóa im lặng, không sửa theo issue đó. Phần còn lại của issue (nếu có ý độc lập với nhận định sai) được giữ.
+**Fact check:** every claim an issue makes about the palette, fonts, type scale or tokens (for example "white is not in the palette") MUST be checked against `$Q/iter-NN/approved-tokens.css`. A wrong claim (for example `#fff` is exactly `--color-surface`) → the issue is marked **"rejected — factually wrong"** with the evidence (the token line quoted verbatim) in `triage.md` and in `$Q/report.md` under "Rejected issues"; do not delete it silently, do not fix it as that issue says. The rest of the issue (if it has a point independent of the wrong claim) is kept.
 
-MUST NOT loại hay hạ mức một issue có đủ bằng chứng vì bạn không đồng ý. Issue bạn cho là sai → giữ trong danh sách sửa với nhãn "đang tranh luận" và ghi vào `$Q/report.md` mục "Issue tranh luận" (issue, ảnh, lý do bạn không đồng ý) để **người dùng** quyết định; issue cao đang tranh luận vẫn tính là "còn issue cao" ở mục 4.
+MUST NOT reject or downgrade an issue that has sufficient evidence because you disagree. An issue you believe is wrong → keep it in the fix list with the label "disputed" and record it in `$Q/report.md` under "Disputed issues" (the issue, the screenshot, why you disagree) so the **user** decides; a disputed high issue still counts as "a high issue remains" in section 4.
 
-Issue thuộc "Xung đột quyết định đã duyệt" → không sửa; chuyển vào ledger mục Xung đột, báo người dùng kèm phương án, chờ.
+An issue that belongs to "Conflicts with approved decisions" → do not fix; move it to the ledger's Conflicts section, tell the user with options, and wait.
 
-## 4. Điều kiện dừng
+## 4. Stop conditions
 
-Vòng **đạt** khi cả năm:
-1. `tokens:verify` khớp (hoặc khác biệt đã được người dùng đồng ý trong bảng Xung đột);
-2. `gates.json` có `"pass": true` và `"complete": true`;
-3. không còn issue mức cao (kể cả issue cao đang tranh luận);
-4. so cặp với vòng trước của cùng trang: không tiêu chí nào "kém hơn". (Vòng đầu của trang: chỉ xét 1–3 và 5);
-5. **đủ bằng chứng theo pack**: mọi trạng thái và capture mà mục "Chụp thêm" của track pack đã nạp bắt buộc (và mọi trạng thái trong brief) đều có trong `$Q/iter-NN/manifest.json` — đủ cả ba viewport (trừ capture có `viewports` chủ ý), không job `state-missing`, không `issues` của shoot. Tự kiểm tra bằng manifest trước khi gọi critic; thiếu → sửa config/build và chụp vòng mới, không gọi critic với bộ ảnh thiếu. Nếu critic vẫn báo thiếu (issue `Ảnh: manifest.json`), vòng không đạt dù không còn issue nào khác.
+A round **passes** when all five hold:
+1. `tokens:verify` matches (or the difference was agreed by the user in the Conflicts table);
+2. `gates.json` has `"pass": true` and `"complete": true`;
+3. no high issues remain (including disputed high issues);
+4. paired comparison with the same page's previous round: no criterion is "worse". (A page's first round: consider only 1–3 and 5);
+5. **sufficient evidence per the pack**: every state and capture that the loaded track pack's "Extra captures" section requires (and every state in the brief) is in `$Q/iter-NN/manifest.json` — all three viewports (except captures with an intentional `viewports`), no `state-missing` job, no shoot `issues`. Self-check against the manifest before calling the critic; missing → fix the config/build and shoot a new round, do not call the critic with an incomplete set of screenshots. If the critic still reports missing items (issue `Screenshot: manifest.json`), the round does not pass even if no other issue remains.
 
-Không dùng điểm tuyệt đối để quyết định dừng. Đạt → mục 7.
+Do not use an absolute score to decide on stopping. Passed → section 7.
 
-## 5. Sửa và lặp
+## 5. Fix and repeat
 
-- Sửa theo `triage.md`: mọi issue cao, rồi trung bình; thấp nếu rẻ. Không đổi token, direction hay phạm vi đã duyệt.
-- **Regression**: một tiêu chí "kém hơn" vòng trước → xác định thay đổi gây ra (diff trong repo git của `site/`), hoàn tác thay đổi đó; nếu hoàn tác làm hỏng một sửa lỗi cần thiết → báo người dùng hai phương án, chờ.
-- Sau khi sửa: `cd $S && git add -A && git commit -qm "critique iter-NN fixes"`. Ghi ledger bảng "Critique theo trang": số vòng +1, iter đầu (nếu là vòng đầu), iter cuối = NN, kết quả (gate pass/fail, số issue cao/trung bình còn lại). Quay lại mục 0.
+- Fix per `triage.md`: all high issues, then medium; low if cheap. Do not change tokens, direction or the approved scope.
+- **Regression**: a criterion "worse" than the previous round → identify the change that caused it (diff in `site/`'s git repo), revert that change; if reverting breaks a necessary fix → tell the user the two options, and wait.
+- After fixing: `cd $S && git add -A && git commit -qm "critique iter-NN fixes"`. Record in the ledger's "Critique per page" table: round count +1, first iter (if this is the first round), last iter = NN, result (gate pass/fail, number of high/medium issues remaining). Go back to section 0.
 
-## 6. Hết vòng chưa đạt
+## 6. Out of rounds without passing
 
-Dừng. MUST NOT hạ tiêu chuẩn (không đổi ngưỡng gate, không hạ mức issue, không bỏ ảnh/trạng thái khỏi config). Viết vào `$Q/report.md` và trình người dùng: gate còn trượt (ảnh + chi tiết), issue cao còn lại và issue tranh luận (ảnh + vị trí + cách sửa đề xuất), tiêu chí kém hơn; hỏi quyết định: chấp nhận kèm ghi chú, cho thêm vòng (nói rõ bao nhiêu), hay đổi một quyết định đã duyệt. Ghi ledger Critique = `đang chờ` người dùng. Không tự trình Gate C. `/design` xử lý câu trả lời ("Quyết định ở Critique").
+Stop. MUST NOT lower the standard (do not change gate thresholds, do not downgrade issues, do not drop screenshots/states from the config). Write into `$Q/report.md` and present to the user: gates still failing (screenshot + details), remaining high issues and disputed issues (screenshot + location + proposed fix), criteria that got worse; ask for a decision: accept with a note, grant more rounds (say how many), or change an approved decision. Set the ledger Critique = `pending` on the user. Do not present Gate C yourself. `/design` handles the answer ("Decision at Critique").
 
-## 7. Báo cáo và gói Gate C
+## 7. Report and Gate C package
 
-- `$Q/report.md` (nội bộ): mỗi vòng một dòng — trang, iter, tokens:verify, gate pass/fail, composition, số issue theo mức, so cặp, thay đổi chính, ảnh tiêu biểu; mục "Issue tranh luận".
-- Trang đầu tiên → `gate-c.md` (gửi khách, ngôn ngữ của khách, không đường dẫn máy, không AP/profile/critic): trang đã hoàn thiện; ảnh 1440 và 375 đính kèm; preview link nếu có (Vercel — chỉ khi người dùng đã xác thực); chất lượng đã kiểm (tiếp cận, hiển thị mobile, tốc độ — nói bằng lời thường); hạn chế được người dùng chấp nhận (nếu có); nội dung/ảnh còn chờ khách cung cấp; câu hỏi cần khách trả lời.
-- Ledger: bảng "Critique theo trang" (kết quả: đạt), bảng "Trang trong phạm vi build" (Critique xong), **Chỉ số benchmark** (số vòng critique cộng dồn, kết quả gate cuối). Trang đầu tiên → `Bước hiện tại` = Gate C; `/design` trình Gate C và dừng. Trang sau Gate C → quay lại `/design` để build trang kế tiếp hoặc Bàn giao.
+- `$Q/report.md` (internal): one line per round — page, iter, tokens:verify, gate pass/fail, composition, issue counts by severity, paired comparison, main changes, representative screenshots; the "Disputed issues" section.
+- First page → `gate-c.md` (sent to the client, in the client's language, no machine paths, no AP/profile/critic): the finished page; the 1440 and 375 screenshots attached; a preview link if any (Vercel — only if the user has authenticated); quality checked (accessibility, mobile display, speed — in plain words); limitations the user accepted (if any); content/images still awaiting the client; questions the client needs to answer.
+- Ledger: the "Critique per page" table (result: passed), the "Pages in build scope" table (Critique done), **Benchmark metrics** (cumulative critique round count, final gate results). First page → `Current step` = Gate C; `/design` presents Gate C and stops. Pages after Gate C → go back to `/design` to build the next page or Hand-off.

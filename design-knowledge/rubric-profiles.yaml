@@ -1,85 +1,85 @@
-# Profile rubric cho critic (task 8.1, spec design-knowledge "Profile rubric").
-# Critic dùng trọng số để quyết định tiêu chí nào nặng hơn khi SO CẶP (bản này vs bản trước / baseline).
-# Không dùng để chấm điểm tuyệt đối hay quyết định dừng (spec design-critique "So cặp thay vì điểm tuyệt đối").
-# Mỗi profile: tổng trọng số = 100 (kiểm tra: xem cuối file).
+# Rubric profiles for the critic (task 8.1, spec design-knowledge "Profile rubric" (rubric profile)).
+# The critic uses the weights to decide which criteria weigh more in a PAIRWISE comparison (this version vs previous / baseline).
+# Not used for absolute scoring or for deciding when to stop (spec design-critique "So cặp thay vì điểm tuyệt đối" (pairwise comparison instead of absolute scores)).
+# Each profile: weights total = 100 (check: see the end of the file).
 
 version: 1
 
 criteria:
   hierarchy:
     label: Visual hierarchy
-    description: Thứ tự đọc rõ; điều quan trọng nhất (giá trị, hành động chính, dữ liệu cần xử lý) nổi bật trước.
+    description: Clear reading order; the most important thing (value, primary action, data to act on) stands out first.
   typography:
     label: Typography
-    description: Font hợp ngành và direction; thang chữ, độ dài dòng, line-height, cặp font có chủ đích.
+    description: Fonts fit the industry and direction; type scale, line length, line-height, deliberate font pairing.
   composition:
     label: Composition & layout
-    description: Bố cục theo nội dung và mục đích section; nhịp, khoảng trắng, không lặp một composition quá 2 lần/trang.
+    description: Layout follows content and the purpose of each section; rhythm, whitespace, no single composition repeated more than 2 times per page.
   art_direction:
     label: Art direction & originality
-    description: Có ý tưởng riêng thuộc về ngành/brand này; không phải template chung; không sao chép reference.
+    description: Has an idea of its own belonging to this industry/brand; not a generic template; does not copy references.
   color_imagery:
     label: Color & imagery
-    description: Palette có lý do, contrast; ảnh/placeholder có art direction, đúng tỉ lệ và crop.
+    description: Palette has a rationale, contrast; images/placeholders have art direction, correct ratio and crop.
   ux_usability:
     label: UX & usability
-    description: Hành động chính dễ thấy và dễ làm; form, filter, trạng thái, phản hồi; không đánh đố người dùng.
+    description: Primary action is easy to see and easy to do; forms, filters, states, feedback; does not puzzle the user.
   consistency:
     label: Consistency
-    description: Token, spacing, component, giọng văn nhất quán giữa các section và trang.
+    description: Tokens, spacing, components, tone of voice consistent across sections and pages.
   responsive:
     label: Responsive
-    description: 375/768/1440 đều có bố cục chủ đích, không chỉ co lại; chạm được trên mobile.
+    description: 375/768/1440 each have a deliberate layout, not just shrunk; tappable on mobile.
   motion:
     label: Motion & interaction
-    description: Motion có mục đích, tiết chế, có phương án reduced-motion; hover/focus rõ.
+    description: Motion has a purpose, is restrained, has a reduced-motion alternative; hover/focus clear.
 
 profiles:
   landing:
     label: Landing / marketing
     track: landing
     reference_only: false
-    focus: Rõ giá trị, niềm tin, CTA và thứ bậc chuyển đổi.
+    focus: Clear value, trust, CTA and conversion hierarchy.
     weights: { hierarchy: 18, typography: 14, composition: 14, art_direction: 14, color_imagery: 10, ux_usability: 12, consistency: 8, responsive: 6, motion: 4 }
   ecommerce:
     label: E-commerce
     track: ecommerce
     reference_only: false
-    focus: Khám phá sản phẩm, ảnh sản phẩm, niềm tin, thêm vào giỏ dễ dàng, mobile.
+    focus: Product discovery, product images, trust, easy add-to-cart, mobile.
     weights: { hierarchy: 14, typography: 10, composition: 10, art_direction: 10, color_imagery: 14, ux_usability: 20, consistency: 8, responsive: 10, motion: 4 }
   dashboard:
     label: Dashboard / web app
     track: dashboard   # pack: design-knowledge/tracks/dashboard.md (M2, task 13.1)
     reference_only: false
-    focus: Quét dữ liệu nhanh, thứ bậc thông tin, trạng thái, nhất quán, bàn phím.
+    focus: Fast data scanning, information hierarchy, states, consistency, keyboard.
     weights: { hierarchy: 18, typography: 10, composition: 10, art_direction: 4, color_imagery: 6, ux_usability: 24, consistency: 16, responsive: 8, motion: 4 }
   creative:
     label: Creative / portfolio
     track: null
     reference_only: true
-    focus: Ý tưởng, art direction, composition, motion.
+    focus: Idea, art direction, composition, motion.
     weights: { hierarchy: 10, typography: 15, composition: 18, art_direction: 22, color_imagery: 12, ux_usability: 6, consistency: 5, responsive: 4, motion: 8 }
   editorial:
     label: Editorial / content
     track: null
     reference_only: true
-    focus: Đọc dài, typography, nhịp trang.
+    focus: Long-form reading, typography, page rhythm.
     weights: { hierarchy: 16, typography: 22, composition: 16, art_direction: 12, color_imagery: 8, ux_usability: 10, consistency: 8, responsive: 6, motion: 2 }
   corporate:
     label: Corporate / service business
     track: null
     reference_only: true
-    focus: Tin cậy, rõ dịch vụ, điều hướng nhiều trang.
+    focus: Trust, clear services, multi-page navigation.
     weights: { hierarchy: 16, typography: 12, composition: 12, art_direction: 10, color_imagery: 10, ux_usability: 16, consistency: 14, responsive: 6, motion: 4 }
 
-# Ánh xạ Expression × Density → profile.
-# Expression: low | medium | high (mức biểu cảm thị giác). Density: sparse | medium | dense (mật độ thông tin).
-# Duyệt từ trên xuống, dòng đầu tiên khớp cả expression, density và (nếu có) business_types là kết quả.
-# business_types dùng giá trị Dimension 1 trong brief (xem handover §2):
+# Mapping Expression × Density → profile.
+# Expression: low | medium | high (level of visual expressiveness). Density: sparse | medium | dense (information density).
+# Scan from top to bottom; the first row matching expression, density and (if present) business_types is the result.
+# business_types uses the Dimension 1 values in the brief (see handover §2):
 #   saas_app, internal_tool, ecommerce, marketing_landing, saas_marketing, service_business, corporate, portfolio, editorial
 mapping:
-  # 1) Dòng có business_types (cụ thể) luôn đứng trước dòng chung, để business type quyết định khi E × D mơ hồ.
-  # Ứng dụng / dashboard
+  # 1) Rows with business_types (specific) always come before general rows, so the business type decides when E × D is ambiguous.
+  # App / dashboard
   - { expression: low,    density: dense,  business_types: [saas_app, internal_tool], profile: dashboard }
   - { expression: low,    density: medium, business_types: [saas_app, internal_tool], profile: dashboard }
   - { expression: medium, density: dense,  business_types: [saas_app, internal_tool], profile: dashboard }
@@ -91,22 +91,22 @@ mapping:
   - { expression: high,   density: medium, business_types: [ecommerce], profile: ecommerce }
   - { expression: high,   density: dense,  business_types: [ecommerce], profile: ecommerce }
   - { expression: medium, density: sparse, business_types: [ecommerce], profile: ecommerce }
-  # Landing / marketing (mọi mật độ trừ dày)
+  # Landing / marketing (all densities except dense)
   - { expression: low,    density: sparse, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
   - { expression: low,    density: medium, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
   - { expression: medium, density: sparse, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
   - { expression: medium, density: medium, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
   - { expression: high,   density: sparse, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
   - { expression: high,   density: medium, business_types: [marketing_landing, saas_marketing, service_business], profile: landing }
-  # Tham chiếu theo business type
+  # Reference by business type
   - { expression: medium, density: dense,  business_types: [editorial], profile: editorial }
   - { expression: medium, density: medium, business_types: [editorial], profile: editorial }
   - { expression: high,   density: sparse, business_types: [portfolio], profile: creative }
   - { expression: high,   density: medium, business_types: [portfolio], profile: creative }
   - { expression: low,    density: sparse, business_types: [corporate], profile: corporate }
   - { expression: low,    density: medium, business_types: [corporate], profile: corporate }
-  # 2) Dòng chung (fallback khi business type không có dòng riêng ở trên).
-  - { expression: medium, density: medium, profile: ecommerce }   # spec design-knowledge: E trung bình + D vừa → e-commerce
+  # 2) General rows (fallback when the business type has no row of its own above).
+  - { expression: medium, density: medium, profile: ecommerce }   # spec design-knowledge: medium E + medium D → e-commerce
   - { expression: medium, density: sparse, profile: landing }
   - { expression: high,   density: sparse, profile: creative }
   - { expression: high,   density: medium, profile: creative }
@@ -117,8 +117,8 @@ mapping:
   - { expression: low,    density: dense,  profile: dashboard }
 
 tie_break: >
-  Khi Expression × Density không đủ phân biệt (ví dụ medium × medium cho một landing có nhiều nội dung),
-  business type trong brief quyết định: mọi dòng có business_types nằm trên mọi dòng chung. Dòng chung chỉ
-  dùng khi business type không có dòng riêng; khi đó brief ghi rõ là đang dùng fallback và đưa vào giả định ở Gate A.
-  Nếu vẫn mơ hồ, brief ghi lý do chọn và đưa thành giả định ở Gate A. Lựa chọn profile và track pack
-  phải được ghi vào ledger (spec design-knowledge "Profile rubric").
+  When Expression × Density is not enough to distinguish (e.g. medium × medium for a content-heavy landing),
+  the business type in the brief decides: every row with business_types sits above every general row. General rows are only
+  used when the business type has no row of its own; in that case the brief states that it is using the fallback and lists it as an assumption at Gate A.
+  If still ambiguous, the brief records the reason for the choice and lists it as an assumption at Gate A. The choice of profile and track pack
+  must be recorded in the ledger (spec design-knowledge "Profile rubric" (rubric profile)).

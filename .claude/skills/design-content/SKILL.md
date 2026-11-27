@@ -1,68 +1,68 @@
 ---
 name: design-content
-description: Bước Content của /design — viết projects/<slug>/content.md gồm copy deck cho mọi section của các trang trong phạm vi build (headline, mô tả, CTA, microcopy form, trạng thái trống/lỗi), image plan, đúng ngôn ngữ site, không bịa bằng chứng. Dùng sau khi Gate B đã duyệt.
+description: The Content step of /design — writes projects/<slug>/content.md containing the copy deck for every section of the pages in build scope (headline, description, CTA, form microcopy, empty/error states), the image plan, in the site language, with no invented evidence. Use after Gate B is approved.
 ---
 
-Đầu vào: slug. Điều kiện: Gate B `đã duyệt`. Không đọc project khác.
+Input: slug. Precondition: Gate B `approved`. Do not read other projects.
 
-Đọc: `ledger.md` (ngôn ngữ site, direction đã duyệt, câu hỏi mở và câu trả lời), `brief.md`, `input/` (nguồn sự thật cho mọi tuyên bố), `directions/<duyệt>/direction.md` + `index.html` (giọng, section đã có, placeholder ảnh), track pack trong ledger nếu có (Checklist UX, Cliché).
+Read: `ledger.md` (site language, approved direction, open questions and answers), `brief.md`, `input/` (source of truth for every claim), `directions/<approved>/direction.md` + `index.html` (voice, existing sections, image placeholders), the track pack in the ledger if any (Mandatory UX checklist, Clichés).
 
-## 1. Ngôn ngữ và giọng
+## 1. Language and voice
 
-- Viết toàn bộ copy bằng **ngôn ngữ site** ghi trong ledger/brief (ví dụ site cho thị trường Mỹ → tiếng Anh, dù trao đổi với người dùng bằng tiếng Việt). Ghi chú cho người dùng trong `content.md` (phần "Ghi chú nội bộ") viết tiếng Việt, tách khỏi copy.
-- Đầu file: **Giọng văn** — 3–5 quy tắc cụ thể rút từ brief/direction (ví dụ "câu ngắn, nói như người đã làm nghề này lâu, không thuật ngữ kỹ thuật"; "không dấu chấm than"). Giữ cùng giọng ở mọi trang.
+- Write all copy in the **site language** recorded in the ledger/brief (for example a site for the US market → English, even if communication with the user is in Vietnamese). Notes for the user in `content.md` (the "Internal notes" part) are written in English, separate from the copy.
+- At the top of the file: **Voice** — 3–5 concrete rules drawn from the brief/direction (for example "short sentences, speak like someone who has done this trade for a long time, no technical jargon"; "no exclamation marks"). Keep the same voice on every page.
 
-## 2. Copy deck theo trang
+## 2. Copy deck per page
 
-Cho mỗi trang trong phạm vi build (theo page inventory của brief), theo thứ tự section:
+For each page in build scope (per the brief's page inventory), in section order:
 
 ```
-## <Trang> (P0) — hành động chính: <…>
-### <section> · mục đích: <…>
+## <Page> (P0) — primary action: <…>
+### <section> · purpose: <…>
 - Headline: …
-- Subhead / mô tả: …
-- Nội dung (bullet, bước, câu hỏi FAQ…): …
-- CTA: <nhãn chính> / <nhãn phụ> — đích: <…>
-- Ảnh: IMG-03 (xem image plan)
+- Subhead / description: …
+- Content (bullets, steps, FAQ questions…): …
+- CTA: <primary label> / <secondary label> — destination: <…>
+- Image: IMG-03 (see image plan)
 ```
 
-Bắt buộc có, khi trang có thành phần đó:
-- **Nhãn CTA** cụ thể theo hành động ("Start 14-day free trial", không "Get started" chung chung khi có thể nói rõ hơn).
-- **Microcopy form**: label, placeholder (không thay label), hướng dẫn, lỗi validate từng trường (nói cách sửa), trạng thái đang gửi, thành công (bước tiếp theo), lỗi hệ thống.
-- **Trạng thái trống**: nói vì sao trống và người dùng làm gì tiếp theo, kèm nhãn hành động.
-- **Trạng thái lỗi / loading / disabled / hết hàng** cho mọi màn hình mà brief liệt kê trạng thái.
-- E-commerce: tên + mô tả sản phẩm chỉ từ đầu vào; giá, biến thể, vận chuyển, đổi trả chỉ khi đầu vào có — thiếu thì placeholder.
-- **Giá trị mẫu cho dữ liệu giả**: khi brief cho phép dữ liệu mẫu (catalog, bảng, đơn hàng chưa có thật), được dùng giá trị mẫu **ghi nhãn rõ ngay trên site** (ví dụ "Sample price — replace", "Sản phẩm mẫu") và `content.md` đánh dấu từng giá trị là `[MẪU]` trong bảng "Giá trị mẫu cần thay" cuối file. Giá trị mẫu không bao giờ là tuyên bố về khách (không số khách hàng, không đánh giá sao, không "bán chạy nhất").
+Required, when the page has that element:
+- **CTA labels** specific to the action ("Start 14-day free trial", not a generic "Get started" when it can be said more precisely).
+- **Form microcopy**: label, placeholder (not replacing the label), guidance, per-field validation errors (say how to fix), submitting state, success (the next step), system error.
+- **Empty states**: say why it is empty and what the user does next, with an action label.
+- **Error / loading / disabled / out-of-stock states** for every screen where the brief lists states.
+- E-commerce: product name + description only from the input; price, variants, shipping, returns only if the input has them — if missing, a placeholder.
+- **Sample values for fake data**: when the brief allows sample data (catalog, tables, orders not yet real), sample values may be used **clearly labeled on the site itself** (for example "Sample price — replace", "Sample product") and `content.md` marks each value as `[SAMPLE]` in the "Sample values to replace" table at the end of the file. A sample value is never a claim about the client (no customer counts, no star ratings, no "best seller").
 
-## 3. Copy cụ thể, không chung chung
+## 3. Specific copy, not generic
 
-Mỗi headline và mô tả MUST nói đúng điều sản phẩm làm, cho đúng đối tượng trong brief. Kiểm tra từng câu: **thay tên sản phẩm bằng một sản phẩm khác ngành mà câu vẫn đúng → viết lại.** Cấm các mẫu như "Unlock your full potential", "The all-in-one platform for…", "Supercharge your…", "Take X to the next level" (xem AP-12 trong `design-knowledge/anti-patterns.md` và mục Cliché của track pack).
+Every headline and description MUST say exactly what the product does, for exactly the audience in the brief. Check each sentence: **swap the product name for a product in another industry and the sentence still holds true → rewrite it.** Forbidden patterns such as "Unlock your full potential", "The all-in-one platform for…", "Supercharge your…", "Take X to the next level" (see AP-12 in `design-knowledge/anti-patterns.md` and the Clichés section of the track pack).
 
-## 4. Không bịa bằng chứng
+## 4. No invented evidence
 
-MUST NOT tạo testimonial, tên/ảnh người, logo khách hàng, số liệu ("10,000+ customers", "saves 38% of your time"), giải thưởng, chứng nhận, đối tác, báo chí, hay tuyên bố sản phẩm không có trong đầu vào. Lợi ích được nói định tính nếu đầu vào nói định tính ("reduces missed bookings" → "fewer missed bookings", không thêm %).
+MUST NOT create testimonials, names/photos of people, customer logos, figures ("10,000+ customers", "saves 38% of your time"), awards, certifications, partners, press, or product claims not present in the input. Benefits are stated qualitatively if the input states them qualitatively ("reduces missed bookings" → "fewer missed bookings", no added %).
 
-**Câu chữ chính sách và an toàn** MUST đến từ khách, không tự viết: hướng dẫn thử phản ứng da (patch test), cảnh báo/chống chỉ định, tuyên bố gần y tế hay sức khỏe ("dermatologist-approved", "chữa", "an toàn cho da nhạy cảm"), cách dùng dữ liệu cá nhân/quyền riêng tư, điều khoản, đổi trả/bảo hành, tuân thủ (HIPAA, GDPR…). Chỗ cần → placeholder `[Cần nội dung chính sách từ khách: <chủ đề>]` + câu hỏi trong ledger.
+**Policy and safety wording** MUST come from the client, not be self-written: skin patch-test guidance, warnings/contraindications, near-medical or health claims ("dermatologist-approved", "cures", "safe for sensitive skin"), use of personal data/privacy, terms, returns/warranty, compliance (HIPAA, GDPR…). Where needed → placeholder `[Policy text needed from client: <topic>]` + a question in the ledger (written in the site language).
 
-Chỗ bố cục cần bằng chứng mà chưa có:
-- Viết placeholder hiển thị rõ, bằng ngôn ngữ site và dễ nhận ra: `[Cần testimonial từ khách]` / `[Client testimonial needed]`, `[Cần logo khách hàng]`, `[Cần số liệu: <chỉ số> thực tế]`.
-- Thêm câu hỏi vào bảng "Câu hỏi còn mở" của ledger (`Hỏi ai: khách`, `Nguồn: Content`, vì sao ảnh hưởng thiết kế).
-- Ghi vào bảng "Bằng chứng cần từ khách" cuối `content.md`.
-Nếu section chỉ tồn tại để chứa bằng chứng chưa có, đề xuất phương án không cần bằng chứng (ví dụ "how it works") trong phần ghi chú nội bộ.
+Where the layout needs evidence that does not exist yet:
+- Write a clearly visible, easily recognizable placeholder, in the site language: `[Needed from client: testimonial]`, `[Needed from client: customer logos]`, `[Needed from client: actual <metric> figure]`.
+- Add a question to the ledger's "Open questions" table (`Ask whom: client`, `Source: Content`, why it affects the design).
+- Record it in the "Evidence needed from client" table at the end of `content.md`.
+If a section exists only to hold evidence that does not exist yet, propose a version that needs no evidence (for example "how it works") in the internal notes.
 
 ## 5. Image plan
 
-Bảng cho mọi vị trí ảnh của các trang trong phạm vi (bắt đầu từ placeholder trong direction đã duyệt):
+A table for every image position of the pages in scope (starting from the placeholders in the approved direction):
 
-| ID | Trang · section | Mục đích | Tỉ lệ | Crop | Art direction (ánh sáng, tông, chủ thể, bối cảnh) | Nguồn dự kiến | Alt text (ngôn ngữ site) |
+| ID | Page · section | Purpose | Ratio | Crop | Art direction (light, tone, subject, setting) | Planned source | Alt text (site language) |
 |---|---|---|---|---|---|---|---|
 
-- **Nguồn dự kiến** là một trong: `khách cung cấp` · `AI-gen (minh họa)` · `giữ placeholder`.
-- Ảnh AI-gen MUST được ghi là **minh họa**, MUST NOT trình bày như ảnh sản phẩm, ảnh khách hàng hay ảnh địa điểm/đội ngũ thật; ghi chú thích hoặc chú thích ảnh tương ứng trong copy nếu cần.
-- Ảnh sản phẩm thật, chân dung người thật, ảnh địa điểm thật → `khách cung cấp` (thêm câu hỏi vào ledger nếu chưa có).
-- MUST NOT dùng ảnh từ `research/shots/` hay ảnh chụp site cũ làm nguồn.
+- **Planned source** is one of: `client-provided` · `AI-gen (illustration)` · `keep placeholder`.
+- AI-generated images MUST be labeled as **illustration**, MUST NOT be presented as product photos, customer photos, or photos of the real place/team; add a corresponding caption or image caption in the copy if needed.
+- Real product photos, real portraits of people, real photos of places → `client-provided` (add a question to the ledger if not already there).
+- MUST NOT use images from `research/shots/` or screenshots of the old site as a source.
 
-## 6. Kết thúc
+## 6. Finish
 
-- Tự kiểm: mọi section của trang trong phạm vi có copy; có trạng thái trống/lỗi cho mọi danh sách/form; tìm trong `content.md` các con số, tên riêng, trích dẫn — mỗi cái phải truy được về `input/`, là placeholder, hoặc là giá trị `[MẪU]` có nhãn hiển thị trên site; câu chữ chính sách/an toàn chỉ là placeholder hoặc lấy nguyên văn từ khách; không còn câu chung chung theo mục 3; ngôn ngữ copy = ngôn ngữ site.
-- Ledger: Content xong, câu hỏi mới đã thêm, `Bước hiện tại` = Build. Content không có cổng riêng; nội dung sẽ được duyệt cùng Gate C.
+- Self-check: every section of the pages in scope has copy; there are empty/error states for every list/form; search `content.md` for numbers, proper names, quotes — each must be traceable to `input/`, be a placeholder, or be a `[SAMPLE]` value labeled visibly on the site; policy/safety wording is only a placeholder or taken verbatim from the client; no generic sentences remain per section 3; copy language = site language.
+- Ledger: Content done, new questions added, `Current step` = Build. Content has no gate of its own; the content will be approved together with Gate C.

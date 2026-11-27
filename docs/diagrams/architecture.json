@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Repository Architecture",
+    "animation": "trace",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "User",
+      "sublabel": "types /design",
+      "pos": [
+        40,
+        140
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "orch",
+      "type": "frontend",
+      "label": "Main session",
+      "sublabel": "/design command",
+      "pos": [
+        240,
+        140
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "tag": "orchestrator"
+    },
+    {
+      "id": "skills",
+      "type": "backend",
+      "label": "6 skills",
+      "sublabel": "brief to critique",
+      "pos": [
+        470,
+        140
+      ],
+      "size": [
+        140,
+        64
+      ],
+      "tag": ".claude/skills"
+    },
+    {
+      "id": "agents",
+      "type": "security",
+      "label": "2 subagents",
+      "sublabel": "researcher, critic",
+      "pos": [
+        470,
+        30
+      ],
+      "size": [
+        140,
+        64
+      ],
+      "tag": ".claude/agents"
+    },
+    {
+      "id": "knowledge",
+      "type": "database",
+      "label": "design-knowledge",
+      "sublabel": "rubrics, packs, lessons",
+      "pos": [
+        700,
+        140
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "starter",
+      "type": "cloud",
+      "label": "studio-starter",
+      "sublabel": "Next.js + shoot/gates",
+      "pos": [
+        700,
+        260
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "projects",
+      "type": "database",
+      "label": "projects/slug",
+      "sublabel": "ledger.md, site, qa",
+      "pos": [
+        470,
+        260
+      ],
+      "size": [
+        140,
+        64
+      ],
+      "tag": "gitignored"
+    },
+    {
+      "id": "bench",
+      "type": "external",
+      "label": "benchmark",
+      "sublabel": "blind compare",
+      "pos": [
+        470,
+        380
+      ],
+      "size": [
+        140,
+        60
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-orch",
+      "from": "user",
+      "to": "orch",
+      "label": "/design",
+      "variant": "emphasis"
+    },
+    {
+      "id": "orch-skills",
+      "from": "orch",
+      "to": "skills",
+      "label": "runs steps",
+      "variant": "emphasis"
+    },
+    {
+      "id": "skills-agents",
+      "from": "skills",
+      "to": "agents",
+      "label": "delegate",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "skills-knowledge",
+      "from": "skills",
+      "to": "knowledge",
+      "label": "read"
+    },
+    {
+      "id": "skills-starter",
+      "from": "skills",
+      "to": "starter",
+      "label": "shoot + gates",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "top",
+      "labelDy": 20
+    },
+    {
+      "id": "skills-projects",
+      "from": "skills",
+      "to": "projects",
+      "label": "read/write",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "orch-projects",
+      "from": "orch",
+      "to": "projects",
+      "label": "ledger",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "bench-projects",
+      "from": "bench",
+      "to": "projects",
+      "label": "compare vs baseline",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ]
+}

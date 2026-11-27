@@ -1,58 +1,58 @@
 ---
 name: design-research
-description: Bước Research của /design — lập kế hoạch nhiều góc, chạy song song subagent design-researcher (một góc mỗi agent), lọc còn ≤12 reference card (≥3 ngoài ngành), viết research/synthesis.md có trỏ card và source log. Dùng sau khi Gate A đã duyệt.
+description: The Research step of /design — plans multiple angles, runs design-researcher subagents in parallel (one angle per agent), filters down to ≤12 reference cards (≥3 out-of-industry), writes research/synthesis.md pointing to cards, and the source log. Use after Gate A is approved.
 ---
 
-Đầu vào: slug. Điều kiện: Gate A `đã duyệt` trong `projects/<slug>/ledger.md`. Không đọc project khác.
+Input: slug. Precondition: Gate A `approved` in `projects/<slug>/ledger.md`. Do not read other projects.
 
-Đọc: `ledger.md` (phân loại, profile, track pack, **cờ tầng 2**; nếu ledger ghi pack "không có" mà `design-knowledge/tracks/<track>.md` của profile nay đã tồn tại với `applies_when` khớp → nạp nó và ghi lại vào ledger theo `/design` mục 3 bước 1b), `brief.md`. Nếu ledger có track pack: đọc `design-knowledge/tracks/<track>.md` (mục Pattern đáng tin, Cliché) — chỉ pack đã ghi trong ledger.
+Read: `ledger.md` (classification, profile, track pack, **tier-2 flag**; if the ledger records the pack as "none" but `design-knowledge/tracks/<track>.md` for the profile now exists with a matching `applies_when` → load it and record it in the ledger per `/design` section 3 step 1b), `brief.md`. If the ledger has a track pack: read `design-knowledge/tracks/<track>.md` (the Trusted patterns, Clichés sections) — only the pack recorded in the ledger.
 
-## 1. Kế hoạch research → `research/plan.md`
+## 1. Research plan → `research/plan.md`
 
-Bảng góc, mỗi góc: `id`, câu hỏi cụ thể cần trả lời cho brief này, ngành/nguồn nhắm tới, ngoài ngành (có/không), số card tối đa. MUST có ít nhất:
+A table of angles, each angle: `id`, the specific question to answer for this brief, target industry/sources, out-of-industry (yes/no), max number of cards. MUST include at least:
 
-| id | Góc | Ví dụ (cửa hàng skincare) |
+| id | Angle | Example (skincare store) |
 |---|---|---|
-| `same-industry` | Cùng ngành | các brand skincare D2C |
-| `adjacent` | Ngành lân cận | nước hoa, thực phẩm chức năng |
-| `typography` | Typography | site dùng serif hiển thị cho sản phẩm cao cấp (Typewolf) |
-| `layout` | Layout / composition | editorial grid, nhịp section |
-| `ux-pattern` | UX pattern của loại trang chính | **trang chi tiết sản phẩm** (PDP), giỏ, bộ lọc |
-| `outside-industry` | Ít nhất 1 góc ngoài ngành | tạp chí khoa học, thiết bị âm thanh cao cấp |
+| `same-industry` | Same industry | D2C skincare brands |
+| `adjacent` | Adjacent industry | perfume, dietary supplements |
+| `typography` | Typography | sites using display serif for premium products (Typewolf) |
+| `layout` | Layout / composition | editorial grid, section rhythm |
+| `ux-pattern` | UX pattern of the main page type | **product detail page** (PDP), cart, filters |
+| `outside-industry` | At least 1 out-of-industry angle | science magazines, high-end audio equipment |
 
-Thêm góc khi brief cần (ví dụ bảng giá, onboarding). Tổng ngân sách ứng viên ~16–20 để còn chỗ lọc; góc ngoài ngành phải đủ để giữ ≥3 card ngoài ngành sau lọc.
+Add angles when the brief needs them (for example pricing table, onboarding). Total candidate budget ~16–20 to leave room for filtering; the out-of-industry angle must yield enough to keep ≥3 out-of-industry cards after filtering.
 
-Tầng truy cập: cờ tầng 2 trong ledger **tắt** (mặc định) → mọi researcher chỉ `tier1`. Bật → `tier1+tier2` kèm nguồn được phép. Không tự bật cờ.
+Access tier: tier-2 flag in the ledger **off** (default) → every researcher is `tier1` only. On → `tier1+tier2` with the allowed sources. Never turn the flag on yourself.
 
-## 2. Fan-out song song — pha 1: shortlist
+## 2. Parallel fan-out — phase 1: shortlist
 
-Gọi Agent tool với `subagent_type: design-researcher`, **một agent cho mỗi góc, tất cả trong cùng một message** để chạy song song. Prompt mỗi agent: `mode: shortlist`, đường dẫn tuyệt đối repo, `slug`, đường dẫn `brief.md`, góc (id, câu hỏi), số ứng viên tối đa cho góc, tầng cho phép (và nguồn tầng 2 được phép nếu cờ bật), tiền tố id ứng viên (`R1-`, `R2-`…). Không gửi lịch sử hội thoại. Ghi lại id của từng agent để gửi tiếp ở pha 2.
+Call the Agent tool with `subagent_type: design-researcher`, **one agent per angle, all in the same message** so they run in parallel. Each agent's prompt: `mode: shortlist`, the absolute repo path, `slug`, the path of `brief.md`, the angle (id, question), the max number of candidates for the angle, the allowed tier (and the allowed tier-2 sources if the flag is on), the candidate id prefix (`R1-`, `R2-`…). Do not send conversation history. Record each agent's id to send follow-ups in phase 2.
 
-Researcher **chưa viết card** ở pha này; mỗi agent trả về shortlist: id ứng viên, URL, tên, ngành, lý do một dòng, đường dẫn ảnh đã chụp, trạng thái chụp, và `limits`.
+Researchers **do not write cards yet** in this phase; each agent returns a shortlist: candidate id, URL, name, industry, one-line reason, path of the captured images, capture status, and `limits`.
 
-## 3. Chọn ≤ 12 rồi mới làm card — pha 2
+## 3. Pick ≤ 12, only then make cards — phase 2
 
-1. Gom shortlist vào `research/candidates.md` (một bảng, mọi ứng viên, kể cả ứng viên bị loại).
-2. **Bạn** quyết định `outside_industry` cho từng ứng viên bằng cách so ngành của ứng viên với ngành trong brief (mục Phân loại), không dùng nhãn tự gán của researcher.
-3. Loại: trùng site/trùng ý (mở ảnh để so), kém liên quan đến câu hỏi brief, không chụp được mà không có giá trị riêng.
-4. Chọn tối đa **12**, trong đó **≥ 3** ngoài ngành, mỗi ứng viên được chọn có một câu "vì sao chọn". Thiếu ứng viên ngoài ngành → chạy thêm một researcher góc ngoài ngành (pha 1), không hạ chuẩn. Gán id card `C01…C12`.
-5. Gửi danh sách được chọn cho đúng researcher đã tìm ra chúng bằng **SendMessage** (giữ context của agent): `mode: cards`, các cặp `<id ứng viên> → <Cnn>`, `outside_industry` do bạn quyết, câu "vì sao chọn". Researcher viết card đầy đủ tại `research/cards/Cnn.md`. Nếu không gửi tiếp được, gọi researcher mới với `mode: cards` kèm URL + đường dẫn ảnh của ứng viên.
-6. Ứng viên không được chọn chỉ nằm trong `candidates.md` (kèm lý do loại) và `source-log.md` — không có file card.
+1. Collect the shortlists into `research/candidates.md` (one table, all candidates, including rejected ones).
+2. **You** decide `outside_industry` for each candidate by comparing the candidate's industry with the industry in the brief (the Classification section), not using the researcher's self-assigned label.
+3. Reject: duplicate site/duplicate idea (open the images to compare), less relevant to the brief's question, not capturable and without value of its own.
+4. Pick at most **12**, of which **≥ 3** out-of-industry, each picked candidate with a one-sentence "why chosen". Short of out-of-industry candidates → run one more out-of-industry researcher (phase 1), do not lower the bar. Assign card ids `C01…C12`.
+5. Send the picked list to the exact researcher that found them via **SendMessage** (keeping the agent's context): `mode: cards`, pairs `<candidate id> → <Cnn>`, the `outside_industry` you decided, the "why chosen" sentence. The researcher writes the full card at `research/cards/Cnn.md`. If a follow-up cannot be sent, call a new researcher with `mode: cards` plus the candidate's URL + image paths.
+6. Candidates not picked live only in `candidates.md` (with the rejection reason) and `source-log.md` — no card file.
 
 ## 4. `research/source-log.md`
 
-Bảng: nguồn/URL, góc, tầng + cách truy cập, kết quả (`card Cnn` | `loại: lý do` | `blocked` | `http-error` | `timeout` | `cần tầng 2`), ghi chú giới hạn (banner, reveal-on-scroll, chỉ hero…). Nguồn cần đăng nhập khi cờ tắt → ghi giới hạn và một dòng đề xuất: "Đề xuất bật tầng 2 cho <nguồn> vì <lý do>" — đồng thời thêm câu hỏi cho người dùng vào ledger (`Hỏi ai: người dùng`). Không thử vượt captcha/chặn.
+A table: source/URL, angle, tier + access method, result (`card Cnn` | `rejected: reason` | `blocked` | `http-error` | `timeout` | `needs tier 2`), limitation notes (banner, reveal-on-scroll, hero only…). A source requiring login while the flag is off → record the limitation and a proposal line: "Propose enabling tier 2 for <source> because <reason>" — and also add a question for the user to the ledger (`Ask whom: user`). Do not try to bypass captchas/blocks.
 
 ## 5. `research/synthesis.md`
 
-Theo `design-knowledge/templates/synthesis.md`. Mọi pattern, cliché, cơ hội MUST trỏ về card (`[C02, C05]`); điểm không có card → bỏ. Cliché ghi tần suất (ví dụ 5/8 card cùng ngành) và mã anti-pattern liên quan trong `design-knowledge/anti-patterns.md` nếu có. Mục "Gợi ý cho Directions" phải đủ chất liệu cho 3 hướng khác nhau ở ≥2 trục.
+Per `design-knowledge/templates/synthesis.md`. Every pattern, cliché, opportunity MUST point back to cards (`[C02, C05]`); a point without a card → drop it. Clichés record frequency (for example 5/8 same-industry cards) and the related anti-pattern code in `design-knowledge/anti-patterns.md` if any. The "Suggestions for Directions" section must give enough material for 3 directions that differ on ≥2 axes.
 
-## 6. Ảnh reference không phải asset
+## 6. Reference images are not assets
 
-Ảnh trong `research/shots/` chỉ để phân tích. MUST NOT copy, nhúng hay trỏ tới chúng từ `directions/` hay `site/`. Ghi nhắc này ở đầu `synthesis.md` (template đã có).
+Images in `research/shots/` are for analysis only. MUST NOT copy, embed or link to them from `directions/` or `site/`. Put this reminder at the top of `synthesis.md` (the template already has it).
 
-## 7. Kết thúc
+## 7. Finish
 
-- Tự kiểm: `ls research/cards/C*.md | wc -l` ≤ 12; đếm `outside_industry: true` ≥ 3; mỗi card có `observed/inferred/borrow/do_not_copy/not_for`; mỗi dòng synthesis có `[C..]`.
-- Ledger: Research xong (ghi số card, số ngoài ngành, giới hạn chính), `Bước hiện tại` = Directions. Research không có cổng — `/design` chuyển thẳng sang `design-direction`.
-- Báo người dùng 3–5 dòng: số card, cliché chính, cơ hội khác biệt chính, giới hạn (nguồn bị chặn, đề xuất tầng 2 nếu có).
+- Self-check: `ls research/cards/C*.md | wc -l` ≤ 12; count of `outside_industry: true` ≥ 3; each card has `observed/inferred/borrow/do_not_copy/not_for`; each synthesis row has `[C..]`.
+- Ledger: Research done (record the number of cards, number out-of-industry, main limitations), `Current step` = Directions. Research has no gate — `/design` moves straight on to `design-direction`.
+- Report to the user in 3–5 lines: number of cards, main clichés, main differentiation opportunity, limitations (blocked sources, tier-2 proposal if any).

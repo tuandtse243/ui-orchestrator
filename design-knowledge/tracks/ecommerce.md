@@ -1,51 +1,51 @@
 ---
 track: ecommerce
-applies_when: [ecommerce]        # profile id trong ledger; pack chỉ được nạp khi profile của project khớp
+applies_when: [ecommerce]        # profile id in the ledger; the pack is loaded only when the project's profile matches
 loaded_by: [design-research, design-direction, design-content, design-build, design-critic]
 ---
 
 # Track pack · E-commerce
 
-Kiến thức nạp có điều kiện (design.md D3). Chỉ nạp khi `ledger.md` ghi profile `ecommerce`. Phạm vi M1: trang chủ, danh sách/collection và trang chi tiết sản phẩm (PDP). Checkout do nền tảng (Shopify headless…) xử lý, ngoài phạm vi.
+Conditionally loaded knowledge (design.md D3). Load only when `ledger.md` records the `ecommerce` profile. M1 scope: home page, listing/collection and product detail page (PDP). Checkout is handled by the platform (headless Shopify…) and is out of scope.
 
-## Pattern đáng tin
+## Trusted patterns
 
-- **Trang chủ dẫn tới sản phẩm nhanh:** dòng sản phẩm xuất hiện trong 1–2 màn hình đầu; câu định vị brand ngắn; phân loại theo nhu cầu người mua (loại da, vấn đề, mục đích) khi brief có.
-- **PDP trên mobile, theo thứ tự quyết định:** ảnh → tên + giá + dung tích/biến thể → nút thêm vào giỏ → lợi ích chính → thông tin chi tiết (thành phần, cách dùng, phù hợp với ai) → vận chuyển/đổi trả.
-- **Thông tin chi tiết dễ quét:** thành phần đầy đủ nhưng có lớp giải thích; accordion hoặc tab cho phần dài, phần quan trọng nhất mở sẵn.
-- **Nút thêm vào giỏ** luôn với tới được trên mobile (thanh dính dưới khi cuộn qua nút gốc).
-- **Phản hồi giỏ hàng tại chỗ:** số lượng trong header cập nhật, xác nhận ngắn (drawer hoặc toast) kèm lối đi tiếp; không chuyển trang bắt buộc.
-- **Niềm tin đến từ thông tin thật:** vận chuyển, đổi trả, nguồn gốc, thành phần — không phải huy hiệu và đánh giá bịa.
-- **Ảnh sản phẩm nhất quán:** cùng tỉ lệ, cùng nền, cùng góc chụp trong lưới; placeholder ghi rõ ảnh cần có.
+- **The home page leads to products fast:** the product line appears within the first 1–2 screens; a short brand positioning line; categorized by buyer need (skin type, problem, purpose) when the brief has it.
+- **PDP on mobile, in decision order:** image → name + price + volume/variant → add-to-cart button → main benefits → detailed information (ingredients, usage, who it suits) → shipping/returns.
+- **Scannable detail information:** full ingredients but with an explanatory layer; accordion or tabs for long parts, the most important part open by default.
+- **The add-to-cart button** is always reachable on mobile (a sticky bottom bar once the original button has scrolled past).
+- **In-place cart feedback:** the header count updates, a short confirmation (drawer or toast) with a way forward; no forced page navigation.
+- **Trust comes from real information:** shipping, returns, origin, ingredients — not badges and fabricated reviews.
+- **Consistent product images:** same ratio, same background, same shooting angle across the grid; placeholders state what image is needed.
 
-## Checklist UX bắt buộc
+## Mandatory UX checklist
 
-- [ ] Giá, dung tích/biến thể, tình trạng kho hiển thị gần nút thêm vào giỏ.
-- [ ] Trạng thái PDP: **hết hàng** (nút disabled + lối đi khác như báo khi có hàng), **đang thêm** (loading, chống bấm lặp), **thêm thành công**, **lỗi thêm vào giỏ** (thông điệp + thử lại) — mở được bằng `?state=` hoặc dữ liệu giả.
-- [ ] Chọn biến thể/số lượng dùng được bằng bàn phím, có nhãn; biến thể hết hàng phân biệt không chỉ bằng màu.
-- [ ] Gallery: ảnh lớn có `alt`, thumbnail là nút có tên truy cập khớp nội dung (lỗi `label-content-name-mismatch` thường gặp ở baseline).
-- [ ] Lưới sản phẩm: ảnh cùng tỉ lệ, tên + giá luôn thấy, khu vực chạm cả thẻ ≥ 44px.
-- [ ] Không đánh giá/sao/review bịa (AP-11); section review khi chưa có hiện placeholder "Cần review từ khách".
-- [ ] Ngưỡng miễn phí vận chuyển và chính sách khớp brief từng chữ; điều không có trong brief đưa thành câu hỏi gửi khách, không tự đặt.
-- [ ] Mobile trước: kiểm tra 375 cho PDP trước khi tinh chỉnh desktop.
+- [ ] Price, volume/variant, stock status are shown near the add-to-cart button.
+- [ ] PDP states: **out of stock** (disabled button + an alternative path such as notify-when-available), **adding** (loading, guard against repeated clicks), **added successfully**, **add-to-cart error** (message + retry) — reachable via `?state=` or mock data.
+- [ ] Variant/quantity selection works with the keyboard and has labels; out-of-stock variants are distinguished by more than color.
+- [ ] Gallery: the large image has `alt`, thumbnails are buttons whose accessible name matches their content (the `label-content-name-mismatch` error is common at baseline).
+- [ ] Product grid: images share the same ratio, name + price are always visible, the touch area of the whole card is ≥ 44px.
+- [ ] No fabricated ratings/stars/reviews (AP-11); a review section without reviews yet shows the placeholder "Needed from client: reviews" (written in the site language).
+- [ ] Free-shipping threshold and policies match the brief word for word; anything not in the brief becomes a question to the client, never invented.
+- [ ] Mobile first: check the PDP at 375 before refining desktop.
 
-## Chụp thêm (critic)
+## Extra captures (critic)
 
-Khóa cấu hình trong `site/qa/shoot.config.json` (ảnh có ở mọi viewport 1440/768/375 — xem `studio-starter/README.md` mục Shoot):
+Config keys in `site/qa/shoot.config.json` (images exist at every viewport 1440/768/375 — see `studio-starter/README.md` section Shoot):
 
-- PDP màn hình đầu và vị trí nút thêm vào giỏ: route PDP `"viewport": true` → `viewport.png`; nút có `data-primary-cta` để gate `layout` kiểm nằm trong màn hình đầu ở 1440 và 375.
-- Thanh thêm vào giỏ dính khi đã cuộn: `"captures": [{ "name": "sticky-atc", "scrollY": 1500 }]` → `capture-sticky-atc.png`.
-- PDP ở mọi trạng thái trong checklist: `"states": ["out-of-stock", "adding", "success", "error"]` (`?state=`, cần `data-state`).
-- Giỏ hàng/drawer mở sau khi thêm (nếu có): `"captures": [{ "name": "cart-open", "click": "[data-primary-cta]", "waitMs": 800 }]`.
-- Hover + focus thẻ sản phẩm và nút thêm vào giỏ: `"interactions": [{ "name": "product-card", "selector": "[data-shoot=product-card]", "action": "hover" }, { …, "action": "focus" }, { "name": "add-to-cart", "selector": "[data-primary-cta]", "action": "focus" }]`.
-- Phần thành phần/chi tiết mở rộng: `"captures": [{ "name": "details-open", "scrollY": <vị trí>, "click": "[data-shoot=details-toggle]" }]`.
-- Lưới sản phẩm ở 768 (dễ lệch tỉ lệ ảnh nhất): `section-<lưới>.png` từ `"sections": "[data-section]"` ở viewport 768.
+- PDP first screen and the add-to-cart button position: PDP route `"viewport": true` → `viewport.png`; the button carries `data-primary-cta` so the `layout` gate checks it is in the first screen at 1440 and 375.
+- Sticky add-to-cart bar once scrolled: `"captures": [{ "name": "sticky-atc", "scrollY": 1500 }]` → `capture-sticky-atc.png`.
+- PDP in every state in the checklist: `"states": ["out-of-stock", "adding", "success", "error"]` (`?state=`, needs `data-state`).
+- Cart/drawer open after adding (if any): `"captures": [{ "name": "cart-open", "click": "[data-primary-cta]", "waitMs": 800 }]`.
+- Hover + focus of the product card and the add-to-cart button: `"interactions": [{ "name": "product-card", "selector": "[data-shoot=product-card]", "action": "hover" }, { …, "action": "focus" }, { "name": "add-to-cart", "selector": "[data-primary-cta]", "action": "focus" }]`.
+- Expanded ingredients/details section: `"captures": [{ "name": "details-open", "scrollY": <position>, "click": "[data-shoot=details-toggle]" }]`.
+- Product grid at 768 (most prone to image ratio drift): `section-<grid>.png` from `"sections": "[data-section]"` at the 768 viewport.
 
-## Cliché
+## Clichés
 
-- Skincare/beauty: nền be, serif mảnh, ảnh đá cuội và lá cây, "clean beauty" (thường bị khách yêu cầu tránh).
-- Hero full màn hình ảnh lifestyle với chữ trắng căn giữa (AP-01, AP-10).
-- Badge "Bestseller", "Limited", đếm ngược khuyến mãi không có thật.
-- Đánh giá 5 sao và "Loved by 50,000+ customers" không có nguồn (AP-11).
-- Pop-up giảm giá ngay khi vào trang che sản phẩm.
-- Lưới sản phẩm 4 cột lặp lại ở mọi section trang chủ (AP-02).
+- Skincare/beauty: beige background, thin serif, pebble and leaf photos, "clean beauty" (often something clients ask to avoid).
+- Full-screen lifestyle photo hero with centered white text (AP-01, AP-10).
+- "Bestseller", "Limited" badges, promotion countdowns that are not real.
+- 5-star ratings and "Loved by 50,000+ customers" with no source (AP-11).
+- Discount pop-up immediately on entry covering the product.
+- 4-column product grid repeated in every home page section (AP-02).

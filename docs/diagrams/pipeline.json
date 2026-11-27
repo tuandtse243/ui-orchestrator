@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "/design Pipeline",
+    "animation": "trace",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "discover",
+      "label": "Discover and decide"
+    },
+    {
+      "id": "deliver",
+      "label": "Build and ship"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "brief",
+      "lane": "discover",
+      "col": 0,
+      "type": "frontend",
+      "label": "Brief"
+    },
+    {
+      "id": "gate_a",
+      "lane": "discover",
+      "col": 1,
+      "type": "security",
+      "label": "Gate A",
+      "sublabel": "approve brief",
+      "tag": "client gate"
+    },
+    {
+      "id": "research",
+      "lane": "discover",
+      "col": 2,
+      "type": "backend",
+      "label": "Research",
+      "sublabel": "parallel agents"
+    },
+    {
+      "id": "directions",
+      "lane": "discover",
+      "col": 3,
+      "type": "frontend",
+      "label": "Directions",
+      "sublabel": "3 rendered"
+    },
+    {
+      "id": "gate_b",
+      "lane": "discover",
+      "col": 4,
+      "type": "security",
+      "label": "Gate B",
+      "sublabel": "pick or blend",
+      "tag": "client gate"
+    },
+    {
+      "id": "content",
+      "lane": "deliver",
+      "col": 0,
+      "type": "frontend",
+      "label": "Content",
+      "sublabel": "copy deck"
+    },
+    {
+      "id": "build",
+      "lane": "deliver",
+      "col": 1,
+      "type": "backend",
+      "label": "Build",
+      "sublabel": "first page"
+    },
+    {
+      "id": "critique",
+      "lane": "deliver",
+      "col": 2,
+      "type": "backend",
+      "label": "Critique",
+      "sublabel": "up to 3 rounds"
+    },
+    {
+      "id": "gate_c",
+      "lane": "deliver",
+      "col": 3,
+      "type": "security",
+      "label": "Gate C",
+      "sublabel": "first full page",
+      "tag": "client gate"
+    },
+    {
+      "id": "remaining",
+      "lane": "deliver",
+      "col": 4,
+      "type": "backend",
+      "label": "Remaining pages",
+      "sublabel": "build + critique",
+      "width": 120
+    },
+    {
+      "id": "handoff",
+      "lane": "deliver",
+      "col": 5,
+      "type": "external",
+      "label": "Hand-off",
+      "sublabel": "README + report"
+    }
+  ],
+  "edges": [
+    {
+      "from": "brief",
+      "to": "gate_a"
+    },
+    {
+      "from": "gate_a",
+      "to": "research",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "from": "research",
+      "to": "directions"
+    },
+    {
+      "from": "directions",
+      "to": "gate_b"
+    },
+    {
+      "from": "gate_b",
+      "to": "content",
+      "label": "chosen",
+      "variant": "emphasis"
+    },
+    {
+      "from": "content",
+      "to": "build"
+    },
+    {
+      "from": "build",
+      "to": "critique"
+    },
+    {
+      "from": "critique",
+      "to": "gate_c"
+    },
+    {
+      "from": "gate_c",
+      "to": "remaining",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "from": "remaining",
+      "to": "handoff"
+    },
+    {
+      "from": "gate_a",
+      "to": "brief",
+      "label": "needs rework",
+      "variant": "security",
+      "role": "return"
+    },
+    {
+      "from": "gate_b",
+      "to": "directions",
+      "label": "needs rework",
+      "variant": "security",
+      "role": "return"
+    },
+    {
+      "from": "gate_c",
+      "to": "critique",
+      "label": "needs rework",
+      "variant": "security",
+      "role": "return"
+    },
+    {
+      "from": "critique",
+      "to": "build",
+      "label": "fix and re-run",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Client gates",
+      "items": [
+        "Gate A approves the brief",
+        "Gate B picks or blends a direction",
+        "Gate C approves the first full page"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Limits",
+      "items": [
+        "Research keeps at most 12 reference cards",
+        "Exactly 3 directions are rendered",
+        "Critique runs up to 3 rounds per page"
+      ]
+    }
+  ]
+}

@@ -1,65 +1,72 @@
 # AI UI Design Studio
 
-Bộ skill + subagent + starter kit để Claude Code thiết kế và dựng site Next.js cho dự án khách hàng (landing, e-commerce, dashboard), có cổng duyệt bằng hình ảnh, critique bằng screenshot và benchmark so với Claude chưa có skill.
+A set of skills, subagents and a starter kit that lets Claude Code design and build Next.js sites for client projects (landing page, e-commerce, dashboard). It has visual approval gates, screenshot-based critique, and a benchmark against Claude without the skills.
 
-Động cơ, quyết định kiến trúc và yêu cầu: `openspec/specs/` (spec chính, 9 capability); lịch sử change: `openspec/changes/archive/2026-11-27-ai-ui-design-studio/` (`proposal.md`, `design.md`, `tasks.md`). Bản định hướng gốc: `AI-UI-Design-System-Handover.md`.
+**New here? Start with the interactive guide: [`docs/index.html`](docs/index.html)** (flow, architecture, repo map and a first-15-minutes walkthrough, with animated diagrams). Open it with `open docs/index.html`.
 
-## Trạng thái
+Requirements, architecture decisions and history: `openspec/specs/` (main specs, 9 capabilities) and `openspec/changes/archive/2026-11-27-ai-ui-design-studio/` (`proposal.md`, `design.md`, `tasks.md`). Original handover brief: `AI-UI-Design-System-Handover.md` (Vietnamese).
 
-- **M0** (baseline + starter kit + spike nguồn research): xong, người dùng đã duyệt. Brief benchmark là JD tự tạo (synthetic), theo quyết định của người dùng.
-- **M1** (workflow `/design`, 6 skill, 2 subagent, knowledge base landing/ecommerce): xong, người dùng đã duyệt. Benchmark 12.1 chạy hết workflow cho landing + ecommerce; so mù 12.2 người dùng chọn bản có skill cho cả hai (`benchmark/runs/`).
-- **M2** (dashboard track + bài học): xong, người dùng đã duyệt (2026-11-27). Benchmark dashboard (14.1) người dùng chọn bản có skill khi so mù, 0 gate trượt; chạy lại landing (14.3) không regression; bài học ở `design-knowledge/lessons/candidates.md`; L-001 (375 trước) đã promote vào `design-build`.
+## Status
 
-## Cấu trúc thư mục (design.md D8)
+- **M0** (baseline + starter kit + research-source spike): done, approved by the user. The benchmark briefs are synthetic JDs, by the user's decision (task 2.1, real JDs, stays open on purpose).
+- **M1** (`/design` workflow, 6 skills, 2 subagents, landing/ecommerce knowledge base): done, approved by the user. Benchmark 12.1 ran the full workflow for landing and ecommerce. In the blind compare 12.2 the user chose the skill version for both (`benchmark/runs/`).
+- **M2** (dashboard track + lessons): done, approved by the user (2026-11-27). In the dashboard benchmark (14.1) the user chose the skill version in the blind compare, with 0 failed gates. The landing re-run (14.3) showed no regression. Lessons are in `design-knowledge/lessons/candidates.md`; L-001 ("375 first") has been promoted into `design-build`.
 
-Đã có ở M0:
-
-```
-studio-starter/                 Template Next.js + TS + SCSS + Radix, token, shoot/gates (xem studio-starter/README.md)
-  styles/tokens/                Token CSS custom properties; định dạng ở styles/tokens/FORMAT.md
-  qa/                           shoot.ts (chụp ảnh), gates.ts (gate pass/fail), tests/ (Playwright)
-benchmark/
-  briefs/                       3 brief benchmark: landing.md, ecommerce.md, dashboard.md
-  baseline/                     PROMPT.md + <brief>/{app/, shots/, gates.json, meta.json}
-  compare/                      Công cụ so sánh mù (index.html + make-data.mjs)
-  runs/                         Kết quả từng lần chạy benchmark và bản ghi so mù
-design-knowledge/
-  research-sources.md           Nguồn research đã thử, theo 3 tầng truy cập
-  spike-evidence/               Ảnh chụp làm bằng chứng cho research-sources.md
-projects/                       Dữ liệu từng project khách — gitignored, không commit
-```
-
-Đã có ở M1:
+## How a project runs
 
 ```
-.claude/commands/design.md      Lệnh /design: Brief → Gate A → Research → Directions → Gate B → Content → Build → Critique → Gate C
-.claude/skills/design-*/        6 skill: brief, research, direction, content, build, critique
+Brief → Gate A → Research → Directions → Gate B → Content → Build → Critique → Gate C → remaining pages → Hand-off
+```
+
+- You run `/design <JD text | file | URL>` to start, and `/design <slug>` to resume.
+- Gates A, B and C stop and wait for your explicit approval. Silence, a bare "ok" or a question never counts.
+- All project state lives in `projects/<slug>/` (mainly `ledger.md`), never in chat memory.
+- Details and diagrams: [`docs/index.html`](docs/index.html).
+
+## Repository layout
+
+```
+.claude/commands/design.md      The /design orchestrator command
+.claude/skills/design-*/        6 skills: brief, research, direction, content, build, critique
 .claude/agents/                 design-researcher, design-critic
 design-knowledge/
   anti-patterns.md              AP-01..AP-18
-  rubric-profiles.yaml          Trọng số rubric theo profile + bảng chọn profile
-  tracks/                       landing.md, ecommerce.md, dashboard.md (M2)
-  lessons/candidates.md         Bài học ứng viên cuối project (M2); thăng cấp khi ≥2 project + người dùng duyệt
+  rubric-profiles.yaml          Rubric weights per profile + profile selection table
+  tracks/                       landing.md, ecommerce.md, dashboard.md
+  lessons/candidates.md         Candidate lessons from finished projects; promoted at ≥2 projects + user approval
   templates/                    ledger, reference card, synthesis
+  research-sources.md           Research sources tried, by access tier
+  spike-evidence/               Screenshots backing research-sources.md
+studio-starter/                 Next.js + TS + SCSS + Radix template, tokens, shoot/gates (see studio-starter/README.md)
+  styles/tokens/                CSS custom-property tokens; format in styles/tokens/FORMAT.md
+  qa/                           shoot.ts (screenshots), gates.ts (pass/fail gates), tests/ (Playwright)
+benchmark/
+  briefs/                       3 benchmark briefs: landing.md, ecommerce.md, dashboard.md
+  baseline/                     PROMPT.md + <brief>/{app/, shots/, gates.json, meta.json}
+  compare/                      Blind-compare tool (index.html + make-data.mjs)
+  runs/                         Results of each benchmark run and the blind-compare records
+docs/                           Onboarding guide (index.html) and its diagrams
+openspec/                       Main specs and the archived change
+projects/                       Per-client project data — gitignored, never committed
 ```
 
-Mỗi project nằm ở `projects/<slug>/` gồm ledger, brief, research, directions, content, site, qa.
+Each project lives in `projects/<slug>/` and contains the ledger, brief, research, directions, content, site and qa.
 
-## Lệnh thường dùng
+## Common commands
 
 ```bash
 cd studio-starter
 npm ci && npx playwright install chromium
-npm run dev                     # phát triển
-npm run build                   # build production
-npm run shoot -- --help         # chụp ảnh theo viewport / section / trạng thái
-npm run gates -- --help         # axe, contrast, focus, tràn ngang, reduced-motion, Lighthouse
-npm run test:e2e                # bàn phím + so sánh mù
+npm run dev                     # development
+npm run build                   # production build
+npm run shoot -- --help         # screenshots by viewport / section / state
+npm run gates -- --help         # axe, contrast, focus, horizontal overflow, reduced motion, Lighthouse
+npm run test:e2e                # keyboard + blind compare
 ```
 
-So sánh mù: xem `benchmark/compare/README.md`.
+Blind compare: see `benchmark/compare/README.md`.
 
-## Quy tắc dữ liệu
+## Data rules
 
-- Dữ liệu khách chỉ nằm trong `projects/` (gitignored) và không được đưa vào `design-knowledge/`.
-- Ảnh chụp reference chỉ dùng để phân tích, không làm asset cho direction hay site.
+- Client data lives only in `projects/` (gitignored) and must never go into `design-knowledge/`.
+- Reference screenshots are for analysis only; never use them as assets for a direction or a site.
