@@ -37,6 +37,7 @@
  *         viewport.png: first screen (route or config `"viewport": true`).
  *         capture-<name>.png: viewport-sized shot after `scrollY` px (sticky header, sticky add-to-cart…) and/or
  *         after clicking `click` (open mobile menu, FAQ item, cart drawer); route key `captures`.
+ *         A capture with `viewports: [768, 375]` is skipped at other widths (element hidden there; no issue under --strict).
  *         Duplicate section names get `__2`, `__3` suffixes (e.g. section-hero__2.png).
  *         <out>/manifest.json with per-job status (ok | http-error | blocked | timeout | error | state-missing),
  *         `issues` (count as failures under --strict) and `warnings` (never fail).
@@ -57,6 +58,7 @@ import {
   installEvalShim,
   list,
   loadJson,
+  appliesAtViewport,
   num,
   parseArgs,
   pool,
@@ -88,6 +90,8 @@ export interface Capture {
   click?: string;
   /** Extra wait after scroll/click in ms (default 400). */
   waitMs?: number;
+  /** Only shoot at these viewport widths (e.g. [768, 375] for a menu toggle hidden at 1440). Default: every viewport. */
+  viewports?: number[];
 }
 
 export interface RouteSpec {
@@ -313,6 +317,7 @@ async function shootJob(browser: Browser, job: Job, cfg: Required<Pick<ShootConf
 
     const usedCaptures = new Set<string>();
     for (const c of job.spec.captures ?? []) {
+      if (!appliesAtViewport(c, job.viewport)) continue;
       const name = `capture-${uniqueName(slugify(c.name), usedCaptures)}`;
       try {
         await scrollToY(c.scrollY ?? 0, c.click ? 200 : (c.waitMs ?? 400));

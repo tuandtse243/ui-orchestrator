@@ -69,7 +69,10 @@ npm run shoot -- --help
     1200px (sticky header, sticky add-to-cart bar…).
   - `"captures": [{ "name": "menu-open", "click": "[data-shoot=menu-toggle]" }]` → clicks first (mobile menu, FAQ
     item, cart drawer), shoots, then reloads the page so later captures start clean. `scrollY` + `click` combine;
-    `waitMs` (default 400) waits after the scroll/click.
+    `waitMs` (default 400) waits after the scroll/click. `"viewports": [768, 375]` limits a capture to those widths
+    (skipped elsewhere without an issue) — use it when the clicked element is hidden at some widths, so `--strict` stays green.
+  - Split routes by state in the config when captures differ: captures run on every state of a route. `--routes` replaces
+    the config routes and drops `states`/`captures`; use the config for critique shoots.
   - `interactions[].scrollY` scrolls before the hover/focus shot (e.g. focus of a sticky CTA). Duplicate section names get `__2`, `__3` suffixes.
 - `file://` URLs shoot self-contained local pages (direction HTML); spaces in the path may be raw or `%20`; the
   target folder is named after the last two path segments (`a-index.html`). `gates` accepts `file://` too.

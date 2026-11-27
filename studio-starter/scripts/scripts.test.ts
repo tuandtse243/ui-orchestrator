@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { lintPaths } from './lint-tokens';
 import { checkTokenFile, diffTokens, extractTokensFromHtml, readTokenSource } from './tokens';
 import { evaluateCompositions } from '../qa/composition';
+import { appliesAtViewport } from '../qa/lib/common';
 
 const fx = (p: string) => new URL(`./__fixtures__/${p}`, import.meta.url).pathname;
 
@@ -80,4 +81,11 @@ test('check:composition flags a composition used more than twice and untagged se
   assert.deepEqual(r.repeated, ['card-grid-3 ×3']);
   assert.deepEqual(r.untagged, ['faq']);
   assert.deepEqual(evaluateCompositions([{ name: 'a', composition: 'x' }, { name: 'b', composition: 'x' }], 2).repeated, []);
+});
+
+test('shoot: capture `viewports` limits the widths it applies at', () => {
+  assert.equal(appliesAtViewport({}, 1440), true);
+  assert.equal(appliesAtViewport({ viewports: [] }, 1440), true);
+  assert.equal(appliesAtViewport({ viewports: [768, 375] }, 1440), false);
+  assert.equal(appliesAtViewport({ viewports: [768, 375] }, 375), true);
 });

@@ -94,6 +94,10 @@ export function desktopUserAgent(browser: Browser): string {
   return `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version()} Safari/537.36`;
 }
 
+/** A capture/interaction with a `viewports` list applies only at those widths (e.g. a menu toggle that is hidden on desktop). */
+export const appliesAtViewport = (spec: { viewports?: number[] }, width: number): boolean =>
+  !spec.viewports?.length || spec.viewports.includes(width);
+
 export const viewportHeight = (w: number) => (w <= 480 ? 812 : w <= 1024 ? 1024 : 900);
 
 export type NavStatus = 'ok' | 'http-error' | 'blocked' | 'timeout' | 'error';

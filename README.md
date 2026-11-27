@@ -8,7 +8,7 @@ Bộ skill + subagent + starter kit để Claude Code thiết kế và dựng si
 
 - **M0** (baseline + starter kit + spike nguồn research): xong, người dùng đã duyệt. Brief benchmark là JD tự tạo (synthetic), theo quyết định của người dùng.
 - **M1** (workflow `/design`, 6 skill, 2 subagent, knowledge base landing/ecommerce): đã dựng và chạy thử. Đang chạy benchmark 12.1 (landing + ecommerce) và chờ so mù 12.2.
-- **M2** (dashboard track): chưa bắt đầu. Chỉ làm sau khi 12.2 đạt và người dùng duyệt.
+- **M2** (dashboard track + bài học): đang làm (track pack, hướng dẫn build màn hình ứng dụng, candidates). Benchmark dashboard sẽ kiểm chứng.
 
 ## Cấu trúc thư mục (design.md D8)
 
@@ -38,11 +38,12 @@ projects/                       Dữ liệu từng project khách — gitignored
 design-knowledge/
   anti-patterns.md              AP-01..AP-18
   rubric-profiles.yaml          Trọng số rubric theo profile + bảng chọn profile
-  tracks/                       landing.md, ecommerce.md
+  tracks/                       landing.md, ecommerce.md, dashboard.md (M2)
+  lessons/candidates.md         Bài học ứng viên cuối project (M2); thăng cấp khi ≥2 project + người dùng duyệt
   templates/                    ledger, reference card, synthesis
 ```
 
-Mỗi project nằm ở `projects/<slug>/` gồm ledger, brief, research, directions, content, site, qa. Sẽ thêm ở M2: `design-knowledge/tracks/dashboard.md` và lessons/candidates.
+Mỗi project nằm ở `projects/<slug>/` gồm ledger, brief, research, directions, content, site, qa.
 
 ## Lệnh thường dùng
 
