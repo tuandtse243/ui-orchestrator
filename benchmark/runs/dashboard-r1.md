@@ -59,4 +59,4 @@ Added as candidates only (P3): L-001 count 2→3 (375 fails gates first), new L-
 
 ## Blind compare
 
-Pending — 15 paired slots (list many/loading/empty/error + detail, 3 widths): `projects/_compare/dashboard/tool/index.html`.
+User picked **skill** (2026-11-27, 15 paired full-page slots: list many/loading/empty/error + detail at 375/768/1440; mapping X=skill, Y=baseline). Reason: "X is more style than Y, also X looks like stranger, not normal like Y". Record: `blind-dashboard-2026-11-27T09-23-45.json`. Caveat: not fully blind (user saw skill screenshots at the gates). 14.1 criteria met: skill picked, 0 gates failing at hand-off.

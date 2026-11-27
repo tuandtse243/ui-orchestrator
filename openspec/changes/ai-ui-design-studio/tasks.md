@@ -80,7 +80,7 @@
 
 ## 14. M2 · Điểm dừng và kiến thức
 
-- [ ] 14.1 Chạy `/design` cho brief dashboard, ghi chỉ số; người dùng so mù với baseline; đạt khi chọn bản có skill và 0 gate trượt
+- [x] 14.1 Chạy `/design` cho brief dashboard, ghi chỉ số; người dùng so mù với baseline; đạt khi chọn bản có skill và 0 gate trượt
 - [x] 14.2 Viết `design-knowledge/lessons/candidates.md` và quy trình đề xuất lesson cuối project (tối đa 3, ẩn danh hóa, promote khi ≥2 project + người dùng duyệt); kiểm tra lesson từ 3 lần chạy benchmark chỉ nằm ở danh sách ứng viên
 - [x] 14.3 Chạy lại benchmark landing sau mọi thay đổi skill ở M2 để kiểm tra regression; ghi so sánh vào `benchmark/runs/`
 

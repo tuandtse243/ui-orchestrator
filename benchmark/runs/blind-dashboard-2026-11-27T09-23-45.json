@@ -1,0 +1,8 @@
+{
+  "brief": "dashboard",
+  "pickedAt": "2026-11-27T09:23:45.708Z",
+  "pick": "X",
+  "pickedSource": "skill",
+  "reason": "X is more style than Y, also X looks like stranger, not normal like Y",
+  "mapping": { "X": "skill", "Y": "baseline" }
+}
