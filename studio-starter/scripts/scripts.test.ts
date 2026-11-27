@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { lintPaths } from './lint-tokens';
 import { checkTokenFile, diffTokens, extractTokensFromHtml, readTokenSource } from './tokens';
 import { evaluateCompositions } from '../qa/composition';
-import { appliesAtViewport } from '../qa/lib/common';
+import { appliesAtViewport, viewportListProblems } from '../qa/lib/common';
 
 const fx = (p: string) => new URL(`./__fixtures__/${p}`, import.meta.url).pathname;
 
@@ -85,7 +85,15 @@ test('check:composition flags a composition used more than twice and untagged se
 
 test('shoot: capture `viewports` limits the widths it applies at', () => {
   assert.equal(appliesAtViewport({}, 1440), true);
-  assert.equal(appliesAtViewport({ viewports: [] }, 1440), true);
+  assert.equal(appliesAtViewport({ viewports: [] }, 1440), false); // empty list is a config error, reported by viewportListProblems
   assert.equal(appliesAtViewport({ viewports: [768, 375] }, 1440), false);
   assert.equal(appliesAtViewport({ viewports: [768, 375] }, 375), true);
+});
+
+test('shoot: viewports are coerced, and unusable lists are reported', () => {
+  assert.equal(appliesAtViewport({ viewports: ['375'] as unknown as number[] }, 375), true);
+  assert.equal(appliesAtViewport({ viewports: ['wide'] as unknown as number[] }, 375), false);
+  assert.deepEqual(viewportListProblems('c', { viewports: [375] }, [1440, 375]), []);
+  assert.equal(viewportListProblems('c', { viewports: [999] }, [1440, 375]).length, 1);
+  assert.equal(viewportListProblems('c', { viewports: ['x', 375] }, [375]).length, 1);
 });

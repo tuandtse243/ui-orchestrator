@@ -1,6 +1,6 @@
 ---
 track: dashboard
-applies_when: [dashboard]        # profile id trong ledger (rubric-profiles.yaml: business_types saas_app, internal_tool × density dense/medium); pack chỉ được nạp khi profile của project khớp
+applies_when: [dashboard]        # profile id trong ledger. rubric-profiles.yaml → dashboard: business_types saas_app/internal_tool × (low|medium|high, dense) hoặc (low, medium), và dòng chung fallback {low, dense}; pack chỉ được nạp khi profile của project khớp
 loaded_by: [design-research, design-direction, design-content, design-build, design-critic]
 ---
 

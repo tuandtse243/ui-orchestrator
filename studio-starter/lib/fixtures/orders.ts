@@ -45,5 +45,5 @@ export function makeOrders(count: number, seed = 42): Order[] {
 }
 
 export const ORDERS_DEFAULT = makeOrders(8);
-export const ORDERS_MANY = makeOrders(120, 7);
+export const ORDERS_MANY = makeOrders(240, 7);
 export const ORDERS_ERROR = { title: 'Orders could not be loaded', message: 'The order service returned 503. Your data is safe — try again in a moment.' };
