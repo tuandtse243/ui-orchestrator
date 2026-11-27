@@ -429,11 +429,18 @@ async function checkOverflow(page: Page) {
 async function checkGutter(page: Page, minGutter: number) {
   return page.evaluate((min) => {
     const vw = document.documentElement.clientWidth;
+    // Visually-hidden (sr-only) boxes: clipped to nothing or a ≤1px box with hidden overflow. Their text
+    // range still measures full width, so without this they count as content touching the edge.
+    const srOnly = (p: Element, cs: CSSStyleDeclaration): boolean => {
+      if (cs.clip === 'rect(0px, 0px, 0px, 0px)' || /inset\(50%\)/.test(cs.clipPath)) return true;
+      const r = p.getBoundingClientRect();
+      return r.width <= 1 && r.height <= 1 && cs.overflow !== 'visible';
+    };
     const exempt = (el: Element): boolean => {
       if (el.closest('[data-bleed],[aria-hidden="true"],[hidden],[inert]')) return true;
       for (let p: Element | null = el; p && p !== document.body; p = p.parentElement) {
         const cs = getComputedStyle(p);
-        if (cs.position === 'fixed') return true;
+        if (cs.position === 'fixed' || srOnly(p, cs)) return true;
         if (p !== el && (cs.overflowX === 'auto' || cs.overflowX === 'scroll' || cs.overflowX === 'hidden' || cs.overflowX === 'clip')) return true;
       }
       return false;
