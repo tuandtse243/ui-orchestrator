@@ -7,7 +7,7 @@ Bộ skill + subagent + starter kit để Claude Code thiết kế và dựng si
 ## Trạng thái
 
 - **M0** (baseline + starter kit + spike nguồn research): xong, người dùng đã duyệt. Brief benchmark là JD tự tạo (synthetic), theo quyết định của người dùng.
-- **M1** (workflow `/design`, 6 skill, 2 subagent, knowledge base landing/ecommerce): đã dựng và chạy thử. Đang chạy benchmark 12.1 (landing + ecommerce) và chờ so mù 12.2.
+- **M1** (workflow `/design`, 6 skill, 2 subagent, knowledge base landing/ecommerce): xong, người dùng đã duyệt. Benchmark 12.1 chạy hết workflow cho landing + ecommerce; so mù 12.2 người dùng chọn bản có skill cho cả hai (`benchmark/runs/`).
 - **M2** (dashboard track + bài học): đang làm (track pack, hướng dẫn build màn hình ứng dụng, candidates). Benchmark dashboard sẽ kiểm chứng.
 
 ## Cấu trúc thư mục (design.md D8)
