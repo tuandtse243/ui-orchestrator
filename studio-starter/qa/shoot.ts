@@ -482,7 +482,7 @@ export async function main(argv = process.argv.slice(2)) {
   }
 
   console.log(`shoot: ${jobs.length} page shots (${vps.join('/')}) → ${outDir}${cfgPath ? ` [config ${cfgPath}]` : ''}`);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.STUDIO_QA_CHANNEL ? { channel: process.env.STUDIO_QA_CHANNEL } : undefined);
   const started = Date.now();
   let results: ShotResult[];
   try {

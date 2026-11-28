@@ -23,7 +23,7 @@ One **self-contained** HTML file `projects/<slug>/directions/<x>/index.html` (in
 - the **hero** and **at least one main content section** of the P0 page;
 - **one** `<style id="tokens">` block in exactly the FORMAT.md format: a single `:root` block, all required tokens, extras prefixed `--x-`, optionally an `@import url(...)` for fonts at the top. All other CSS uses only `var(--…)` for color, font, font size, spacing, radius and motion;
 - real fonts, colors and motion from the plan. Motion respects `@media (prefers-reduced-motion: reduce)` with all content still shown;
-- art-directed image placeholders (a frame with the right `aspect-ratio`, palette-toned, with a visible caption describing the needed image). Never use files from `research/shots/` or `input/current-site/`;
+- art-directed image placeholders: a frame with the right `aspect-ratio`, palette-toned, with a visible caption in the form "purpose · ratio · crop · tone · description" (for example "4:5 · crop at the shoulders · warm natural light · receptionist calling a patient"). No random stock images. Never use files from `research/shots/` or `input/current-site/`. Hand-drawn inline SVG illustrations are allowed when justified;
 - visible hover and focus on interactive elements; no horizontal overflow at 375px; content margin at least 12px at 375;
 - each section has `data-section="<name>"` and `data-composition="<type>"`; the hero's primary CTA has `data-primary-cta`; intentionally full-bleed items have `data-bleed`.
 

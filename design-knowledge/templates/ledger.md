@@ -52,7 +52,7 @@ Fix attempts = fix rounds spent on the step's verify/review failures, 0–2 (at 
 | Gate B (direction) | not started | | | `gate-b.md`, `directions/compare.html` | |
 | Gate C (first full page) | not started | | | `gate-c.md` (`skipped` when build scope is 1 page) | |
 
-Move a gate to `approved` only when the user explicitly approves (and for Gate B: explicitly says which direction to choose or what to mix). Silence or an unrelated reply → keep `pending`. Gate A `auto-approved` and Gate C `skipped` are set by the lead from the rules above, not by user wording.
+Move a gate to `approved` only when the user explicitly approves (and for Gate B: explicitly chooses one presented direction, `a`/`b`/`c`, or `m<N>` after a mix has been presented; a mix request alone keeps Gate B `pending`). Silence or an unrelated reply → keep `pending`. Gate A `auto-approved` and Gate C `skipped` are set by the lead from the rules above, not by user wording.
 
 ## Approved direction
 

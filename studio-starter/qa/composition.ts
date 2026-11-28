@@ -58,7 +58,7 @@ async function main(argv = process.argv.slice(2)) {
     process.exit(2);
   }
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.STUDIO_QA_CHANNEL ? { channel: process.env.STUDIO_QA_CHANNEL } : undefined);
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const reports: PageReport[] = [];
   for (const url of targets) {

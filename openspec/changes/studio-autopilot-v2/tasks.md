@@ -31,8 +31,8 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 5. Directions song song và gói Gate B
 
-- [ ] 5.1 Thêm template `design-knowledge/templates/gate-b.md` với 6 phần theo spec; verify heading đúng 6 phần, đúng thứ tự
-- [ ] 5.2 Sửa `design-direction` SKILL: lead viết `plan.md` rồi gọi 3 `direction-builder` + `content-writer` (draft, ghi `content.draft.md`; `verify -- content` kiểm `content.md` sau voice) trong một message, chụp ảnh, gọi distinctness critic, chạy `verify -- directions`, điền `gate-b.md` từ template; verify bằng đối chiếu spec `design-orchestration` (song song có sở hữu file) và `design-workflow` (Gói Gate B)
+- [x] 5.1 Thêm template `design-knowledge/templates/gate-b.md` với 6 phần theo spec; verify heading đúng 6 phần, đúng thứ tự
+- [x] 5.2 Sửa `design-direction` SKILL: lead viết `plan.md` rồi gọi 3 `direction-builder` + `content-writer` (draft, ghi `content.draft.md`; `verify -- content` kiểm `content.md` sau voice) trong một message, chụp ảnh, gọi distinctness critic, chạy `verify -- directions`, điền `gate-b.md` từ template; verify bằng đối chiếu spec `design-orchestration` (song song có sở hữu file) và `design-workflow` (Gói Gate B)
 
 ## 6. Orchestrator
 
