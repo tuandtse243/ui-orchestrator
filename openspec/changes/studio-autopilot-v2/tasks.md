@@ -4,12 +4,12 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 1. Agent và model
 
-- [ ] 1.1 Thêm `model: sonnet` vào `.claude/agents/design-researcher.md` và `model: opus` vào `design-critic.md`; verify bằng `grep -n '^model:' .claude/agents/*.md`
-- [ ] 1.2 Tách chế độ distinctness của `design-critic` thành `.claude/agents/design-distinctness-critic.md` (`model: sonnet`), bỏ phần distinctness khỏi `design-critic.md`, sửa `design-direction` SKILL gọi agent mới; verify bằng grep không còn "distinctness mode" trong `design-critic.md` và SKILL trỏ đúng tên agent
-- [ ] 1.3 Viết `brief-reviewer.md` (sonnet; chỉ nhận `input/` + `brief.md`; ghi `brief-review.md` có bảng giả định với mức `low|med|high` và danh sách lỗi); verify frontmatter và định dạng output mẫu trong file agent
-- [ ] 1.4 Viết `direction-builder.md`, `content-writer.md` (chế độ `draft` và `voice`), `page-builder.md` (nhận danh sách thư mục được ghi) đều `model: sonnet`; verify frontmatter và mỗi file nêu rõ thư mục được ghi
-- [ ] 1.5 Viết `content-auditor.md` và `tester.md` (`model: haiku`); verify frontmatter và output (`content-audit.md`, `qa/iter-NN/<page>/fixes.md`) được mô tả
-- [ ] 1.6 Thêm `studio-starter/scripts/check-agents.ts` (npm `check:agents`) báo lỗi agent thiếu `model:`; verify chạy pass trên repo và fail khi xoá tạm một dòng `model:`
+- [x] 1.1 Thêm `model: sonnet` vào `.claude/agents/design-researcher.md` và `model: opus` vào `design-critic.md`; verify bằng `grep -n '^model:' .claude/agents/*.md`
+- [x] 1.2 Tách chế độ distinctness của `design-critic` thành `.claude/agents/design-distinctness-critic.md` (`model: sonnet`), bỏ phần distinctness khỏi `design-critic.md`, sửa `design-direction` SKILL gọi agent mới; verify bằng grep không còn "distinctness mode" trong `design-critic.md` và SKILL trỏ đúng tên agent
+- [x] 1.3 Viết `brief-reviewer.md` (sonnet; chỉ nhận `input/` + `brief.md`; ghi `brief-review.md` có bảng giả định với mức `low|med|high` và danh sách lỗi); verify frontmatter và định dạng output mẫu trong file agent
+- [x] 1.4 Viết `direction-builder.md`, `content-writer.md` (chế độ `draft` và `voice`), `page-builder.md` (nhận danh sách thư mục được ghi) đều `model: sonnet`; verify frontmatter và mỗi file nêu rõ thư mục được ghi
+- [x] 1.5 Viết `content-auditor.md` và `tester.md` (`model: haiku`); verify frontmatter và output (`content-audit.md`, `qa/iter-NN/<page>/fixes.md`) được mô tả
+- [x] 1.6 Thêm `studio-starter/scripts/check-agents.ts` (npm `check:agents`) báo lỗi agent thiếu `model:`; verify chạy pass trên repo và fail khi xoá tạm một dòng `model:`
 
 ## 2. Script verify từng bước
 
@@ -21,8 +21,8 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 3. Content mẫu trong starter
 
-- [ ] 3.1 Thêm component `SampleBadge` (render `data-sample`, nhãn theo ngôn ngữ site, đạt contrast AA, không phá layout ở 375) vào `studio-starter`; verify bằng `npm run gates` trên trang demo có badge
-- [ ] 3.2 Sửa `design-content` SKILL: thay mục "No invented evidence" bằng quy tắc mẫu có nhãn, giữ danh sách chủ đề luôn là placeholder, thêm chế độ draft/voice và bảng "Sample values to replace"; verify bằng đối chiếu với spec delta `design-content` (mỗi requirement có đoạn tương ứng)
+- [ ] 3.1 Thêm component `SampleBadge` (render `data-sample`, nhãn theo ngôn ngữ site, đạt contrast AA, không phá layout ở 375) vào `studio-starter/components/shared/SampleBadge.tsx`; verify bằng `npm run gates` trên trang demo có badge
+- [ ] 3.2 Sửa `design-content` SKILL: thay mục "No invented evidence" bằng quy tắc mẫu có nhãn, giữ danh sách chủ đề luôn là placeholder, thêm chế độ draft/voice (draft ghi `content.draft.md`, voice ghi `content.md`; `verify -- content` kiểm `content.md`) và bảng "Sample values to replace"; verify bằng đối chiếu với spec delta `design-content` (mỗi requirement có đoạn tương ứng)
 
 ## 4. Brief tự review và Gate A có điều kiện
 
@@ -32,7 +32,7 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 ## 5. Directions song song và gói Gate B
 
 - [ ] 5.1 Thêm template `design-knowledge/templates/gate-b.md` với 6 phần theo spec; verify heading đúng 6 phần, đúng thứ tự
-- [ ] 5.2 Sửa `design-direction` SKILL: lead viết `plan.md` rồi gọi 3 `direction-builder` + `content-writer` (draft) trong một message, chụp ảnh, gọi distinctness critic, chạy `verify -- directions`, điền `gate-b.md` từ template; verify bằng đối chiếu spec `design-orchestration` (song song có sở hữu file) và `design-workflow` (Gói Gate B)
+- [ ] 5.2 Sửa `design-direction` SKILL: lead viết `plan.md` rồi gọi 3 `direction-builder` + `content-writer` (draft, ghi `content.draft.md`; `verify -- content` kiểm `content.md` sau voice) trong một message, chụp ảnh, gọi distinctness critic, chạy `verify -- directions`, điền `gate-b.md` từ template; verify bằng đối chiếu spec `design-orchestration` (song song có sở hữu file) và `design-workflow` (Gói Gate B)
 
 ## 6. Orchestrator
 

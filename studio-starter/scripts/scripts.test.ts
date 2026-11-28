@@ -1,7 +1,12 @@
 // Quick tests for scripts/lint-tokens.ts, scripts/tokens.ts and qa/composition.ts.   npm run test:scripts
-import { test } from 'node:test';
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { checkAgents } from './check-agents';
 import { lintPaths } from './lint-tokens';
 import { checkTokenFile, diffTokens, extractTokensFromHtml, readTokenSource } from './tokens';
 import { evaluateCompositions } from '../qa/composition';
@@ -96,4 +101,38 @@ test('shoot: viewports are coerced, and unusable lists are reported', () => {
   assert.deepEqual(viewportListProblems('c', { viewports: [375] }, [1440, 375]), []);
   assert.equal(viewportListProblems('c', { viewports: [999] }, [1440, 375]).length, 1);
   assert.equal(viewportListProblems('c', { viewports: ['x', 375] }, [375]).length, 1);
+});
+
+const CHECK_AGENTS = fileURLToPath(new URL('./check-agents.ts', import.meta.url));
+const tmpDirs: string[] = [];
+after(() => tmpDirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
+function agentsDir(files: Record<string, string>): string {
+  const d = mkdtempSync(join(tmpdir(), 'agents-'));
+  tmpDirs.push(d);
+  for (const [f, body] of Object.entries(files)) writeFileSync(join(d, f), body);
+  return d;
+}
+const agent = (name: string, model?: string) => `---\nname: ${name}\ndescription: x\ntools: Read\n${model ? `model: ${model}\n` : ''}---\nbody\n`;
+
+test('check:agents passes when every agent declares a valid model', () => {
+  const d = agentsDir({ 'a.md': agent('a', 'opus'), 'b.md': agent('b', 'sonnet'), 'c.md': agent('c', 'haiku') });
+  assert.deepEqual(checkAgents(d), { total: 3, problems: [] });
+  assert.equal(spawnSync('node', ['--import', 'tsx', CHECK_AGENTS, d]).status, 0);
+});
+
+test('check:agents fails naming agents with missing or invalid model', () => {
+  const d = agentsDir({ 'ok.md': agent('ok', 'sonnet'), 'nomodel.md': agent('nomodel'), 'bad.md': agent('bad', 'gpt4') });
+  assert.deepEqual(checkAgents(d).problems.map((p) => p.agent).sort(), ['bad', 'nomodel']);
+  const r = spawnSync('node', ['--import', 'tsx', CHECK_AGENTS, d], { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /nomodel/);
+  assert.match(r.stderr, /bad/);
+  assert.doesNotMatch(r.stderr, /\bok\b/);
+});
+
+test('check:agents fails when no agents are found, and tolerates a trailing comment on model', () => {
+  const empty = agentsDir({});
+  assert.equal(spawnSync('node', ['--import', 'tsx', CHECK_AGENTS, empty]).status, 1);
+  const commented = agentsDir({ 'a.md': agent('a', 'opus  # pinned') });
+  assert.deepEqual(checkAgents(commented).problems, []);
 });

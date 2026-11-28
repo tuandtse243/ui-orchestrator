@@ -55,7 +55,7 @@ Images land at `directions/shots/<x>-index.html/{1440,375}/full.png`, `viewport.
 
 Before presenting, two layers of overlap checking:
 1. **Self-check**: view the three 1440 images side by side; cross-check the axis matrix in `plan.md`.
-2. **Independent critic**: call the Agent tool with `subagent_type: design-critic` in **distinctness mode**. The prompt contains only the absolute paths to the 6 images `$P/shots/<x>-index.html/{1440,375}/full.png` (x = a, b, c), the name + 4 axis values of each direction (taken from `plan.md`, without the rationale), and the output file `$P/distinctness.md`.
+2. **Independent critic**: call the Agent tool with `subagent_type: design-distinctness-critic`. The prompt contains only the absolute paths to the 6 images `$P/shots/<x>-index.html/{1440,375}/full.png` (x = a, b, c), the name + 4 axis values of each direction (taken from `plan.md`, without the rationale), and the output file `$P/distinctness.md`.
 
 If either layer finds a near-duplicate pair (differing on < 2 axes, or the same hero layout + the same font pairing) → redo the indicated direction (go back to section 1 for that direction), recapture, rerun the distinctness critic. Do not present Gate B while a near-duplicate pair remains.
 

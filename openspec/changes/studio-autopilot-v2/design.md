@@ -40,9 +40,9 @@ Mỗi file trong `.claude/agents/` có `model: opus | sonnet | haiku`. `design-c
 |---|---|---|---|
 | `brief-reviewer` (mới) | sonnet | `input/`, `brief.md` | `brief-review.md` |
 | `design-researcher` | sonnet | brief, 1 góc | `research/cards/` |
-| `direction-builder` (mới) | sonnet | `directions/plan.md` phần của 1 direction, starter tokens | `directions/<x>/` |
+| `direction-builder` (mới) | sonnet | `directions/plan.md` phần của 1 direction, starter tokens, `brief.md` (copy P0) | `directions/<x>/` |
 | `design-distinctness-critic` (tách) | sonnet | 6 ảnh + 4 trục | `directions/distinctness.md` |
-| `content-writer` (mới) | sonnet | brief, track pack; sau Gate B thêm direction đã chọn | `content.md` |
+| `content-writer` (mới) | sonnet | brief, track pack; sau Gate B thêm direction đã chọn | `content.draft.md` (draft), `content.md` (voice) |
 | `content-auditor` (mới) | haiku | `input/`, `content.md` | `content-audit.md` |
 | `page-builder` (mới) | sonnet | content của trang, direction, danh sách file được phép ghi | `site/app/<route>/`, `site/components/<route>/` |
 | `tester` (mới) | haiku | đường dẫn `gates.json` | `qa/iter-NN/<page>/fixes.md` |
