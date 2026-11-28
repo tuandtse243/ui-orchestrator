@@ -23,6 +23,18 @@ Brief → Gate A → Research → Directions → Gate B → Content → Build �
 - All project state lives in `projects/<slug>/` (mainly `ledger.md`), never in chat memory.
 - Details and diagrams: [`docs/index.html`](docs/index.html).
 
+## Proposed: Autopilot v2 (not implemented yet)
+
+A planned redesign of `/design`: agents run in parallel, each role uses the model that fits it, every step must pass a check before the next one starts, and the workflow stops for a human only where a human has to decide. The current workflow above stays in effect until this lands as an OpenSpec change (`studio-autopilot-v2`).
+
+![Autopilot v2 pipeline: four lanes (Human, Lead, Workers, Verify) from JD to hand-off](docs/diagrams/autopilot-v2.svg)
+
+- **Gate A merges into Gate B.** `brief-reviewer` (Sonnet) and `verify:brief` replace the brief approval. The workflow stops early only when an assumption is rated high risk (for example, unclear whether the job is a landing page or a dashboard). Gate B then approves the brief summary, the assumptions, the page scope and one of the 3 directions together.
+- **Gate C runs only when the build scope has 2 or more pages.** For a single page it folds into the hand-off review.
+- **Parallel work:** research angles, the 3 direction builders plus a content draft, the remaining pages after Gate C, and critique per page.
+- **Models:** Opus 5.5 for the lead, brief, synthesis/direction plan and the page critic (the critic stays on Opus because it sets the quality bar). Sonnet 5.5 for builders, researchers, content and reviewers. Haiku 5.5 for checklist work (content audit, test summaries). Gates and `verify:<step>` are scripts with no LLM.
+- **Content:** agents may write sample content that fits the domain, including testimonials and figures, but every sample is labeled "Sample" on the site, marked `data-sample` in code and listed in the hand-off report. Policy, medical and legal wording always stays a placeholder for the client.
+
 ## Repository layout
 
 ```
