@@ -1,0 +1,46 @@
+// Shared floating-surface styles for Radix popper content (menu, popover, select).
+@use '../../styles/mixins' as *;
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@mixin floating {
+  @include surface(true);
+  z-index: 50;
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  animation: float-in var(--duration-base) var(--ease-emphasized);
+}
+
+@mixin item {
+  @include transition(background-color, color);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+
+  // Keyboard/pointer highlight is the focus indicator for menu-like items.
+  &[data-highlighted] {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  &[data-disabled] {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}

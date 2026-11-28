@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-11-26T16:53:33.572Z",
+  "durationMs": 5350,
+  "outDir": "/Users/tony/Desktop/Learning/ui-orchestrator/.claude/worktrees/lead2/benchmark/baseline/landing/shots",
+  "config": "/private/tmp/claude-501/-Users-tony-Desktop-Learning-ui-orchestrator/7669cd41-53fd-4cc7-a95b-3636e0f0a8db/scratchpad/shoot-landing.json",
+  "baseUrl": "http://localhost:4101",
+  "viewports": [
+    1440,
+    768,
+    375
+  ],
+  "summary": {
+    "jobs": 3,
+    "files": 24,
+    "failures": 0,
+    "byStatus": {
+      "ok": 3
+    }
+  },
+  "results": [
+    {
+      "target": "home",
+      "url": "http://localhost:4101/",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "home/1440/full.png",
+        "home/1440/section-01.png",
+        "home/1440/section-02.png",
+        "home/1440/section-how-it-works.png",
+        "home/1440/section-features.png",
+        "home/1440/section-pricing.png",
+        "home/1440/section-faq.png",
+        "home/1440/section-start.png"
+      ],
+      "sectionsFound": 7,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Chairside — Fewer no-shows for independent dental offices"
+    },
+    {
+      "target": "home",
+      "url": "http://localhost:4101/",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "home/768/full.png",
+        "home/768/section-01.png",
+        "home/768/section-02.png",
+        "home/768/section-how-it-works.png",
+        "home/768/section-features.png",
+        "home/768/section-pricing.png",
+        "home/768/section-faq.png",
+        "home/768/section-start.png"
+      ],
+      "sectionsFound": 7,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Chairside — Fewer no-shows for independent dental offices"
+    },
+    {
+      "target": "home",
+      "url": "http://localhost:4101/",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "home/375/full.png",
+        "home/375/section-01.png",
+        "home/375/section-02.png",
+        "home/375/section-how-it-works.png",
+        "home/375/section-features.png",
+        "home/375/section-pricing.png",
+        "home/375/section-faq.png",
+        "home/375/section-start.png"
+      ],
+      "sectionsFound": 7,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Chairside — Fewer no-shows for independent dental offices"
+    }
+  ]
+}

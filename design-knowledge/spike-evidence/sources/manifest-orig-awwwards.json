@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-11-26T17:01:38.637Z",
+  "durationMs": 40222,
+  "outDir": "/private/tmp/claude-501/-Users-tony-Desktop-Learning-ui-orchestrator/7669cd41-53fd-4cc7-a95b-3636e0f0a8db/scratchpad/spike/orig-awwwards",
+  "config": null,
+  "baseUrl": null,
+  "viewports": [
+    1440,
+    375
+  ],
+  "summary": {
+    "jobs": 4,
+    "files": 4,
+    "failures": 0,
+    "byStatus": {
+      "ok": 4
+    }
+  },
+  "results": [
+    {
+      "target": "deltacafes.com-en",
+      "url": "https://deltacafes.com/en",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "deltacafes.com-en/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Delta, coffee with heart | Delta Cafés — The coffee of your life"
+    },
+    {
+      "target": "deltacafes.com-en",
+      "url": "https://deltacafes.com/en",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "deltacafes.com-en/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Delta, coffee with heart | Delta Cafés — The coffee of your life"
+    },
+    {
+      "target": "preymaker.com",
+      "url": "https://preymaker.com/",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "preymaker.com/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Preymaker"
+    },
+    {
+      "target": "preymaker.com",
+      "url": "https://preymaker.com/",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "preymaker.com/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Preymaker"
+    }
+  ]
+}

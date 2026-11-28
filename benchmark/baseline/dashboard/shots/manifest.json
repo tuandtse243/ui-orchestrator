@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-11-26T16:54:02.859Z",
+  "durationMs": 11824,
+  "outDir": "/Users/tony/Desktop/Learning/ui-orchestrator/.claude/worktrees/lead2/benchmark/baseline/dashboard/shots",
+  "config": "/private/tmp/claude-501/-Users-tony-Desktop-Learning-ui-orchestrator/7669cd41-53fd-4cc7-a95b-3636e0f0a8db/scratchpad/shoot-dashboard.json",
+  "baseUrl": "http://localhost:4103",
+  "viewports": [
+    1440,
+    768,
+    375
+  ],
+  "summary": {
+    "jobs": 15,
+    "files": 30,
+    "failures": 0,
+    "byStatus": {
+      "ok": 15
+    }
+  },
+  "results": [
+    {
+      "target": "list_many",
+      "url": "http://localhost:4103/orders",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "list_many/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_many",
+      "url": "http://localhost:4103/orders",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "list_many/768/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_many",
+      "url": "http://localhost:4103/orders",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "list_many/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_loading",
+      "url": "http://localhost:4103/orders?state=loading",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "list_loading/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_loading",
+      "url": "http://localhost:4103/orders?state=loading",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "list_loading/768/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_loading",
+      "url": "http://localhost:4103/orders?state=loading",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "list_loading/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_empty",
+      "url": "http://localhost:4103/orders?state=empty",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "list_empty/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_empty",
+      "url": "http://localhost:4103/orders?state=empty",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "list_empty/768/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_empty",
+      "url": "http://localhost:4103/orders?state=empty",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "list_empty/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_error",
+      "url": "http://localhost:4103/orders?state=error",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "list_error/1440/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_error",
+      "url": "http://localhost:4103/orders?state=error",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "list_error/768/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "list_error",
+      "url": "http://localhost:4103/orders?state=error",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "list_error/375/full.png"
+      ],
+      "sectionsFound": 0,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Orders · Roastery Ops"
+    },
+    {
+      "target": "detail",
+      "url": "http://localhost:4103/orders/10500",
+      "viewport": 1440,
+      "status": "ok",
+      "files": [
+        "detail/1440/full.png",
+        "detail/1440/section-01.png",
+        "detail/1440/section-02.png",
+        "detail/1440/section-03.png",
+        "detail/1440/section-04.png",
+        "detail/1440/section-05.png"
+      ],
+      "sectionsFound": 5,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Order #10500 · Roastery Ops"
+    },
+    {
+      "target": "detail",
+      "url": "http://localhost:4103/orders/10500",
+      "viewport": 768,
+      "status": "ok",
+      "files": [
+        "detail/768/full.png",
+        "detail/768/section-01.png",
+        "detail/768/section-02.png",
+        "detail/768/section-03.png",
+        "detail/768/section-04.png",
+        "detail/768/section-05.png"
+      ],
+      "sectionsFound": 5,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Order #10500 · Roastery Ops"
+    },
+    {
+      "target": "detail",
+      "url": "http://localhost:4103/orders/10500",
+      "viewport": 375,
+      "status": "ok",
+      "files": [
+        "detail/375/full.png",
+        "detail/375/section-01.png",
+        "detail/375/section-02.png",
+        "detail/375/section-03.png",
+        "detail/375/section-04.png",
+        "detail/375/section-05.png"
+      ],
+      "sectionsFound": 5,
+      "warnings": [],
+      "httpStatus": 200,
+      "title": "Order #10500 · Roastery Ops"
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "pass": true,
+  "complete": true,
+  "gates": {
+    "axe": {
+      "pass": true,
+      "details": {
+        "http://localhost:4231/ @1440": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4231/ @375": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        }
+      }
+    },
+    "contrast": {
+      "pass": true,
+      "details": {
+        "http://localhost:4231/ @1440": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 15,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".hl",
+              "ok": true,
+              "p10": 8.56,
+              "median": 12.08,
+              "required": 3,
+              "glyphPixels": 6094
+            },
+            {
+              "target": ".phone__avatar",
+              "ok": true,
+              "p10": 7.86,
+              "median": 7.86,
+              "required": 4.5,
+              "glyphPixels": 123
+            },
+            {
+              "target": "span:nth-child(2) > strong",
+              "ok": true,
+              "p10": 12.93,
+              "median": 12.93,
+              "required": 4.5,
+              "glyphPixels": 869
+            },
+            {
+              "target": "small",
+              "ok": true,
+              "p10": 6.97,
+              "median": 6.97,
+              "required": 4.5,
+              "glyphPixels": 381
+            },
+            {
+              "target": ".bubble--in.bubble:nth-child(2)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 3986
+            },
+            {
+              "target": ".bubble--in.bubble:nth-child(2) > strong:nth-child(1)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 971
+            },
+            {
+              "target": "strong:nth-child(2)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 70
+            },
+            {
+              "target": "strong:nth-child(3)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 81
+            },
+            {
+              "target": ".bubble--out",
+              "ok": true,
+              "p10": 7.86,
+              "median": 7.86,
+              "required": 4.5,
+              "glyphPixels": 65
+            },
+            {
+              "target": ".bubble--in.bubble:nth-child(4)",
+              "ok": true,
+              "p10": 11.79,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 1761
+            },
+            {
+              "target": ".slot-card__label",
+              "ok": true,
+              "p10": 13.36,
+              "median": 13.36,
+              "required": 4.5,
+              "glyphPixels": 680
+            },
+            {
+              "target": ".slot--cancel > .slot__time",
+              "ok": true,
+              "p10": 6.51,
+              "median": 6.51,
+              "required": 4.5,
+              "glyphPixels": 363
+            },
+            {
+              "target": ".slot--cancel > .slot__text",
+              "ok": true,
+              "p10": 6.51,
+              "median": 6.51,
+              "required": 4.5,
+              "glyphPixels": 766
+            },
+            {
+              "target": ".slot--filled > .slot__time",
+              "ok": true,
+              "p10": 10.21,
+              "median": 10.21,
+              "required": 4.5,
+              "glyphPixels": 364
+            },
+            {
+              "target": ".slot--filled > .slot__text",
+              "ok": true,
+              "p10": 10.21,
+              "median": 10.21,
+              "required": 4.5,
+              "glyphPixels": 847
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4231/ @375": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 15,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".hl",
+              "ok": true,
+              "p10": 8.56,
+              "median": 12.08,
+              "required": 3,
+              "glyphPixels": 2424
+            },
+            {
+              "target": ".phone__avatar",
+              "ok": true,
+              "p10": 7.86,
+              "median": 7.86,
+              "required": 4.5,
+              "glyphPixels": 115
+            },
+            {
+              "target": "span:nth-child(2) > strong",
+              "ok": true,
+              "p10": 12.93,
+              "median": 12.93,
+              "required": 4.5,
+              "glyphPixels": 872
+            },
+            {
+              "target": "small",
+              "ok": true,
+              "p10": 6.97,
+              "median": 6.97,
+              "required": 4.5,
+              "glyphPixels": 364
+            },
+            {
+              "target": ".bubble--in.bubble:nth-child(2)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 3978
+            },
+            {
+              "target": ".bubble--in.bubble:nth-child(2) > strong:nth-child(1)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 962
+            },
+            {
+              "target": "strong:nth-child(2)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 70
+            },
+            {
+              "target": "strong:nth-child(3)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 79
+            },
+            {
+              "target": ".bubble--out",
+              "ok": true,
+              "p10": 7.86,
+              "median": 7.86,
+              "required": 4.5,
+              "glyphPixels": 69
+            },
+            {
+              "target": ".bubble--in.bubble:nth-child(4)",
+              "ok": true,
+              "p10": 12.12,
+              "median": 12.12,
+              "required": 4.5,
+              "glyphPixels": 1722
+            },
+            {
+              "target": ".slot-card__label",
+              "ok": true,
+              "p10": 13.36,
+              "median": 13.36,
+              "required": 4.5,
+              "glyphPixels": 680
+            },
+            {
+              "target": ".slot--cancel > .slot__time",
+              "ok": true,
+              "p10": 6.51,
+              "median": 6.51,
+              "required": 4.5,
+              "glyphPixels": 363
+            },
+            {
+              "target": ".slot--cancel > .slot__text",
+              "ok": true,
+              "p10": 6.51,
+              "median": 6.51,
+              "required": 4.5,
+              "glyphPixels": 766
+            },
+            {
+              "target": ".slot--filled > .slot__time",
+              "ok": true,
+              "p10": 10.21,
+              "median": 10.21,
+              "required": 4.5,
+              "glyphPixels": 364
+            },
+            {
+              "target": ".slot--filled > .slot__text",
+              "ok": true,
+              "p10": 10.21,
+              "median": 10.21,
+              "required": 4.5,
+              "glyphPixels": 847
+            }
+          ],
+          "unchecked": 0
+        }
+      }
+    },
+    "focus-visible": {
+      "pass": true,
+      "details": {
+        "http://localhost:4231/": {
+          "pass": true,
+          "interactiveElements": 25,
+          "focusables": 25,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to main content\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Chairside\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"How it works\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Features\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Pricing\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"FAQ\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Start free trial\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Start your 14-day free trial\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"See how it works\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Start 14-day free trial\"",
+              "visible": true,
+              "indicator": "outline(8.56)",
+              "ratio": 8.56
+            },
+            {
+              "element": "summary \"Do I have to stop using my current calen\"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "summary \"How long does it take to get set up?\"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "summary \"What do the reminders say? Can I change \"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "summary \"How does the waitlist work?\"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "summary \"What happens after the 14-day free trial\"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "summary \"We have two offices. How is that priced?\"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "summary \"Is patient information kept private?\"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "a \"hello@example.com\"",
+              "visible": true,
+              "indicator": "outline(5.66)",
+              "ratio": 5.66
+            },
+            {
+              "element": "input#«Rvhtb»-email \"\"",
+              "visible": true,
+              "indicator": "outline(5.04)+border-color(3.66)",
+              "ratio": 5.04
+            },
+            {
+              "element": "button \"Start free trial\"",
+              "visible": true,
+              "indicator": "outline(5.04)",
+              "ratio": 5.04
+            },
+            {
+              "element": "a \"Chairside\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"How it works\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Features\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"Pricing\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            },
+            {
+              "element": "a \"FAQ\"",
+              "visible": true,
+              "indicator": "outline(5.29)",
+              "ratio": 5.29
+            }
+          ]
+        }
+      }
+    },
+    "overflow": {
+      "pass": true,
+      "details": {
+        "http://localhost:4231/ @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": []
+        },
+        "http://localhost:4231/ @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": []
+        },
+        "http://localhost:4231/ @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": []
+        }
+      }
+    },
+    "reduced-motion": {
+      "pass": true,
+      "details": {
+        "http://localhost:4231/": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        }
+      }
+    },
+    "lighthouse": {
+      "pass": true,
+      "details": {
+        "http://localhost:4231/": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 86,
+            "cls": 0
+          },
+          "errors": []
+        }
+      }
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-11-26T17:14:46.808Z",
+    "config": null,
+    "baseUrl": null,
+    "targets": [
+      "http://localhost:4231/"
+    ],
+    "navigationFailures": {},
+    "a11yViewports": [
+      1440,
+      375
+    ],
+    "overflowViewports": [
+      375,
+      768,
+      1440
+    ],
+    "lighthouse": {
+      "runs": 3,
+      "budget": 0.7,
+      "formFactor": "mobile",
+      "targets": [
+        "http://localhost:4231/"
+      ]
+    }
+  }
+}

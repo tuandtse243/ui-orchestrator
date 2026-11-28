@@ -1,0 +1,2406 @@
+{
+  "pass": false,
+  "complete": true,
+  "gates": {
+    "axe": {
+      "pass": false,
+      "details": {
+        "http://localhost:4232/ @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/ @375": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4232/products/plain-toner @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/products/plain-toner @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/products/rescue-balm @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/products/rescue-balm @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/products/plain-toner?state=added @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/products/plain-toner?state=added @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/products/plain-toner?state=error @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 3,
+              "targets": [
+                {
+                  "target": ".cart-link",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4232/products/plain-toner?state=error @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 2,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Show image 1: Front\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                },
+                {
+                  "target": "button[aria-label=\"Show image 4: In use\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        }
+      }
+    },
+    "contrast": {
+      "pass": true,
+      "details": {
+        "http://localhost:4232/ @1440": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 6,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": "text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card:nth-child(4) > .card-link > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": "text[y=\"136\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": "text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/ @375": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 6,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": "text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": ".card:nth-child(4) > .card-link > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": "text[y=\"136\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": "text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/plain-toner @1440": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 12,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 335
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 36
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 31
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(5) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(6) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card:nth-child(3) > .card-link > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/plain-toner @375": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 11,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 153
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 16
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 14
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(5) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(6) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/rescue-balm @1440": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 10,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 335
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 36
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 31
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": "text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": "text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/rescue-balm @375": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 9,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 153
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 16
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"212\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 14
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": "text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/plain-toner?state=added @1440": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 12,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 335
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 36
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 31
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(5) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(6) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card:nth-child(3) > .card-link > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/plain-toner?state=added @375": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 11,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 153
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 16
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 14
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(5) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(6) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/plain-toner?state=error @1440": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 12,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 335
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 36
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 31
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(5) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(6) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            },
+            {
+              "target": ".card:nth-child(3) > .card-link > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 230
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4232/products/plain-toner?state=error @375": {
+          "pass": true,
+          "violations": [],
+          "incomplete": 11,
+          "sampledFailures": [],
+          "sampledPasses": [
+            {
+              "target": ".gallery-img > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 153
+            },
+            {
+              "target": ".thumb-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 16
+            },
+            {
+              "target": "g[transform=\"translate(-22 -10) scale(0.82)\"] > g > text[y=\"156\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 14
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(1) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(2) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(3) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(4) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(5) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": ".fit[data-status=\"yes\"]:nth-child(6) > .fit-icon[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.11,
+              "median": 5.11,
+              "required": 4.5,
+              "glyphPixels": 37
+            },
+            {
+              "target": "text[y=\"166\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            },
+            {
+              "target": ".card-link[href$=\"niacinamide-4-serum\"] > .card-media > .card-img[viewBox=\"0 0 240 300\"][role=\"img\"] > g > text[y=\"194\"]",
+              "ok": true,
+              "p10": 14.73,
+              "median": 14.73,
+              "required": 4.5,
+              "glyphPixels": 59
+            }
+          ],
+          "unchecked": 0
+        }
+      }
+    },
+    "focus-visible": {
+      "pass": true,
+      "details": {
+        "http://localhost:4232/": {
+          "pass": true,
+          "interactiveElements": 22,
+          "focusables": 22,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop the line\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Our ingredient rules\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"See product\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE6 ingredientsTonerPlain TonerWater,\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE9 ingredientsMoisturizerBarrier Moi\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE4 ingredientsSold outBalmRescue Bal\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner": {
+          "pass": true,
+          "interactiveElements": 29,
+          "focusables": 29,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"+\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "button \"Add to cart · $18\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            }
+          ]
+        },
+        "http://localhost:4232/products/rescue-balm": {
+          "pass": true,
+          "interactiveElements": 29,
+          "focusables": 29,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "input#notify-email \"\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Notify me\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE6 ingredientsTonerPlain TonerWater,\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=added": {
+          "pass": true,
+          "interactiveElements": 31,
+          "focusables": 31,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Cart1\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"+\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "button \"Add another · $18\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"View cart & check out\"",
+              "visible": true,
+              "indicator": "outline(5.58)",
+              "ratio": 5.58
+            },
+            {
+              "element": "a \"Keep shopping\"",
+              "visible": true,
+              "indicator": "outline(5.58)",
+              "ratio": 5.58
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=error": {
+          "pass": true,
+          "interactiveElements": 30,
+          "focusables": 30,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"spare\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shipping\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Cart0\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Home\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Shop\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREFront\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Label\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Texture\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"SPAREIn use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"+\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "button \"Add to cart · $18\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Try again\"",
+              "visible": true,
+              "indicator": "outline(5.55)",
+              "ratio": 5.55
+            },
+            {
+              "element": "a \"Ingredients\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"Suitable for\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"How to use\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"Explained\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "button \"As on label (INCI)\"",
+              "visible": true,
+              "indicator": "outline(5.86)",
+              "ratio": 5.86
+            },
+            {
+              "element": "a \"SPARE8 ingredientsCleanserLow-Foam Clean\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE7 ingredientsSerumNiacinamide 4% Se\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"SPARE8 ingredientsSerumCeramide Repair S\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Cleanser\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Toner\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Serums\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Moisturizer\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Balm\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"Shipping & returns\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            },
+            {
+              "element": "a \"How we formulate\"",
+              "visible": true,
+              "indicator": "outline(6.37)",
+              "ratio": 6.37
+            }
+          ]
+        }
+      }
+    },
+    "overflow": {
+      "pass": true,
+      "details": {
+        "http://localhost:4232/ @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/ @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/ @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/rescue-balm @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/rescue-balm @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/rescue-balm @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=added @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=added @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=added @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=error @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=error @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        },
+        "http://localhost:4232/products/plain-toner?state=error @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": [
+            {
+              "element": "a.skip-link",
+              "right": -9865,
+              "width": 134
+            }
+          ]
+        }
+      }
+    },
+    "reduced-motion": {
+      "pass": true,
+      "details": {
+        "http://localhost:4232/": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4232/products/plain-toner": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4232/products/rescue-balm": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4232/products/plain-toner?state=added": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4232/products/plain-toner?state=error": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        }
+      }
+    },
+    "lighthouse": {
+      "pass": true,
+      "details": {
+        "http://localhost:4232/": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            0.82,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 755,
+            "fcpMs": 755,
+            "tbtMs": 40,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4232/products/plain-toner": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 50,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4232/products/rescue-balm": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 754,
+            "fcpMs": 754,
+            "tbtMs": 31,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4232/products/plain-toner?state=added": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 33,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4232/products/plain-toner?state=error": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 31,
+            "cls": 0
+          },
+          "errors": []
+        }
+      }
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-11-26T17:18:10.064Z",
+    "config": null,
+    "baseUrl": null,
+    "targets": [
+      "http://localhost:4232/",
+      "http://localhost:4232/products/plain-toner",
+      "http://localhost:4232/products/rescue-balm",
+      "http://localhost:4232/products/plain-toner?state=added",
+      "http://localhost:4232/products/plain-toner?state=error"
+    ],
+    "navigationFailures": {},
+    "a11yViewports": [
+      1440,
+      375
+    ],
+    "overflowViewports": [
+      375,
+      768,
+      1440
+    ],
+    "lighthouse": {
+      "runs": 3,
+      "budget": 0.7,
+      "formFactor": "mobile",
+      "targets": [
+        "http://localhost:4232/",
+        "http://localhost:4232/products/plain-toner",
+        "http://localhost:4232/products/rescue-balm",
+        "http://localhost:4232/products/plain-toner?state=added",
+        "http://localhost:4232/products/plain-toner?state=error"
+      ]
+    }
+  }
+}

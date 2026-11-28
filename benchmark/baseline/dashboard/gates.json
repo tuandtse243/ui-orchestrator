@@ -1,0 +1,1496 @@
+{
+  "pass": false,
+  "complete": true,
+  "gates": {
+    "axe": {
+      "pass": false,
+      "details": {
+        "http://localhost:4233/orders @1440": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 1,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Previous page\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4233/orders @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "label-content-name-mismatch",
+              "impact": "serious",
+              "help": "Elements must have their visible text as part of their accessible name",
+              "count": 1,
+              "targets": [
+                {
+                  "target": "button[aria-label=\"Previous page\"]",
+                  "summary": "Fix any of the following:   Text inside the element is not included in the accessible name"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4233/orders?state=loading @1440": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4233/orders?state=loading @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "help": "Scrollable region must have keyboard access",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".status-tabs",
+                  "summary": "Fix any of the following:   Element should have focusable content   Element should be focusable"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4233/orders?state=empty @1440": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4233/orders?state=empty @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "help": "Scrollable region must have keyboard access",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".status-tabs",
+                  "summary": "Fix any of the following:   Element should have focusable content   Element should be focusable"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4233/orders?state=error @1440": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4233/orders?state=error @375": {
+          "pass": false,
+          "failing": [
+            {
+              "id": "scrollable-region-focusable",
+              "impact": "serious",
+              "help": "Scrollable region must have keyboard access",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".status-tabs",
+                  "summary": "Fix any of the following:   Element should have focusable content   Element should be focusable"
+                }
+              ]
+            }
+          ],
+          "other": []
+        },
+        "http://localhost:4233/orders/10500 @1440": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        },
+        "http://localhost:4233/orders/10500 @375": {
+          "pass": true,
+          "failing": [],
+          "other": []
+        }
+      }
+    },
+    "contrast": {
+      "pass": false,
+      "details": {
+        "http://localhost:4233/orders @1440": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 5,
+              "targets": [
+                {
+                  "target": ".is-cancelled:nth-child(3) > .c-cust > .cust-name",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".is-cancelled:nth-child(3) > .c-total.num",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".is-cancelled:nth-child(36) > .c-cust > .cust-name",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".is-cancelled:nth-child(36) > .c-total.num",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 5,
+          "sampledFailures": [
+            {
+              "target": ".sep",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            }
+          ],
+          "sampledPasses": [
+            {
+              "target": ".filterbar > .field:nth-child(2) > select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 126
+            },
+            {
+              "target": ".field:nth-child(3) > select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 292
+            },
+            {
+              "target": ".on",
+              "ok": true,
+              "p10": 4.59,
+              "median": 4.59,
+              "required": 4.5,
+              "glyphPixels": 24
+            },
+            {
+              "target": ".field-inline > select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 90
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders @375": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 5,
+              "targets": [
+                {
+                  "target": ".is-cancelled:nth-child(3) > .c-cust > .cust-name",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".is-cancelled:nth-child(3) > .c-total.num",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".is-cancelled:nth-child(36) > .c-cust > .cust-name",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".is-cancelled:nth-child(36) > .c-total.num",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 3.09 (foreground color: #9a918a, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                },
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 9,
+          "sampledFailures": [
+            {
+              "target": ".sep",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            }
+          ],
+          "sampledPasses": [
+            {
+              "target": ".status-tab:nth-child(4)",
+              "ok": true,
+              "p10": 4.8,
+              "median": 5.14,
+              "required": 4.5,
+              "glyphPixels": 486
+            },
+            {
+              "target": ".status-tab:nth-child(5)",
+              "ok": true,
+              "p10": 5.14,
+              "median": 5.14,
+              "required": 4.5,
+              "glyphPixels": 531
+            },
+            {
+              "target": ".status-tab:nth-child(6)",
+              "ok": true,
+              "p10": 4.8,
+              "median": 5.14,
+              "required": 4.5,
+              "glyphPixels": 635
+            },
+            {
+              "target": ".status-tab:nth-child(7)",
+              "ok": true,
+              "p10": 4.8,
+              "median": 5.14,
+              "required": 4.5,
+              "glyphPixels": 596
+            },
+            {
+              "target": ".filterbar > .field:nth-child(2) > select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 126
+            },
+            {
+              "target": ".field:nth-child(3) > select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 294
+            },
+            {
+              "target": ".on",
+              "ok": true,
+              "p10": 4.59,
+              "median": 4.59,
+              "required": 4.5,
+              "glyphPixels": 24
+            },
+            {
+              "target": ".field-inline > select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 90
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders?state=loading @1440": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 0,
+          "sampledFailures": [],
+          "sampledPasses": [],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders?state=loading @375": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 0,
+          "sampledFailures": [],
+          "sampledPasses": [],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders?state=empty @1440": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 0,
+          "sampledFailures": [],
+          "sampledPasses": [],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders?state=empty @375": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 0,
+          "sampledFailures": [],
+          "sampledPasses": [],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders?state=error @1440": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 0,
+          "sampledFailures": [],
+          "sampledPasses": [],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders?state=error @375": {
+          "pass": false,
+          "violations": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "count": 1,
+              "targets": [
+                {
+                  "target": ".demo-states > span",
+                  "summary": "Fix any of the following:   Element has insufficient color contrast of 2.79 (foreground color: #9a918a, background color: #f5f3f0, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "incomplete": 0,
+          "sampledFailures": [],
+          "sampledPasses": [],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders/10500 @1440": {
+          "pass": false,
+          "violations": [],
+          "incomplete": 5,
+          "sampledFailures": [
+            {
+              "target": ".sep:nth-child(1)",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            },
+            {
+              "target": ".sep:nth-child(2)",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            },
+            {
+              "target": ".sep:nth-child(3)",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            }
+          ],
+          "sampledPasses": [
+            {
+              "target": ".backlink > span[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.14,
+              "median": 5.14,
+              "required": 4.5,
+              "glyphPixels": 48
+            },
+            {
+              "target": "#status-select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 525
+            }
+          ],
+          "unchecked": 0
+        },
+        "http://localhost:4233/orders/10500 @375": {
+          "pass": false,
+          "violations": [],
+          "incomplete": 5,
+          "sampledFailures": [
+            {
+              "target": ".sep:nth-child(1)",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            },
+            {
+              "target": ".sep:nth-child(2)",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            },
+            {
+              "target": ".sep:nth-child(3)",
+              "ok": false,
+              "p10": 2.79,
+              "median": 2.79,
+              "required": 4.5,
+              "glyphPixels": 4
+            }
+          ],
+          "sampledPasses": [
+            {
+              "target": ".backlink > span[aria-hidden=\"true\"]",
+              "ok": true,
+              "p10": 5.14,
+              "median": 5.14,
+              "required": 4.5,
+              "glyphPixels": 48
+            },
+            {
+              "target": "#status-select",
+              "ok": true,
+              "p10": 17.24,
+              "median": 17.24,
+              "required": 4.5,
+              "glyphPixels": 526
+            }
+          ],
+          "unchecked": 0
+        }
+      }
+    },
+    "focus-visible": {
+      "pass": true,
+      "details": {
+        "http://localhost:4233/orders": {
+          "pass": true,
+          "interactiveElements": 129,
+          "focusables": 60,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Roastery Ops\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "a \"Orders\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "button \"? Shortcuts\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"All248\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"New16\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"Roasting28\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"Packed12\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"Shipped6\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"Delivered168\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"Cancelled18\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "input#order-search \"\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "select \"AnyPaidUnpaidOverdue\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "select \"Any dateTodayTomorrowNext 7 daysPastCust\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "input \"Select all orders on this page\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Order▼\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Customer▲\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Ordered▲\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Delivery▲\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Items▲\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Total▲\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Status▲\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "button \"Payment▲\"",
+              "visible": true,
+              "indicator": "outline(3.59)",
+              "ratio": 3.59
+            },
+            {
+              "element": "input \"Select order #10548\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10548\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10547\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10547\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10546\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10546\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10545\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10545\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10544\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10544\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10543\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10543\"",
+              "visible": true,
+              "indicator": "outline(3.62)",
+              "ratio": 3.62
+            },
+            {
+              "element": "input \"Select order #10542\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10542\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10541\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10541\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10540\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10540\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10539\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10539\"",
+              "visible": true,
+              "indicator": "outline(3.62)",
+              "ratio": 3.62
+            },
+            {
+              "element": "input \"Select order #10538\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10538\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10537\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10537\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10536\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10536\"",
+              "visible": true,
+              "indicator": "outline(3.62)",
+              "ratio": 3.62
+            },
+            {
+              "element": "input \"Select order #10535\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10535\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10534\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10534\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10533\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10533\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10532\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10532\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10531\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"#10531\"",
+              "visible": true,
+              "indicator": "outline(3.71)",
+              "ratio": 3.71
+            },
+            {
+              "element": "input \"Select order #10530\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            }
+          ]
+        },
+        "http://localhost:4233/orders?state=loading": {
+          "pass": true,
+          "interactiveElements": 8,
+          "focusables": 9,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Roastery Ops\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "a \"Orders\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "button \"? Shortcuts\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "div \"AllNewRoastingPackedShippedDeliveredCanc\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Data\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Loading\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Empty\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Error\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            }
+          ]
+        },
+        "http://localhost:4233/orders?state=empty": {
+          "pass": true,
+          "interactiveElements": 9,
+          "focusables": 10,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Roastery Ops\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "a \"Orders\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "button \"? Shortcuts\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "div \"AllNewRoastingPackedShippedDeliveredCanc\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Load demo data\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"Data\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Loading\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Empty\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Error\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            }
+          ]
+        },
+        "http://localhost:4233/orders?state=error": {
+          "pass": true,
+          "interactiveElements": 10,
+          "focusables": 11,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Roastery Ops\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "a \"Orders\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "button \"? Shortcuts\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "div \"AllNewRoastingPackedShippedDeliveredCanc\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"Retry\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"Load demo data\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"Data\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Loading\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Empty\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Error\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            }
+          ]
+        },
+        "http://localhost:4233/orders/10500": {
+          "pass": true,
+          "interactiveElements": 10,
+          "focusables": 10,
+          "invisible": [],
+          "checked": [
+            {
+              "element": "a \"Skip to content\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "a \"Roastery Ops\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "a \"Orders\"",
+              "visible": true,
+              "indicator": "outline(4.53)",
+              "ratio": 4.53
+            },
+            {
+              "element": "a \"← All orders\"",
+              "visible": true,
+              "indicator": "outline(3.43)",
+              "ratio": 3.43
+            },
+            {
+              "element": "button \"Mark as Packed\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "select#status-select \"Change status…NewPackedShippedDeliveredC\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "button \"Mark paid\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "button \"Print packing slip\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"(503) 555-6787\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            },
+            {
+              "element": "a \"leah@saltwaterkitch.example\"",
+              "visible": true,
+              "indicator": "outline(3.80)",
+              "ratio": 3.8
+            }
+          ]
+        }
+      }
+    },
+    "overflow": {
+      "pass": true,
+      "details": {
+        "http://localhost:4233/orders @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": []
+        },
+        "http://localhost:4233/orders @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": []
+        },
+        "http://localhost:4233/orders @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=loading @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=loading @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=loading @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=empty @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=empty @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=empty @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=error @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=error @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": []
+        },
+        "http://localhost:4233/orders?state=error @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": []
+        },
+        "http://localhost:4233/orders/10500 @375": {
+          "pass": true,
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "offenders": []
+        },
+        "http://localhost:4233/orders/10500 @768": {
+          "pass": true,
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "offenders": []
+        },
+        "http://localhost:4233/orders/10500 @1440": {
+          "pass": true,
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "offenders": []
+        }
+      }
+    },
+    "reduced-motion": {
+      "pass": true,
+      "details": {
+        "http://localhost:4233/orders": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4233/orders?state=loading": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4233/orders?state=empty": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4233/orders?state=error": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        },
+        "http://localhost:4233/orders/10500": {
+          "pass": true,
+          "running": [],
+          "declaredAnimations": [],
+          "jsMotion": [],
+          "hiddenText": [],
+          "warnings": {
+            "motionTransitions": [],
+            "motionTransitionCount": 0,
+            "autoplayVideos": []
+          }
+        }
+      }
+    },
+    "lighthouse": {
+      "pass": true,
+      "details": {
+        "http://localhost:4233/orders": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 753,
+            "fcpMs": 753,
+            "tbtMs": 75,
+            "cls": 0.005
+          },
+          "errors": []
+        },
+        "http://localhost:4233/orders?state=loading": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 754,
+            "fcpMs": 754,
+            "tbtMs": 37,
+            "cls": 0
+          },
+          "errors": []
+        },
+        "http://localhost:4233/orders?state=empty": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            0.99
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 1744,
+            "fcpMs": 755,
+            "tbtMs": 39,
+            "cls": 0.02
+          },
+          "errors": []
+        },
+        "http://localhost:4233/orders?state=error": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 1741,
+            "fcpMs": 754,
+            "tbtMs": 37,
+            "cls": 0.018
+          },
+          "errors": []
+        },
+        "http://localhost:4233/orders/10500": {
+          "pass": true,
+          "median": 1,
+          "budget": 0.7,
+          "scores": [
+            1,
+            1,
+            1
+          ],
+          "runs": 3,
+          "successfulRuns": 3,
+          "minSuccessfulRuns": 2,
+          "formFactor": "mobile",
+          "medianRunMetrics": {
+            "lcpMs": 1808,
+            "fcpMs": 756,
+            "tbtMs": 43,
+            "cls": 0
+          },
+          "errors": []
+        }
+      }
+    }
+  },
+  "meta": {
+    "generatedAt": "2026-11-26T17:20:46.452Z",
+    "config": null,
+    "baseUrl": null,
+    "targets": [
+      "http://localhost:4233/orders",
+      "http://localhost:4233/orders?state=loading",
+      "http://localhost:4233/orders?state=empty",
+      "http://localhost:4233/orders?state=error",
+      "http://localhost:4233/orders/10500"
+    ],
+    "navigationFailures": {},
+    "a11yViewports": [
+      1440,
+      375
+    ],
+    "overflowViewports": [
+      375,
+      768,
+      1440
+    ],
+    "lighthouse": {
+      "runs": 3,
+      "budget": 0.7,
+      "formFactor": "mobile",
+      "targets": [
+        "http://localhost:4233/orders",
+        "http://localhost:4233/orders?state=loading",
+        "http://localhost:4233/orders?state=empty",
+        "http://localhost:4233/orders?state=error",
+        "http://localhost:4233/orders/10500"
+      ]
+    }
+  }
+}

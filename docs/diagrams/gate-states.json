@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "Client Gate States",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "viewBox": [
+      860,
+      566
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "Gate lifecycle"
+    },
+    {
+      "id": "rework",
+      "label": "Rework"
+    }
+  ],
+  "states": [
+    {
+      "id": "not_started",
+      "type": "start",
+      "label": "Not started",
+      "lane": "main",
+      "col": 0,
+      "step": "01"
+    },
+    {
+      "id": "pending",
+      "type": "waiting",
+      "label": "Pending",
+      "sublabel": "user must reply",
+      "lane": "main",
+      "col": 2,
+      "step": "02"
+    },
+    {
+      "id": "approved",
+      "type": "success",
+      "label": "Approved",
+      "sublabel": "explicit words only",
+      "lane": "main",
+      "col": 4,
+      "step": "03",
+      "tag": "terminal"
+    },
+    {
+      "id": "needs_rework",
+      "type": "failure",
+      "label": "Needs rework",
+      "sublabel": "recoverable",
+      "lane": "rework",
+      "col": 0,
+      "tag": "retryable"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "present",
+      "from": "not_started",
+      "to": "pending",
+      "label": "presented",
+      "variant": "emphasis"
+    },
+    {
+      "id": "approve",
+      "from": "pending",
+      "to": "approved",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "id": "reject",
+      "from": "pending",
+      "to": "needs_rework",
+      "label": "reject / redo",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "re_present",
+      "from": "needs_rework",
+      "to": "pending",
+      "label": "re-presented",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "right",
+      "route": "right-channel"
+    },
+    {
+      "id": "roll_back",
+      "from": "approved",
+      "to": "needs_rework",
+      "label": "rollback",
+      "variant": "security",
+      "route": "bottom-channel",
+      "fromSide": "bottom",
+      "toSide": "bottom"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "viewports": [1440, 768, 375],
+  "sections": "[data-section]",
+  "stateParam": "state",
+  "timeoutMs": 30000,
+  "concurrency": 2,
+  "routes": [
+    {
+      "name": "kit",
+      "path": "/",
+      "interactions": [
+        { "name": "hero-cta", "selector": "[data-shoot=hero-cta]", "action": "hover" },
+        { "name": "hero-cta", "selector": "[data-shoot=hero-cta]", "action": "focus" }
+      ]
+    },
+    {
+      "name": "states",
+      "path": "/__states",
+      "states": ["default", "loading", "empty", "error", "many"]
+    }
+  ]
+}

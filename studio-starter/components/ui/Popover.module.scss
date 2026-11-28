@@ -1,0 +1,16 @@
+@use '../../styles/mixins' as *;
+@use './overlay' as *;
+
+.content {
+  @include floating;
+  width: min(20rem, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-4);
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+  }
+}
+
+.arrow {
+  fill: var(--color-surface-raised);
+}

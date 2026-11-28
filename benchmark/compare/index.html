@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Compare</title>
+<style>
+  :root { --bg:#f6f5f2; --fg:#1b1b1b; --muted:#666; --line:#d8d6d0; --accent:#1f5fbf; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151515; --fg:#eee; --muted:#9a9a9a; --line:#333; --accent:#7aa7ff; --card:#1e1e1e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header, main, footer { padding: 16px; max-width: 1600px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .col { background: var(--card); border:1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .col h2 { margin: 0 0 8px; font-size: 28px; }
+  .slot { margin-bottom: 16px; }
+  .slot .key { font-size: 12px; color: var(--muted); margin-bottom: 4px; word-break: break-all; }
+  .slot img { width: 100%; border:1px solid var(--line); display:block; }
+  .missing { padding: 24px; border:1px dashed var(--line); color: var(--muted); text-align:center; }
+  form { background: var(--card); border:1px solid var(--line); border-radius: 8px; padding: 16px; display:grid; gap: 12px; }
+  textarea { width:100%; min-height: 90px; font: inherit; padding: 8px; background: var(--bg); color: var(--fg); border:1px solid var(--line); border-radius: 6px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+  button[disabled] { opacity: .5; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #reveal { display:none; background: var(--card); border:2px solid var(--accent); border-radius: 8px; padding: 16px; }
+  pre { white-space: pre-wrap; background: var(--bg); padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>So sánh mù · <span id="brief"></span></h1>
+  <p class="muted">Hai bộ ảnh được gắn nhãn X và Y theo thứ tự ngẫu nhiên mỗi lần mở trang. Chọn bộ tốt hơn và ghi lý do. Nguồn chỉ được giải mã sau khi bạn gửi lựa chọn.</p>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <form id="f">
+    <fieldset style="border:0;padding:0;margin:0">
+      <legend><strong>Bộ nào tốt hơn?</strong></legend>
+      <label><input type="radio" name="pick" value="X" required> X</label>
+      <label style="margin-left:16px"><input type="radio" name="pick" value="Y"> Y</label>
+      <label style="margin-left:16px"><input type="radio" name="pick" value="tie"> Ngang nhau</label>
+    </fieldset>
+    <label>Lý do (bắt buộc)<textarea name="reason" required></textarea></label>
+    <div><button type="submit">Gửi lựa chọn và giải mã</button></div>
+  </form>
+  <section id="reveal" aria-live="polite">
+    <h2>Kết quả</h2>
+    <p id="revealText"></p>
+    <p class="muted">Lưu bản ghi này vào <code>benchmark/runs/</code> (nút tải xuống bên dưới).</p>
+    <pre id="record"></pre>
+    <button type="button" id="dl">Tải bản ghi JSON</button>
+  </section>
+</main>
+<script src="data.js"></script>
+<script>
+(() => {
+  const data = window.COMPARE_DATA;
+  const grid = document.getElementById('grid');
+  if (!data) { grid.innerHTML = '<p>Thiếu data.js — chạy <code>node make-data.mjs ...</code> trước.</p>'; document.getElementById('f').hidden = true; return; }
+  document.getElementById('brief').textContent = data.brief;
+  // Random X/Y assignment per page open (crypto, not seeded, never stored before the pick).
+  const flip = crypto.getRandomValues(new Uint8Array(1))[0] & 1;
+  const idx = flip ? [1, 0] : [0, 1]; // idx[i] = which data set is shown as X (i=0) / Y (i=1)
+  const order = idx.map((n) => data.sets[n]);
+  const names = ['X', 'Y'];
+  // Neutral slot names so file paths do not leak the source.
+  order.forEach((set, i) => {
+    const col = document.createElement('section');
+    col.className = 'col';
+    col.innerHTML = `<h2>${names[i]}</h2>`;
+    data.keys.forEach((k, j) => {
+      const slot = document.createElement('div');
+      slot.className = 'slot';
+      const key = document.createElement('div'); key.className = 'key'; key.textContent = k; slot.append(key);
+      const src = set.images[j];
+      { const img = new Image(); img.src = src; img.alt = `${names[i]} — ${k}`; img.loading = 'lazy'; slot.append(img); }
+      col.append(slot);
+    });
+    grid.append(col);
+  });
+  let record;
+  document.querySelector('#f textarea').addEventListener('input', (ev) => ev.target.setCustomValidity(''));
+  const loadLabels = () => new Promise((ok, fail) => {
+    // Labels live in reveal.js and are only fetched after the pick.
+    const sc = document.createElement('script');
+    sc.src = 'reveal.js?' + Date.now();
+    sc.onload = () => (window.COMPARE_LABELS ? ok(window.COMPARE_LABELS) : fail(new Error('reveal.js empty')));
+    sc.onerror = () => fail(new Error('missing reveal.js'));
+    document.head.append(sc);
+  });
+  document.getElementById('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const pick = fd.get('pick');
+    const reason = String(fd.get('reason') || '').trim();
+    const ta = e.target.querySelector('textarea');
+    if (!reason) { ta.setCustomValidity('Ghi lý do (không chỉ khoảng trắng).'); ta.reportValidity(); return; }
+    e.target.querySelectorAll('input,textarea,button').forEach((el) => (el.disabled = true));
+    let labels;
+    try { labels = await loadLabels(); } catch (err) { document.getElementById('revealText').textContent = String(err); document.getElementById('reveal').style.display = 'block'; return; }
+    const mapping = { X: labels[idx[0]], Y: labels[idx[1]] };
+    record = { brief: data.brief, pickedAt: new Date().toISOString(), pick, pickedSource: pick === 'tie' ? 'tie' : mapping[pick], reason, mapping };
+    document.getElementById('revealText').textContent =
+      pick === 'tie' ? `Bạn chọn ngang nhau. X = ${mapping.X}, Y = ${mapping.Y}.` : `Bạn chọn ${pick} = ${mapping[pick]}. (X = ${mapping.X}, Y = ${mapping.Y})`;
+    document.getElementById('record').textContent = JSON.stringify(record, null, 2);
+    document.getElementById('reveal').style.display = 'block';
+  });
+  document.getElementById('dl').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `blind-${data.brief}-${record.pickedAt.slice(0, 19).replace(/[:T]/g, '-')}.json`;
+    a.click();
+  });
+})();
+</script>
+</body>
+</html>

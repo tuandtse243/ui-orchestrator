@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="theme-color" content="#ffffff">
+<style id="tokens">
+:root { --color-bg: #fbf8f3; --text-base: 1rem; }
+</style>
+<style data-id="tokens">
+.hero { color: #222; } /* BAD */
+</style>
+<style>
+.ok { color: var(--color-text); background: url(/img/red-tile.png); }
+.cta { background: linear-gradient(90deg, #f00, #0f0); font-size: 20px; } /* BAD BAD */
+</style>
+</head>
+<body>
+<p style="color: var(--color-text)">ok</p>
+<p style="color: crimson; font-size: 13px">BAD BAD</p>
+<svg><circle r="4" fill="#123"/></svg><!-- BAD -->
+</body>
+</html>

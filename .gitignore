@@ -1,0 +1,20 @@
+# Client project data (D8) — never commit
+projects/*
+!projects/.gitkeep
+
+# Node / build
+node_modules
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# QA output
+studio-starter/qa/output/
+studio-starter/test-results/
+
+# Claude local
+.claude/.cc-writes/
+.claude/settings.local.json
+.claude/worktrees/
+.DS_Store

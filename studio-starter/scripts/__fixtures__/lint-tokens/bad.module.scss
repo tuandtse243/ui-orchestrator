@@ -1,0 +1,38 @@
+// lint:tokens fixture. Each "BAD" marker = one expected violation on that line (scripts/scripts.test.ts).
+.ok {
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid currentColor;
+  font-size: var(--text-lg);
+  font: inherit;
+  outline: 0;
+  background-image: url(/img/red-tile.png);
+  fill: url(#fade);
+  &:hover {
+    color: inherit;
+  }
+}
+
+$brand: #f00; // BAD
+$palette: (primary: tomato, gap: 4px); // BAD
+$fs: 1.125rem;
+.vars {
+  --x-size: 18px;
+}
+
+.bad {
+  color: #ff0000; // BAD
+  background-color: rgb(10 20 30); // BAD
+  border: 1px solid tomato; // BAD
+  font-size: 18px; // BAD
+  box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.2); // BAD
+  --local-accent: #123456; // BAD
+  filter: drop-shadow(0 2px 4px #000); // BAD
+  stop-color: red; // BAD
+  flood-color: navy; // BAD
+  lighting-color: white; // BAD
+  -webkit-text-fill-color: #333; // BAD
+  -webkit-text-stroke-color: black; // BAD
+  font-size: var(--x-size); // BAD
+  font-size: $fs; // BAD
+}

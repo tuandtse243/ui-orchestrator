@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 640" width="1480" height="640" role="img" aria-label="Autopilot v2 pipeline: Brief, Research, Directions, Gate B, Content, page 1, Gate C, remaining pages, Hand-off, across four lanes: Human, Lead, Workers, Verify">
+<style>
+svg{--bg:#ffffff;--lane:#eef1f5;--fg:#18202b;--muted:#5b6675;--line:#cfd6df;--surf:#ffffff;--opus:#a8650f;--sonnet:#0c7f74;--haiku:#2369c0;--script:#5f6b7a;--human:#c9423c}
+@media (prefers-color-scheme:dark){svg{--bg:#11151b;--lane:#0b0f14;--fg:#e7ecf2;--muted:#9aa6b5;--line:#2f3945;--surf:#181e26;--opus:#e3a24a;--sonnet:#3cc2b2;--haiku:#6aa8f2;--script:#97a2b1;--human:#f07a72}}
+.bg{fill:var(--bg)} .lane{fill:var(--lane)}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;fill:var(--fg)}
+.t{font-size:13px;font-weight:600}
+.s,.ll,.tag,.lg{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.s{font-size:10.5px;fill:var(--muted)} .ll{font-size:11px;letter-spacing:.12em;fill:var(--muted)} .tag{font-size:11px} .lg{font-size:12px}
+.route{fill:none;stroke:var(--line);stroke-width:3}
+.flow{fill:none;stroke:var(--fg);stroke-opacity:.35;stroke-width:2;stroke-dasharray:2 10;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.side{fill:none;stroke:var(--human);stroke-width:1.6;stroke-dasharray:4 4}
+.loop{fill:none;stroke:var(--opus);stroke-width:1.6}
+.n rect{stroke-width:1.5}
+.opus rect{fill:color-mix(in srgb,var(--opus) 14%,var(--surf));stroke:var(--opus)}
+.sonnet rect{fill:color-mix(in srgb,var(--sonnet) 14%,var(--surf));stroke:var(--sonnet)}
+.haiku rect{fill:color-mix(in srgb,var(--haiku) 14%,var(--surf));stroke:var(--haiku)}
+.script rect{fill:var(--surf);stroke:var(--script);stroke-dasharray:4 3}
+.human rect{fill:var(--surf);stroke:var(--human)}
+.cond rect{fill:var(--surf);stroke:var(--human);stroke-dasharray:5 4}
+.gate rect{fill:color-mix(in srgb,var(--human) 16%,var(--surf));stroke:var(--human);stroke-width:2.5}
+.n rect.stk{fill:var(--surf)}
+.pulse{fill:none;stroke:var(--human);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
+.tok{fill:var(--human)} .tok2{fill:var(--sonnet)}
+.chip rect{fill:var(--surf);stroke-width:1.2}
+@media (prefers-reduced-motion:reduce){.flow,.pulse{animation:none}.tok,.tok2{display:none}}
+</style>
+<rect class="bg" width="1480" height="640" rx="14"/>
+<g class="chip"><rect x="20" y="16" width="93.2" height="26" rx="13" style="stroke:var(--opus)"/><circle cx="34" cy="29" r="4" style="fill:var(--opus)"/><text class="lg" x="44" y="33" style="fill:var(--opus)">Opus 5.5</text></g>
+<g class="chip"><rect x="123.2" y="16" width="108" height="26" rx="13" style="stroke:var(--sonnet)"/><circle cx="137.2" cy="29" r="4" style="fill:var(--sonnet)"/><text class="lg" x="147.2" y="33" style="fill:var(--sonnet)">Sonnet 5.5</text></g>
+<g class="chip"><rect x="241.2" y="16" width="100.60000000000001" height="26" rx="13" style="stroke:var(--haiku)"/><circle cx="255.2" cy="29" r="4" style="fill:var(--haiku)"/><text class="lg" x="265.2" y="33" style="fill:var(--haiku)">Haiku 5.5</text></g>
+<g class="chip"><rect x="351.8" y="16" width="145" height="26" rx="13" style="stroke:var(--script)"/><circle cx="365.8" cy="29" r="4" style="fill:var(--script)"/><text class="lg" x="375.8" y="33" style="fill:var(--script)">script (no LLM)</text></g>
+<g class="chip"><rect x="506.8" y="16" width="137.60000000000002" height="26" rx="13" style="stroke:var(--human)"/><circle cx="520.8" cy="29" r="4" style="fill:var(--human)"/><text class="lg" x="530.8" y="33" style="fill:var(--human)">human approval</text></g>
+<g transform="translate(0,60)">
+<rect class="lane" x="6" y="20" width="1468" height="100" rx="10"/><text class="ll" x="18" y="38">HUMAN</text>
+<rect class="lane" x="6" y="140" width="1468" height="100" rx="10"/><text class="ll" x="18" y="158">LEAD</text>
+<rect class="lane" x="6" y="255" width="1468" height="150" rx="10"/><text class="ll" x="18" y="273">WORKERS</text>
+<rect class="lane" x="6" y="420" width="1468" height="100" rx="10"/><text class="ll" x="18" y="438">VERIFY</text>
+<path class="route" d="M120,70 V470 H300 V190 H480 V470 H640 V70 H790 V470 H950 V300 H1100 V70 H1250 V470 H1400 V70"/><path id="route" class="flow" d="M120,70 V470 H300 V190 H480 V470 H640 V70 H790 V470 H950 V300 H1100 V70 H1250 V470 H1400 V70"/>
+<path class="side" d="M184,182 C250,182 300,140 300,92"/><text class="tag" x="196" y="170" style="fill:var(--human)">if high</text>
+<path class="loop" d="M886,368 C846,368 846,294 886,294"/><text class="tag" x="840" y="336" text-anchor="end" style="fill:var(--opus)">≤3</text>
+<path class="loop" d="M1186,368 C1146,368 1146,294 1186,294"/><text class="tag" x="1140" y="336" text-anchor="end" style="fill:var(--opus)">≤3</text>
+<g class="n human">
+<rect x="56" y="47" width="128" height="46" rx="8"/>
+<text class="t" x="120" y="67" text-anchor="middle">JD / input</text><text class="s" x="120" y="83" text-anchor="middle">you send</text></g>
+<g class="n cond">
+<rect x="236" y="47" width="128" height="46" rx="8"/>
+<text class="t" x="300" y="67" text-anchor="middle">Stop and ask</text><text class="s" x="300" y="83" text-anchor="middle">high-risk brief</text></g>
+<g class="n gate">
+<rect x="576" y="47" width="128" height="46" rx="8"/>
+<rect class="pulse" x="576" y="47" width="128" height="46" rx="8"/>
+<text class="t" x="640" y="67" text-anchor="middle">GATE B</text><text class="s" x="640" y="83" text-anchor="middle">brief + 3 directions</text></g>
+<g class="n gate">
+<rect x="1036" y="47" width="128" height="46" rx="8"/>
+<rect class="pulse" x="1036" y="47" width="128" height="46" rx="8"/>
+<text class="t" x="1100" y="67" text-anchor="middle">GATE C</text><text class="s" x="1100" y="83" text-anchor="middle">only if ≥ 2 pages</text></g>
+<g class="n human">
+<rect x="1336" y="47" width="128" height="46" rx="8"/>
+<text class="t" x="1400" y="67" text-anchor="middle">Receive hand-off</text><text class="s" x="1400" y="83" text-anchor="middle">site + report</text></g>
+<g class="n opus">
+<rect x="56" y="167" width="128" height="46" rx="8"/>
+<text class="t" x="120" y="187" text-anchor="middle">Brief</text><text class="s" x="120" y="203" text-anchor="middle">Opus</text></g>
+<g class="n opus">
+<rect x="236" y="167" width="128" height="46" rx="8"/>
+<text class="t" x="300" y="187" text-anchor="middle">Synthesis</text><text class="s" x="300" y="203" text-anchor="middle">Opus</text></g>
+<g class="n opus">
+<rect x="416" y="167" width="128" height="46" rx="8"/>
+<text class="t" x="480" y="187" text-anchor="middle">Direction plan</text><text class="s" x="480" y="203" text-anchor="middle">Opus · 3 specs</text></g>
+<g class="n opus">
+<rect x="576" y="167" width="128" height="46" rx="8"/>
+<text class="t" x="640" y="187" text-anchor="middle">Package Gate B</text><text class="s" x="640" y="203" text-anchor="middle">lead · Opus</text></g>
+<g class="n opus">
+<rect x="1036" y="167" width="128" height="46" rx="8"/>
+<text class="t" x="1100" y="187" text-anchor="middle">Package Gate C</text><text class="s" x="1100" y="203" text-anchor="middle">lead · Opus</text></g>
+<g class="n sonnet">
+<rect x="1336" y="167" width="128" height="46" rx="8"/>
+<text class="t" x="1400" y="187" text-anchor="middle">Hand-off</text><text class="s" x="1400" y="203" text-anchor="middle">README · Opus</text></g>
+<g class="n sonnet">
+<rect x="56" y="277" width="128" height="46" rx="8"/>
+<text class="t" x="120" y="297" text-anchor="middle">brief-reviewer</text><text class="s" x="120" y="313" text-anchor="middle">Sonnet</text></g>
+<g class="n sonnet">
+<rect class="stk" x="244" y="269" width="128" height="46" rx="8" style="stroke:var(--sonnet)"/>
+<rect class="stk" x="240" y="273" width="128" height="46" rx="8" style="stroke:var(--sonnet)"/>
+<rect x="236" y="277" width="128" height="46" rx="8"/>
+<text class="t" x="300" y="297" text-anchor="middle">researcher × N</text><text class="s" x="300" y="313" text-anchor="middle">Sonnet</text></g>
+<g class="n sonnet">
+<rect class="stk" x="424" y="269" width="128" height="46" rx="8" style="stroke:var(--sonnet)"/>
+<rect class="stk" x="420" y="273" width="128" height="46" rx="8" style="stroke:var(--sonnet)"/>
+<rect x="416" y="277" width="128" height="46" rx="8"/>
+<text class="t" x="480" y="297" text-anchor="middle">builder A·B·C</text><text class="s" x="480" y="313" text-anchor="middle">Sonnet × 3</text></g>
+<g class="n sonnet">
+<rect x="416" y="342" width="128" height="40" rx="8"/>
+<text class="t" x="480" y="360" text-anchor="middle">content-writer</text><text class="s" x="480" y="374" text-anchor="middle">Sonnet</text></g>
+<g class="n sonnet">
+<rect x="726" y="277" width="128" height="46" rx="8"/>
+<text class="t" x="790" y="297" text-anchor="middle">content voice</text><text class="s" x="790" y="313" text-anchor="middle">Sonnet</text></g>
+<g class="n haiku">
+<rect x="726" y="342" width="128" height="40" rx="8"/>
+<text class="t" x="790" y="360" text-anchor="middle">content-auditor</text><text class="s" x="790" y="374" text-anchor="middle">Haiku</text></g>
+<g class="n sonnet">
+<rect x="886" y="277" width="128" height="46" rx="8"/>
+<text class="t" x="950" y="297" text-anchor="middle">shared + page 1</text><text class="s" x="950" y="313" text-anchor="middle">lead or 1 builder</text></g>
+<g class="n opus">
+<rect x="886" y="342" width="128" height="40" rx="8"/>
+<text class="t" x="950" y="360" text-anchor="middle">design-critic</text><text class="s" x="950" y="374" text-anchor="middle">Opus</text></g>
+<g class="n sonnet">
+<rect class="stk" x="1194" y="269" width="128" height="46" rx="8" style="stroke:var(--sonnet)"/>
+<rect class="stk" x="1190" y="273" width="128" height="46" rx="8" style="stroke:var(--sonnet)"/>
+<rect x="1186" y="277" width="128" height="46" rx="8"/>
+<text class="t" x="1250" y="297" text-anchor="middle">pages 2..n</text><text class="s" x="1250" y="313" text-anchor="middle">Sonnet × n</text></g>
+<g class="n opus">
+<rect class="stk" x="1194" y="334" width="128" height="40" rx="8" style="stroke:var(--opus)"/>
+<rect class="stk" x="1190" y="338" width="128" height="40" rx="8" style="stroke:var(--opus)"/>
+<rect x="1186" y="342" width="128" height="40" rx="8"/>
+<text class="t" x="1250" y="360" text-anchor="middle">critic per page</text><text class="s" x="1250" y="374" text-anchor="middle">Opus × n</text></g>
+<g class="n script">
+<rect x="56" y="447" width="128" height="46" rx="8"/>
+<text class="t" x="120" y="467" text-anchor="middle">verify:brief</text><text class="s" x="120" y="483" text-anchor="middle">script</text></g>
+<g class="n script">
+<rect x="236" y="447" width="128" height="46" rx="8"/>
+<text class="t" x="300" y="467" text-anchor="middle">verify:research</text><text class="s" x="300" y="483" text-anchor="middle">script</text></g>
+<g class="n script">
+<rect x="416" y="447" width="128" height="46" rx="8"/>
+<text class="t" x="480" y="467" text-anchor="middle">verify:directions</text><text class="s" x="480" y="483" text-anchor="middle">+ distinctness</text></g>
+<g class="n script">
+<rect x="726" y="447" width="128" height="46" rx="8"/>
+<text class="t" x="790" y="467" text-anchor="middle">verify:content</text><text class="s" x="790" y="483" text-anchor="middle">script</text></g>
+<g class="n script">
+<rect x="886" y="447" width="128" height="46" rx="8"/>
+<text class="t" x="950" y="467" text-anchor="middle">gates · tester</text><text class="s" x="950" y="483" text-anchor="middle">script + Haiku</text></g>
+<g class="n script">
+<rect x="1186" y="447" width="128" height="46" rx="8"/>
+<text class="t" x="1250" y="467" text-anchor="middle">gates · all pages</text><text class="s" x="1250" y="483" text-anchor="middle">per page</text></g>
+<g class="n script">
+<rect x="1336" y="447" width="128" height="46" rx="8"/>
+<text class="t" x="1400" y="467" text-anchor="middle">verify:handoff</text><text class="s" x="1400" y="483" text-anchor="middle">script</text></g>
+<circle class="tok" r="7"><animateMotion dur="18s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+<circle class="tok2" r="7"><animateMotion dur="18s" begin="-9s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+</g>
+<text class="s" x="20" y="622" style="font-size:12px">Orange arc: each page loops build → test → critic, at most 3 rounds. Red dashed line from Brief: taken only when brief-reviewer rates an assumption high.</text>
+</svg>

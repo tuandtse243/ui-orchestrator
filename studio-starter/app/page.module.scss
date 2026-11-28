@@ -1,0 +1,123 @@
+@use '../styles/mixins' as *;
+
+.main {
+  padding-bottom: var(--space-9);
+}
+
+.section {
+  @include container;
+  padding-block: var(--space-7);
+
+  > h2 {
+    @include type('2xl');
+    margin-bottom: var(--space-2);
+  }
+
+  > p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-5);
+    max-width: 60ch;
+  }
+}
+
+.hero {
+  @include container;
+  padding-block: var(--space-9) var(--space-7);
+  display: grid;
+  gap: var(--space-5);
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  h1 {
+    @include type('4xl');
+    max-width: 16ch;
+  }
+
+  .lede {
+    @include type(lg);
+    color: var(--color-text-muted);
+    max-width: 52ch;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.scale {
+  display: grid;
+  gap: var(--space-3);
+
+  li {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    align-items: baseline;
+    gap: var(--space-4);
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+
+  li {
+    @include surface;
+    overflow: hidden;
+    font-size: var(--text-xs);
+  }
+
+  span {
+    display: block;
+    height: 3.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  code {
+    display: block;
+    padding: var(--space-2);
+    font-family: var(--font-mono);
+  }
+}
+
+.shapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+
+  li {
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 4rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+}
