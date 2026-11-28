@@ -55,8 +55,8 @@ Một entry `qa/verify.ts <step> --project <path>` với các step `brief | rese
 - Brief: đủ 12 mục (heading), mỗi dòng bảng yêu cầu có cột nguồn, trang P0/P1 có primary action hoặc câu hỏi; `brief-review.md` tồn tại và mọi giả định có mức rủi ro.
 - Research: ≤ 12 card, ≥ 3 card `out-of-industry`, mỗi card có ảnh tồn tại và URL.
 - Directions: đủ `a/b/c/index.html`, `tokens:check` pass cho từng bộ token, ảnh 1440/375 tồn tại; CTA màn đầu và overflow dùng lại logic `layout`/`overflow` của `gates.ts` (tách thành module dùng chung trong `qa/lib/`).
-- Content: mọi section của trang trong scope có copy, không còn `{{`, mọi `[SAMPLE]` có trong bảng giá trị mẫu.
-- Handoff: `gates.json` cuối của mọi trang pass; số phần tử `data-sample` trên site bằng số dòng bảng mẫu trong báo cáo.
+- Content: mọi section của trang trong scope có copy, không còn `{{`; mọi `[SAMPLE]` có dạng `"giá trị" [SAMPLE S1]` (giá trị trong dấu nháy, kèm id), id có trong bảng giá trị mẫu (cột `ID`, `S1..Sn`) với đúng giá trị đó, và mọi dòng bảng được dùng ít nhất một lần.
+- Handoff: `gates.json` cuối của mọi trang pass và đủ 7 gate (trang = pathname của `meta.targets` bỏ query; thư mục `qa/iter-NN` đánh số toàn cục nên lấy bản mới nhất theo từng trang). `gates.ts` ghi vào `meta.samples` (chỉ meta, không ảnh hưởng gate nào) tập `data-sample` khác nhau thấy trên DOM của từng URL sau reveal; handoff lấy hợp của các id đó trên mọi trang và yêu cầu bằng đúng tập id `S1..Sn` trong bảng mẫu của báo cáo bàn giao (thiếu/thừa id đều fail; gates.json không có `meta.samples` thì fail "rerun gates"). So tập id khác nhau, không đếm phần tử, vì cùng một giá trị mẫu có thể xuất hiện nhiều lần và trạng thái khác nhau chỉ hiện ở `?state=`.
 - *Thay thế:* để LLM tự kiểm. Bị loại vì việc đếm và đối chiếu là việc máy làm chính xác và rẻ hơn.
 
 ### D5. Vòng kiểm tra chung của lead
@@ -76,7 +76,7 @@ Template mới `design-knowledge/templates/gate-b.md` với 6 phần theo spec. 
 - *Thay thế:* mỗi page-builder dùng git worktree riêng rồi merge. Bị loại vì chi phí merge và cài `node_modules` cho mỗi worktree; chia thư mục là đủ khi shared layer đã khoá.
 
 ### D9. Content mẫu
-`content-writer` đánh dấu giá trị mẫu là `[SAMPLE]` trong `content.md`; `page-builder` render chúng với `data-sample` và nhãn hiển thị nhỏ ("Mẫu"/"Sample" theo ngôn ngữ site) bằng một component dùng chung `SampleBadge` trong starter. Danh sách chủ đề cấm sinh mẫu (chính sách, y tế, pháp lý, quyền riêng tư, đổi trả, bảo hành, tuân thủ) giữ ở `design-content` và `content-auditor` kiểm.
+`content-writer` đánh dấu giá trị mẫu trong `content.md` là `"giá trị" [SAMPLE S1]` và liệt kê trong bảng giá trị mẫu có cột `ID` (`S1..Sn`); `page-builder` render chúng bằng component dùng chung `SampleBadge` trong starter, gắn `data-sample="S1"` (id của dòng bảng) và nhãn hiển thị nhỏ ("Mẫu"/"Sample" theo ngôn ngữ site). Báo cáo bàn giao mở đầu bằng cùng bảng đó, `verify -- handoff` đối chiếu tập id trên site với tập id trong bảng. Danh sách chủ đề cấm sinh mẫu (chính sách, y tế, pháp lý, quyền riêng tư, đổi trả, bảo hành, tuân thủ) giữ ở `design-content` và `content-auditor` kiểm.
 
 ### D10. Benchmark sau khi đổi model
 Chạy lại 3 brief (landing, ecommerce, dashboard) hết quy trình với model mới, so mù với bản ghi Opus trong `benchmark/runs/`. Bản ghi thêm token ước tính theo model.

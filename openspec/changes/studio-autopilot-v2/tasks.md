@@ -13,16 +13,16 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 2. Script verify từng bước
 
-- [ ] 2.1 Tách logic CTA màn đầu và overflow trong `qa/gates.ts` ra `qa/lib/` để dùng lại; verify `npm run gates` cho kết quả giống trước trên một project benchmark
-- [ ] 2.2 Viết `qa/verify.ts` với step `brief` và `research` (xuất JSON `{step, pass, failures}`), thêm npm `verify`; verify bằng test trong `qa/tests/` với fixture pass và fixture fail cho mỗi rule
-- [ ] 2.3 Thêm step `directions` và `content` (gồm kiểm `[SAMPLE]` có trong bảng giá trị mẫu, không còn `{{`); verify bằng test fixture pass/fail
-- [ ] 2.4 Thêm step `handoff` (gates cuối của mọi trang pass; số `data-sample` bằng số dòng bảng mẫu); verify bằng test fixture pass/fail
-- [ ] 2.5 Ghi lệnh `npm run verify -- <step> --project <path>` vào `studio-starter/README.md`; verify lệnh trong README chạy được như viết
+- [x] 2.1 Tách logic CTA màn đầu và overflow trong `qa/gates.ts` ra `qa/lib/` để dùng lại; verify `npm run gates` cho kết quả giống trước trên một project benchmark
+- [x] 2.2 Viết `qa/verify.ts` với step `brief` và `research` (xuất JSON `{step, pass, failures}`), thêm npm `verify`; verify bằng test trong `qa/tests/` với fixture pass và fixture fail cho mỗi rule
+- [x] 2.3 Thêm step `directions` và `content` (gồm kiểm `[SAMPLE]` có trong bảng giá trị mẫu, không còn `{{`); verify bằng test fixture pass/fail
+- [x] 2.4 Thêm step `handoff` (gates cuối của mọi trang pass; số `data-sample` bằng số dòng bảng mẫu); verify bằng test fixture pass/fail
+- [x] 2.5 Ghi lệnh `npm run verify -- <step> --project <path>` vào `studio-starter/README.md`; verify lệnh trong README chạy được như viết
 
 ## 3. Content mẫu trong starter
 
 - [ ] 3.1 Thêm component `SampleBadge` (render `data-sample`, nhãn theo ngôn ngữ site, đạt contrast AA, không phá layout ở 375) vào `studio-starter/components/shared/SampleBadge.tsx`; verify bằng `npm run gates` trên trang demo có badge
-- [ ] 3.2 Sửa `design-content` SKILL: thay mục "No invented evidence" bằng quy tắc mẫu có nhãn, giữ danh sách chủ đề luôn là placeholder, thêm chế độ draft/voice (draft ghi `content.draft.md`, voice ghi `content.md`; `verify -- content` kiểm `content.md`) và bảng "Sample values to replace"; verify bằng đối chiếu với spec delta `design-content` (mỗi requirement có đoạn tương ứng)
+- [ ] 3.2 Sửa `design-content` SKILL: thay mục "No invented evidence" bằng quy tắc mẫu có nhãn, giữ danh sách chủ đề luôn là placeholder, thêm chế độ draft/voice (draft ghi `content.draft.md`, voice ghi `content.md`; `verify -- content` kiểm `content.md`) và bảng "Sample values to replace"; verify bằng đối chiếu với spec delta `design-content` (mỗi requirement có đoạn tương ứng) (dùng định dạng mẫu có ID: `"value" [SAMPLE S1]`, bảng có cột `ID`, như D9)
 
 ## 4. Brief tự review và Gate A có điều kiện
 
@@ -42,7 +42,7 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 7. Build và critique song song
 
-- [ ] 7.1 Sửa `design-build` SKILL: shared layer + trang 1 trước, ghi danh sách file locked vào ledger; các trang còn lại gọi `page-builder` song song với danh sách thư mục được ghi; lead kiểm `git diff --name-only` trong `site/` so với danh sách cho phép; báo cáo bàn giao mở đầu bằng bảng giá trị mẫu và chạy `verify -- handoff`; verify đối chiếu spec delta `design-build`
+- [ ] 7.1 Sửa `design-build` SKILL: shared layer + trang 1 trước, ghi danh sách file locked vào ledger; các trang còn lại gọi `page-builder` song song với danh sách thư mục được ghi; lead kiểm `git diff --name-only` trong `site/` so với danh sách cho phép; báo cáo bàn giao mở đầu bằng bảng giá trị mẫu và chạy `verify -- handoff`; verify đối chiếu spec delta `design-build` (bảng mẫu bàn giao có cột `ID`; `SampleBadge id="Sx"` render `data-sample="Sx"`, như D4/D9)
 - [ ] 7.2 Sửa `design-critique` SKILL: một `next build` + một server cho mọi trang, ảnh và gate lưu theo `qa/iter-NN/<page>/`, `tester` tóm tắt `gates.json` thành `fixes.md` trước khi giao sửa, gọi các `design-critic` song song mỗi trang một agent, giới hạn 3 vòng riêng từng trang; verify đối chiếu spec delta `design-critique`
 
 ## 8. Tài liệu

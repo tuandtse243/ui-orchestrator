@@ -20,7 +20,9 @@
     "lint:tokens": "node --import tsx scripts/lint-tokens.ts",
     "check:composition": "node --import tsx qa/composition.ts",
     "check:agents": "node --import tsx scripts/check-agents.ts",
+    "verify": "node --import tsx qa/verify.ts",
     "test:scripts": "node --import tsx --test scripts/scripts.test.ts",
+    "test:verify": "node --import tsx --test qa/tests/verify.node-test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

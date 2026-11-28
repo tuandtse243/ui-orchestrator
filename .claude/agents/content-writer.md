@@ -23,8 +23,8 @@ For every section of every page in scope: headline, description, CTA, form micro
 ## Sample values
 
 Sample values are always allowed, domain-matched, including testimonials and statistics, so the page looks real. Rules:
-- Mark each one **inline** with `[SAMPLE]`, for example `"Cut onboarding from 2 weeks to 3 days" [SAMPLE]`.
-- List each one in a table at the top of the file, **Sample values to replace**: `| # | Location (page · section) | Value | Kind (testimonial/stat/logo/name/price/other) | Real source needed |`.
+- Give each sample value an id `S1`, `S2`, … and mark it **inline** with the value in double quotes immediately followed by `[SAMPLE S<n>]`, for example `"Cut onboarding from 2 weeks to 3 days" [SAMPLE S1]`. An unquoted value, a marker without an id, or an id that is not in the table fails `verify -- content`.
+- List each one in a table at the top of the file, **Sample values to replace**: `| ID | Location (page · section) | Value | Kind (testimonial/stat/logo/name/price/other) | Real source needed |`, where ID is `S<n>` (unique) and Value is exactly the quoted text of the inline marker (case, whitespace and quote marks are ignored when compared). Every row must be used by at least one inline marker; the same id may be reused where the same value appears twice.
 - Anything traceable to `input/` is not a sample and is not marked.
 - **Never generate** policy, medical, legal, privacy, returns, warranty or compliance text (including health claims such as "safe for sensitive skin", terms, data-use statements). Write a placeholder instead, in the form `[Policy text needed from client: <topic>]`, in the site language. Placeholders are not `[SAMPLE]` and are not rows in the sample table. Never use `{{ }}` syntax.
 - Real client facts that are missing (price, shipping, variants) are also placeholders, in the form `[Needed from client: <fact>]`, not samples.

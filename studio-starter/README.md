@@ -133,6 +133,37 @@ Config (`qa/gates.config.json`): `baseUrl`, `routes`, `a11yViewports`, `overflow
 `lighthouse.{runs,budget,formFactor,routes}`. Mark the main CTA of each page with `data-primary-cta` and full-bleed
 media/backgrounds with `data-bleed`.
 
+## Verify (per-step checks of a /design project)
+
+```bash
+# from studio-starter/
+cd studio-starter && npm run verify -- brief --project ../projects/<slug>
+# from the repo root
+npm --prefix studio-starter run verify -- brief --project projects/<slug>
+npm run verify -- directions --project /abs/projects/<slug> --no-browser --allow-partial
+npm run test:verify                                             # node:test: a pass and a fail case per rule
+```
+
+`--project` and `--out` are resolved against the directory you ran npm from (`INIT_CWD`), so a relative path means the
+same thing with `--prefix` as with `cd`. `<step>` is one of `brief | research | directions | content | handoff`. The JSON
+result goes to stdout (and to `--out`) as
+`{ "step", "pass", "failures": [{ "rule", "file", "detail" }], "skipped?": [...] }`; one `FAIL`/`PASS` line per failure
+is printed to stderr. Exit code `0` = pass, `1` = at least one failure, `2` = usage error (missing/unknown step,
+missing `--project`, project directory not found) or a crash.
+
+| Step | Rules (`rule` id) |
+|---|---|
+| `brief` | `brief-exists`; `sections`: the 12 sections of `brief.md` (a `## N.` heading or the section title; one heading satisfies one section only). **Section 7 (Current state) is required only when `input/current-site/` exists**; `requirements-source`: every table in section 4 has a Source column and every row a non-blank Source cell; `page-primary-action`: every P0/P1 row of the sitemap table has a primary action, or `?` plus a client question (a `Q#` in the cell, or a question row naming the page; a page name with no words, such as `/`, needs the explicit `Q#`); `brief-review-exists`; `assumption-risk`: every assumption row in `brief-review.md` has Risk `low`, `med` or `high` |
+| `research` | `card-count`: 1–12 `research/cards/C*.md`; `out-of-industry`: ≥ 3 cards with `outside_industry: true` (or an `out-of-industry` tag); `card-url`: an `http(s)` `url`; `card-image`: `screenshots` lists at least one file that exists under the project |
+| `directions` | `direction-html`: `directions/{a,b,c}/index.html`; `tokens-check`: each `<style id="tokens">` passes the `tokens:check` rules; `screenshots`: `directions/shots/<x>-index.html/{1440,375}/full.png`; **browser rules** (Chromium, `file://`): `cta-first-screen` — `[data-primary-cta]` fully inside the first screen at 1440 and 375, and `overflow` — no horizontal overflow at 375/768/1440; both reuse `qa/lib/layout.ts`, the code of the `layout`/`overflow` gates |
+| `content` | verifies `content.md` (never `content.draft.md`): `content-exists`; `page-covered`: every page with *In build scope = yes/có* in `brief.md` has a `##` section naming it (by its backticked route, else by its name); `page-sections` / `section-copy`: every page has `###` sections and each has copy; `no-template-braces`: no `{{`; `sample-table`: sample values are written `"value" [SAMPLE S1]` (quoted, with an id), the *Sample values to replace* table has an `ID` column (`S1…`) and the value of each row equals the quoted value of its markers, and every row is used |
+| `handoff` | `site-readme`; `sample-table`: `site/README.md` opens (first `##`) with the *Sample values to replace* table, with an `ID` column; `gates-final`: the latest gates.json of every page passes and is complete (flat `qa/iter-NN/gates.json` are numbered globally, so a page is a distinct pathname of `meta.targets` and its latest file is judged; or `qa/iter-NN/<page>/gates.json`); `sample-ids`: `gates.ts` records the distinct `data-sample="<id>"` values found in each target's DOM in `meta.samples`, and the union over the final gates.json files must equal the set of ids in the table (missing and extra ids both fail; a gates.json without `meta.samples` must be re-run); `qa-report`: `site/qa-report/gates.json` passes |
+
+Flags: `--out` also writes the JSON to a file. `--no-browser` (directions) skips the browser rules; they are listed
+under `skipped` and `pass` is `false` unless `--allow-partial` is given, the same rule as `gates`.
+`STUDIO_QA_CHANNEL=chrome` makes `verify` and `gates` launch the installed Chrome instead of Playwright's bundled
+Chromium. The browser rules are covered by `qa/tests/verify-directions.spec.ts` (Playwright, see Tests).
+
 ## Tests
 
 ```bash
