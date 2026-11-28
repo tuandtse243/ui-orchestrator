@@ -26,8 +26,8 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 4. Brief tự review và Gate A có điều kiện
 
-- [ ] 4.1 Sửa `design-brief` SKILL: sau khi viết brief, lead gọi `brief-reviewer`, chạy `verify -- brief`, áp vòng sửa tối đa 2 lần; bỏ việc viết `gate-a.md` trừ khi có giả định `high`; verify bằng đọc lại SKILL đối chiếu spec delta `design-brief`
-- [ ] 4.2 Sửa template ledger: thêm trạng thái `auto-approved` (Gate A) và `skipped` (Gate C), cột số lần sửa theo bước, bảng giá trị mẫu, token theo model trong Benchmark metrics; verify template vẫn đủ các mục mà `design.md` tham chiếu (grep tên mục)
+- [x] 4.1 Sửa `design-brief` SKILL: sau khi viết brief, lead gọi `brief-reviewer`, chạy `verify -- brief`, áp vòng sửa tối đa 2 lần; bỏ việc viết `gate-a.md` trừ khi có giả định `high`; verify bằng đọc lại SKILL đối chiếu spec delta `design-brief`
+- [x] 4.2 Sửa template ledger: thêm trạng thái `auto-approved` (Gate A) và `skipped` (Gate C), cột số lần sửa theo bước, bảng giá trị mẫu, token theo model trong Benchmark metrics; verify template vẫn đủ các mục mà `design.md` tham chiếu (grep tên mục)
 
 ## 5. Directions song song và gói Gate B
 

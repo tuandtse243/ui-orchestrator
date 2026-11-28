@@ -18,7 +18,7 @@ MUST NOT read anything else: not `ledger.md`, not research, not `design-knowledg
 
 ## What to do
 
-1. **Assumptions.** Find every statement in `brief.md` that is not directly supported by `input/` (audience, product type, goals, scope, language, tone, page list, constraints, "obvious" facts). One row each. Give each a risk level:
+1. **Assumptions.** Find every statement in `brief.md` that is not directly supported by `input/` (audience, product type, goals, scope, language, tone, page list, constraints, "obvious" facts). One row each. Reuse the brief's own assumption ID (A# from its Assumptions section) when the assumption is already listed there; assumptions you find that the brief does not list get new IDs continuing after the brief's highest A#. Give each a risk level:
    - `high`: it affects **scope or product type** (for example it is unclear whether the client wants a landing page or a dashboard, which pages exist, whether there is e-commerce/checkout, which language the site uses).
    - `med`: it affects structure, priorities or content depth but a wrong guess is cheap to fix.
    - `low`: wording, emphasis, cosmetic preference.

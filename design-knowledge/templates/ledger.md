@@ -1,7 +1,8 @@
 # Ledger · {{slug}}
 
-> The project's source of truth (design-workflow spec "Ledger là nguồn sự thật" (ledger is the source of truth)). A new session restores state only from this file and the files in `projects/{{slug}}/`. Only `/design` and the `design-*` skills write here; every write updates `Last updated`.
-> Gate status: `not started` · `pending` · `approved` · `needs rework`. Step status: `not started` · `in progress` · `done` · `needs rework` (Critique may be `pending` on the user after 3 rounds).
+> The project's source of truth (design-workflow spec "Ledger là nguồn sự thật" (ledger is the source of truth)). A new session restores state only from this file and the files in `projects/{{slug}}/`. Only `/design` and the `design-*` skills write here (the lead; subagents never write here); every write updates `Last updated`.
+> Gate status: `not started` · `pending` · `approved` · `needs rework`, plus `auto-approved` (Gate A only: brief-reviewer found no `high` assumption, `verify -- brief` passed, no blocking defect) and `skipped` (Gate C only: build scope is 1 page; the hand-off review is that page's approval). Old ledgers with Gate A `approved` are read as `auto-approved`: the brief counts as confirmed, no re-approval. Older ledgers missing columns or sections from this template: add them on the next write.
+> Step status: `not started` · `in progress` · `done` · `needs rework` · `waiting for user` (a fix loop stopped after 2 rounds, or Critique is `pending` on the user after 3 rounds).
 
 - Created: {{YYYY-MM-DD HH:MM}}
 - Last updated: {{YYYY-MM-DD HH:MM}}
@@ -13,19 +14,21 @@
 
 `{{Brief | Gate A | Research | Directions | Gate B | Content | Build | Critique | Gate C | Hand-off}}`
 
-| # | Step | Status | Output | Notes |
-|---|---|---|---|---|
-| 1 | Brief | not started | `brief.md`, `gate-a.md` | |
-| 2 | Gate A | not started | | |
-| 3 | Research | not started | `research/cards/`, `research/synthesis.md`, `research/source-log.md` | cards: {{n}}/12 · out-of-industry: {{k}} (≥3) |
-| 4 | Directions | not started | `directions/{a,b,c}/`, `directions/compare.html`, `gate-b.md` | |
-| 5 | Gate B | not started | | |
-| 6 | Content | not started | `content.md` | |
-| 7 | Build | not started | `site/` | first page (for Gate C) |
-| 8 | Critique | not started | `qa/iter-NN/`, `qa/report.md` | see the "Critique per page" table |
-| 9 | Gate C | not started | `gate-c.md` | |
-| 10 | Remaining pages (Build + Critique) | not started | `site/` | see the "Pages in build scope" table |
-| 11 | Hand-off | not started | `site/README.md`, `site/qa-report/gates.json` | |
+Fix attempts = fix rounds spent on the step's verify/review failures, 0–2 (at most 2, then the step is `waiting for user`). Only the lead writes this table.
+
+| # | Step | Status | Output | Verify result | Reviewer result | Fix attempts (0–2) | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | Brief | not started | `brief.md`, `brief-review.md` (`gate-a.md` only if Gate A is `pending`) | |  | 0 | |
+| 2 | Gate A | not started | | |  | 0 | |
+| 3 | Research | not started | `research/cards/`, `research/synthesis.md`, `research/source-log.md` | |  | 0 | cards: {{n}}/12 · out-of-industry: {{k}} (≥3) |
+| 4 | Directions | not started | `directions/{a,b,c}/`, `directions/compare.html`, `gate-b.md` | |  | 0 | |
+| 5 | Gate B | not started | | |  | 0 | |
+| 6 | Content | not started | `content.md` | |  | 0 | |
+| 7 | Build | not started | `site/` | |  | 0 | first page (for Gate C) |
+| 8 | Critique | not started | `qa/iter-NN/`, `qa/report.md` | |  | 0 | see the "Critique per page" table |
+| 9 | Gate C | not started | `gate-c.md` | |  | 0 | |
+| 10 | Remaining pages (Build + Critique) | not started | `site/` | |  | 0 | see the "Pages in build scope" table |
+| 11 | Hand-off | not started | `site/README.md`, `site/qa-report/gates.json` | |  | 0 | |
 
 ## Classification
 
@@ -43,13 +46,13 @@
 
 ## Gate status
 
-| Gate | Status | Presented at | Decided at | Client-facing file |
-|---|---|---|---|---|
-| Gate A (brief) | not started | | | `gate-a.md` |
-| Gate B (direction) | not started | | | `gate-b.md`, `directions/compare.html` |
-| Gate C (first full page) | not started | | | `gate-c.md` |
+| Gate | Status | Presented at | Decided at | Client-facing file | Review file |
+|---|---|---|---|---|---|
+| Gate A (brief) | not started | | | `gate-a.md` (only when `pending`) | `brief-review.md` path: {{projects/<slug>/brief-review.md}} |
+| Gate B (direction) | not started | | | `gate-b.md`, `directions/compare.html` | |
+| Gate C (first full page) | not started | | | `gate-c.md` (`skipped` when build scope is 1 page) | |
 
-Move a gate to `approved` only when the user explicitly approves (and for Gate B: explicitly says which direction to choose or what to mix). Silence or an unrelated reply → keep `pending`.
+Move a gate to `approved` only when the user explicitly approves (and for Gate B: explicitly says which direction to choose or what to mix). Silence or an unrelated reply → keep `pending`. Gate A `auto-approved` and Gate C `skipped` are set by the lead from the rules above, not by user wording.
 
 ## Approved direction
 
@@ -73,6 +76,23 @@ The `qa/iter-NN/` folders are numbered **globally** (continuing across pages, ne
 | Page (route) | Rounds (max 3, unless the user allows more) | First iter | Last iter | Result | User granted extra rounds? |
 |---|---|---|---|---|---|
 | {{/}} | 0 | | | | no |
+
+## Sample values
+
+Labelled sample values (`[SAMPLE S#]`) used in `content.md`; mirrors the "Sample values to replace" table of `content.md` (`ID | Location (page · section) | Value | Kind | Real source needed`) plus a Status. Lead copies each row here and tracks its status; replace with real values before launch.
+
+| ID | Location (page · section) | Value | Kind | Real source needed | Status |
+|---|---|---|---|---|---|
+| | | | | | open |
+
+## Locked shared files
+
+Shared files that page-builders must not edit during a parallel Build (tokens, `app/layout.tsx`, the shared layer). Only the lead changes them; list the paths written/locked at scaffold.
+
+- `site/styles/tokens/tokens.css` (and the rest of `site/styles/tokens/**`)
+- `site/app/layout.tsx`
+- `site/components/shared/**`
+- {{any other path locked for this project}}
 
 ## Decision log
 
@@ -138,6 +158,8 @@ Fill in at the Hand-off step (`/design` section 5b); record this project's P num
 | Number of critique rounds | 0 |
 | Final gate result (`qa/iter-NN/gates.json`) | |
 | Estimated tokens / cost up to Gate B | |
+| Tokens up to Gate B per model (opus / sonnet / haiku) | {{— / — / —}} |
 | Gate C presented at | |
 | Estimated tokens / cost up to Gate C | |
+| Tokens up to Gate C per model (opus / sonnet / haiku) | {{— / — / —}} |
 | Number of presentations per gate (A / B / C) | 0 / 0 / 0 |
