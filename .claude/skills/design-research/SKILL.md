@@ -1,9 +1,9 @@
 ---
 name: design-research
-description: The Research step of /design — plans multiple angles, runs design-researcher subagents in parallel (one angle per agent), filters down to ≤12 reference cards (≥3 out-of-industry), writes research/synthesis.md pointing to cards, and the source log. Use after Gate A is approved.
+description: The Research step of /design — plans multiple angles, runs design-researcher subagents in parallel (one angle per agent), filters down to ≤12 reference cards (≥3 out-of-industry), writes research/synthesis.md pointing to cards, and the source log. Use after Gate A is approved or auto-approved.
 ---
 
-Input: slug. Precondition: Gate A `approved` in `projects/<slug>/ledger.md`. Do not read other projects.
+Input: slug. Precondition: Gate A `approved` or `auto-approved` in `projects/<slug>/ledger.md`. Do not read other projects.
 
 Read: `ledger.md` (classification, profile, track pack, **tier-2 flag**; if the ledger records the pack as "none" but `design-knowledge/tracks/<track>.md` for the profile now exists with a matching `applies_when` → load it and record it in the ledger per `/design` section 3 step 1b), `brief.md`. If the ledger has a track pack: read `design-knowledge/tracks/<track>.md` (the Trusted patterns, Clichés sections) — only the pack recorded in the ledger.
 
@@ -47,6 +47,10 @@ A table: source/URL, angle, tier + access method, result (`card Cnn` | `rejected
 
 Per `design-knowledge/templates/synthesis.md`. Every pattern, cliché, opportunity MUST point back to cards (`[C02, C05]`); a point without a card → drop it. Clichés record frequency (for example 5/8 same-industry cards) and the related anti-pattern code in `design-knowledge/anti-patterns.md` if any. The "Suggestions for Directions" section must give enough material for 3 directions that differ on ≥2 axes.
 
+## 5b. Verify
+
+Run `npm --prefix studio-starter run verify -- research --project projects/<slug>`. On failure apply the Step contract in `.claude/commands/design.md` (fix at most 2 rounds, then stop with the step `waiting for user`; never relax a check).
+
 ## 6. Reference images are not assets
 
 Images in `research/shots/` are for analysis only. MUST NOT copy, embed or link to them from `directions/` or `site/`. Put this reminder at the top of `synthesis.md` (the template already has it).
@@ -54,5 +58,5 @@ Images in `research/shots/` are for analysis only. MUST NOT copy, embed or link 
 ## 7. Finish
 
 - Self-check: `ls research/cards/C*.md | wc -l` ≤ 12; count of `outside_industry: true` ≥ 3; each card has `observed/inferred/borrow/do_not_copy/not_for`; each synthesis row has `[C..]`.
-- Ledger: Research done (record the number of cards, number out-of-industry, main limitations), `Current step` = Directions. Research has no gate — `/design` moves straight on to `design-direction`.
+- Ledger (lead only): Research done (record the number of cards, number out-of-industry, main limitations, the verify result and fix attempts in the step row), `Current step` = Directions. Research has no gate — `/design` moves straight on to `design-direction`.
 - Report to the user in 3–5 lines: number of cards, main clichés, main differentiation opportunity, limitations (blocked sources, tier-2 proposal if any).

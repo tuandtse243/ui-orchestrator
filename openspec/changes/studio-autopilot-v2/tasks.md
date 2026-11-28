@@ -36,9 +36,9 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 6. Orchestrator
 
-- [ ] 6.1 Sửa `.claude/commands/design.md`: thêm mục "Step contract" (worker → verify → reviewer → sửa ≤ 2 → dừng), danh sách điểm dừng của người, bảng bước mới với Gate A có điều kiện, Gate C chỉ khi ≥ 2 trang, cách đọc ledger cũ có Gate A `approved`; verify mỗi scenario của spec `design-workflow` và `design-orchestration` có quy tắc tương ứng
-- [ ] 6.2 Thêm quy tắc "chỉ lead ghi ledger" và "không chạy bước sau cổng đang chờ" vào hard rules; verify bằng grep trong `design.md`
-- [ ] 6.3 Sửa `design-research` SKILL chỉ để thêm bước `verify -- research` sau synthesis; verify bằng đọc lại SKILL
+- [x] 6.1 Sửa `.claude/commands/design.md`: thêm mục "Step contract" (worker → verify → reviewer → sửa ≤ 2 → dừng), danh sách điểm dừng của người, bảng bước mới với Gate A có điều kiện, Gate C chỉ khi ≥ 2 trang, cách đọc ledger cũ có Gate A `approved`; verify mỗi scenario của spec `design-workflow` và `design-orchestration` có quy tắc tương ứng
+- [x] 6.2 Thêm quy tắc "chỉ lead ghi ledger" và "không chạy bước sau cổng đang chờ" vào hard rules; verify bằng grep trong `design.md`
+- [x] 6.3 Sửa `design-research` SKILL chỉ để thêm bước `verify -- research` sau synthesis; verify bằng đọc lại SKILL
 
 ## 7. Build và critique song song
 
