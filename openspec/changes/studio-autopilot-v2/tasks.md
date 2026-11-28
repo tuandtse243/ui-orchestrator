@@ -47,8 +47,8 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 8. Tài liệu
 
-- [ ] 8.1 Đổi mục "Proposed: Autopilot v2" trong `README.md` thành mô tả quy trình hiện hành, cập nhật dòng quy trình và mục Status; verify không còn chữ "not implemented yet" và diagram vẫn hiển thị
-- [ ] 8.2 Cập nhật `docs/index.html` (pipeline, bảng bước, quy tắc cổng) theo quy trình mới; verify không overflow ở 390 và 1440 bằng Playwright
+- [x] 8.1 Đổi mục "Proposed: Autopilot v2" trong `README.md` thành mô tả quy trình hiện hành, cập nhật dòng quy trình và mục Status; verify không còn chữ "not implemented yet" và diagram vẫn hiển thị
+- [x] 8.2 Cập nhật `docs/index.html` (pipeline, bảng bước, quy tắc cổng) theo quy trình mới; verify không overflow ở 390 và 1440 bằng Playwright
 
 ## 9. Kiểm tra tích hợp và benchmark
 

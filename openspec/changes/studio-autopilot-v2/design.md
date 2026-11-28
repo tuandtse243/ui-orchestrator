@@ -50,6 +50,8 @@ Mỗi file trong `.claude/agents/` có `model: opus | sonnet | haiku`. `design-c
 
 Brief, synthesis, direction plan và gói cổng do lead (Opus) tự viết qua skill tương ứng.
 
+Hand-off README (`site/README.md`) is written by the lead (Opus) in design-build §7, not a Sonnet worker as the proposal listed; revisit in the benchmark (group 9).
+
 ### D4. Script verify trong `studio-starter/qa/verify/`
 Một entry `qa/verify.ts <step> --project <path>` với các step `brief | research | directions | content | handoff`, xuất JSON `{ step, pass, failures: [{ rule, file, detail }] }` giống phong cách `gates.json`. Thêm npm script `verify`.
 - Brief: đủ 12 mục (heading), mỗi dòng bảng yêu cầu có cột nguồn, trang P0/P1 có primary action hoặc câu hỏi; `brief-review.md` tồn tại và mọi giả định có mức rủi ro.

@@ -76,7 +76,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Ari
 <text class="t" x="1100" y="187" text-anchor="middle">Package Gate C</text><text class="s" x="1100" y="203" text-anchor="middle">lead · Opus</text></g>
 <g class="n sonnet">
 <rect x="1336" y="167" width="128" height="46" rx="8"/>
-<text class="t" x="1400" y="187" text-anchor="middle">Hand-off</text><text class="s" x="1400" y="203" text-anchor="middle">README · Sonnet</text></g>
+<text class="t" x="1400" y="187" text-anchor="middle">Hand-off</text><text class="s" x="1400" y="203" text-anchor="middle">README · Opus</text></g>
 <g class="n sonnet">
 <rect x="56" y="277" width="128" height="46" rx="8"/>
 <text class="t" x="120" y="297" text-anchor="middle">brief-reviewer</text><text class="s" x="120" y="313" text-anchor="middle">Sonnet</text></g>
@@ -92,7 +92,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Ari
 <text class="t" x="480" y="297" text-anchor="middle">builder A·B·C</text><text class="s" x="480" y="313" text-anchor="middle">Sonnet × 3</text></g>
 <g class="n sonnet">
 <rect x="416" y="342" width="128" height="40" rx="8"/>
-<text class="t" x="480" y="360" text-anchor="middle">content-drafter</text><text class="s" x="480" y="374" text-anchor="middle">Sonnet</text></g>
+<text class="t" x="480" y="360" text-anchor="middle">content-writer</text><text class="s" x="480" y="374" text-anchor="middle">Sonnet</text></g>
 <g class="n sonnet">
 <rect x="726" y="277" width="128" height="46" rx="8"/>
 <text class="t" x="790" y="297" text-anchor="middle">content voice</text><text class="s" x="790" y="313" text-anchor="middle">Sonnet</text></g>
@@ -101,7 +101,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Ari
 <text class="t" x="790" y="360" text-anchor="middle">content-auditor</text><text class="s" x="790" y="374" text-anchor="middle">Haiku</text></g>
 <g class="n sonnet">
 <rect x="886" y="277" width="128" height="46" rx="8"/>
-<text class="t" x="950" y="297" text-anchor="middle">shared + page 1</text><text class="s" x="950" y="313" text-anchor="middle">Sonnet</text></g>
+<text class="t" x="950" y="297" text-anchor="middle">shared + page 1</text><text class="s" x="950" y="313" text-anchor="middle">lead or 1 builder</text></g>
 <g class="n opus">
 <rect x="886" y="342" width="128" height="40" rx="8"/>
 <text class="t" x="950" y="360" text-anchor="middle">design-critic</text><text class="s" x="950" y="374" text-anchor="middle">Opus</text></g>
@@ -132,7 +132,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Ari
 <text class="t" x="950" y="467" text-anchor="middle">gates · tester</text><text class="s" x="950" y="483" text-anchor="middle">script + Haiku</text></g>
 <g class="n script">
 <rect x="1186" y="447" width="128" height="46" rx="8"/>
-<text class="t" x="1250" y="467" text-anchor="middle">gates · all pages</text><text class="s" x="1250" y="483" text-anchor="middle">in parallel</text></g>
+<text class="t" x="1250" y="467" text-anchor="middle">gates · all pages</text><text class="s" x="1250" y="483" text-anchor="middle">per page</text></g>
 <g class="n script">
 <rect x="1336" y="447" width="128" height="46" rx="8"/>
 <text class="t" x="1400" y="467" text-anchor="middle">verify:handoff</text><text class="s" x="1400" y="483" text-anchor="middle">script</text></g>

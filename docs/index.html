@@ -100,12 +100,13 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
 <header class="hero">
   <span class="tag">Start here</span>
   <h1>AI UI Design Studio: how it works</h1>
-  <p class="lede">A set of Claude Code skills, subagents and a starter kit that turns a client brief into a reviewed, tested Next.js site. You approve at three gates. Screenshots and automated checks do the judging in between.</p>
+  <p class="lede">A set of Claude Code skills, subagents and a starter kit that turns a client brief into a reviewed, tested Next.js site. You approve at Gate B, and at Gate A and Gate C only when they are needed. Screenshots, verify scripts and independent reviewers do the judging in between.</p>
   <ul class="toc">
     <li><a href="#picture">The picture</a></li>
     <li><a href="#explore">Explore the diagrams</a></li>
     <li><a href="#map">Repo map</a></li>
     <li><a href="#steps">Step by step</a></li>
+    <li><a href="#contract">Step contract and agents</a></li>
     <li><a href="#rules">Rules that matter</a></li>
     <li><a href="#first">Your first 15 minutes</a></li>
     <li><a href="#where">Where do I look when…</a></li>
@@ -114,19 +115,19 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
 
 <section id="picture">
   <h2>The picture in 60 seconds</h2>
-  <p>You run <code>/design</code> with a job description, a file or a URL. The main Claude Code session acts as the orchestrator: it reads the project's <strong>ledger</strong>, decides the next step, and calls one skill per step. It stops at every gate and waits for your explicit approval.</p>
-  <div class="flow" role="img" aria-label="Pipeline: Brief, Gate A, Research, Directions, Gate B, Content, Build, Critique, Gate C, Hand-off. Critique repeats up to three rounds per page.">
+  <p>You run <code>/design</code> with a job description, a file or a URL. The main Claude Code session acts as the orchestrator: it reads the project's <strong>ledger</strong>, decides the next step, and calls one skill per step. It stops at every gate that is pending and waits for your explicit approval. Gate B always stops; Gate A stops only when the brief has a high-risk assumption; Gate C stops only when the build scope has 2 or more pages.</p>
+  <div class="flow" role="img" aria-label="Pipeline: Brief, Gate A (only if a high-risk assumption), Research, Directions, Gate B, Content, Build, Critique, Gate C (only if 2 or more pages), remaining pages, Hand-off. Critique repeats up to three rounds per page.">
     <svg viewBox="0 0 1100 220" aria-hidden="true">
       <path class="rail" d="M40 100 H1060"/>
       <g class="step"><rect x="20" y="75" width="82" height="50" rx="8"/><text x="61" y="105" text-anchor="middle">Brief</text></g>
-      <g class="gatebox"><rect class="pulse" x="116" y="75" width="82" height="50" rx="25"/><text x="157" y="105" text-anchor="middle">Gate A</text></g>
+      <g class="gatebox"><rect class="pulse" x="116" y="75" width="82" height="50" rx="25"/><text x="157" y="98" text-anchor="middle">Gate A</text><text class="sub" x="157" y="114" text-anchor="middle">if high risk</text></g>
       <g class="step"><rect x="212" y="75" width="92" height="50" rx="8"/><text x="258" y="98" text-anchor="middle">Research</text><text class="sub" x="258" y="114" text-anchor="middle">parallel agents</text></g>
       <g class="step"><rect x="318" y="75" width="92" height="50" rx="8"/><text x="364" y="98" text-anchor="middle">Directions</text><text class="sub" x="364" y="114" text-anchor="middle">3 options</text></g>
       <g class="gatebox"><rect class="pulse" x="424" y="75" width="82" height="50" rx="25"/><text x="465" y="105" text-anchor="middle">Gate B</text></g>
       <g class="step"><rect x="520" y="75" width="82" height="50" rx="8"/><text x="561" y="98" text-anchor="middle">Content</text><text class="sub" x="561" y="114" text-anchor="middle">copy deck</text></g>
       <g class="step"><rect x="616" y="75" width="82" height="50" rx="8"/><text x="657" y="98" text-anchor="middle">Build</text><text class="sub" x="657" y="114" text-anchor="middle">Next.js</text></g>
       <g class="step"><rect x="712" y="75" width="92" height="50" rx="8"/><text x="758" y="98" text-anchor="middle">Critique</text><text class="sub" x="758" y="114" text-anchor="middle">shots + gates</text></g>
-      <g class="gatebox"><rect class="pulse" x="818" y="75" width="82" height="50" rx="25"/><text x="859" y="105" text-anchor="middle">Gate C</text></g>
+      <g class="gatebox"><rect class="pulse" x="818" y="75" width="82" height="50" rx="25"/><text x="859" y="98" text-anchor="middle">Gate C</text><text class="sub" x="859" y="114" text-anchor="middle">if 2+ pages</text></g>
       <g class="step"><rect x="914" y="75" width="92" height="50" rx="8"/><text x="960" y="98" text-anchor="middle">Remaining</text><text class="sub" x="960" y="114" text-anchor="middle">pages</text></g>
       <g class="step"><rect x="1018" y="75" width="64" height="50" rx="8"/><text x="1050" y="105" text-anchor="middle">Hand-off</text></g>
       <!-- Build <-> Critique loop -->
@@ -136,27 +137,30 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
       <path class="back dash" d="M157 72 V40 H61 V72"/>
       <path class="back dash" d="M465 72 V40 H364 V72"/>
       <path class="back dash" d="M859 72 V40 H758 V72"/>
-      <text class="sub" x="465" y="24" text-anchor="middle">a rejected gate sends you back to the step before it</text>
+      <text class="sub" x="465" y="24" text-anchor="middle">a rejected gate sends you back to the step before it; Gate B always stops</text>
       <circle class="dot" r="6" fill="var(--accent)"/>
     </svg>
   </div>
   <div class="grid" style="margin-top:14px">
-    <div class="card"><span class="tag gate">Gates</span><h3 style="margin-top:8px">You decide</h3><p>Gate A approves the brief. Gate B picks or blends one of three directions. Gate C approves the first full page. Only explicit words count as approval. Silence, a bare "ok" or a question never does.</p></div>
-    <div class="card"><span class="tag">Code</span><h3 style="margin-top:8px">Measured, not guessed</h3><p>Screenshots, contrast, accessibility, overflow and motion checks run as code in <code>studio-starter/qa</code>. The pass/fail result never depends on a model's opinion.</p></div>
+    <div class="card"><span class="tag gate">Gates</span><h3 style="margin-top:8px">You decide</h3><p>Gate B approves the brief summary, the assumptions, the page scope and one of three directions together. Gate A appears only for a high-risk assumption, and Gate C only for 2 or more pages. Only explicit words count as approval. Silence, a bare "ok" or a question never does.</p></div>
+    <div class="card"><span class="tag">Code</span><h3 style="margin-top:8px">Measured, not guessed</h3><p>Screenshots, contrast, accessibility, overflow and motion checks run as code in <code>studio-starter/qa</code>, and every step has a <code>verify</code> script. The pass/fail result never depends on a model's opinion.</p></div>
     <div class="card"><span class="tag">Files</span><h3 style="margin-top:8px">State lives on disk</h3><p>Everything about a project lives in <code>projects/&lt;slug&gt;/</code>, mainly <code>ledger.md</code>. A new session resumes from those files, not from chat memory.</p></div>
   </div>
 </section>
 
 <section id="explore">
   <h2>Explore the diagrams</h2>
+  <p>The current (Autopilot v2) pipeline is the picture below: four lanes (human, lead, workers, verify) from the job description to the hand-off, with the model of each role.</p>
+  <div class="frame" style="padding:8px;overflow-x:auto"><img src="diagrams/autopilot-v2.svg" alt="Autopilot v2 pipeline: four lanes (Human, Lead, Workers, Verify) from JD to hand-off" style="display:block;min-width:760px;width:100%;height:auto"></div>
+  <p class="frame-note">The four interactive diagrams below describe the <strong>v1</strong> workflow (three fixed gates, two subagents). They are kept for reference. What is still accurate: the ledger as the source of truth, one project per session, the critique round (screenshots, gates, isolated critic, at most 3 rounds), and the repo structure. What is outdated: Gate A and Gate C as always-on gates, the two-subagent roster, and the single-page-at-a-time build.</p>
   <p>Each diagram is interactive: pan, zoom, search, switch theme and trace a relationship. Pick one below, or open it in its own tab.</p>
   <div class="tabs" role="tablist" aria-label="Diagrams">
-    <button role="tab" aria-selected="true" data-src="diagrams/pipeline.html">Pipeline</button>
-    <button role="tab" aria-selected="false" data-src="diagrams/architecture.html">Architecture</button>
-    <button role="tab" aria-selected="false" data-src="diagrams/gate-states.html">Gate states</button>
-    <button role="tab" aria-selected="false" data-src="diagrams/critique-round.html">One critique round</button>
+    <button role="tab" aria-selected="true" data-src="diagrams/pipeline.html">Pipeline (v1)</button>
+    <button role="tab" aria-selected="false" data-src="diagrams/architecture.html">Architecture (v1)</button>
+    <button role="tab" aria-selected="false" data-src="diagrams/gate-states.html">Gate states (v1)</button>
+    <button role="tab" aria-selected="false" data-src="diagrams/critique-round.html">One critique round (v1)</button>
   </div>
-  <div class="frame"><iframe id="dg" title="Interactive diagram" src="diagrams/pipeline.html" loading="lazy"></iframe></div>
+  <div class="frame"><iframe id="dg" title="Interactive diagram (v1 workflow)" src="diagrams/pipeline.html" loading="lazy"></iframe></div>
   <p class="frame-note">Not loading? Open <a id="dg-link" href="diagrams/pipeline.html" target="_blank" rel="noopener">the diagram directly</a>.</p>
 </section>
 
@@ -166,16 +170,17 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
   <div class="card tree" role="group" aria-label="Repository layout">
     <div><span class="p">.claude/commands/design.md</span><span class="d">The <code>/design</code> orchestrator: picks the next step, enforces the gates and the rules.</span></div>
     <div><span class="p">.claude/skills/design-*/</span><span class="d">Six skills, one per step: brief, research, direction, content, build, critique.</span></div>
-    <div><span class="p">.claude/agents/</span><span class="d">Two subagents: <code>design-researcher</code> (one research angle each) and <code>design-critic</code> (isolated reviewer).</span></div>
+    <div><span class="p">.claude/agents/</span><span class="d">Nine subagents, each with a fixed model: researcher, direction builder, page builder, content writer, content auditor, brief reviewer, distinctness critic, tester and the page critic.</span></div>
     <div><span class="p">design-knowledge/</span><span class="d">Reusable taste and rules, loaded only when they apply.</span></div>
     <div class="i1"><span class="p">anti-patterns.md</span><span class="d">The AI-slop list (AP-01 to AP-18) the critic checks against.</span></div>
     <div class="i1"><span class="p">rubric-profiles.yaml</span><span class="d">Rubric weights per profile, plus the table that picks a profile.</span></div>
     <div class="i1"><span class="p">tracks/</span><span class="d">Track packs: landing, ecommerce, dashboard (trusted patterns, clichés, UX checklist).</span></div>
-    <div class="i1"><span class="p">templates/</span><span class="d">Ledger, reference card and synthesis templates.</span></div>
+    <div class="i1"><span class="p">templates/</span><span class="d">Ledger, Gate B package, reference card and synthesis templates.</span></div>
     <div class="i1"><span class="p">lessons/candidates.md</span><span class="d">Lessons learned at the end of each project. Promoted only with 2+ projects and your approval.</span></div>
     <div><span class="p">studio-starter/</span><span class="d">Next.js + TypeScript + SCSS + Radix template, design tokens, and the QA tools.</span></div>
     <div class="i1"><span class="p">qa/shoot.ts</span><span class="d">Playwright screenshots by route, viewport, section and app state.</span></div>
     <div class="i1"><span class="p">qa/gates.ts</span><span class="d">Pass/fail gates: layout, overflow, axe, contrast, focus, reduced motion, Lighthouse.</span></div>
+    <div class="i1"><span class="p">qa/verify.ts</span><span class="d">Per-step checks (brief, research, directions, content, handoff) that must pass before the next step starts.</span></div>
     <div><span class="p">projects/&lt;slug&gt;/</span><span class="d">One folder per client job (gitignored, never committed): ledger, brief, research, directions, content, site, qa.</span></div>
     <div><span class="p">benchmark/</span><span class="d">Three briefs, a no-skill baseline, run records and a blind-compare tool that measures the studio against plain Claude.</span></div>
     <div><span class="p">openspec/</span><span class="d">Requirements as 9 capability specs, plus the archived change with the design decisions and task history.</span></div>
@@ -188,26 +193,49 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
   <table>
     <thead><tr><th>Step</th><th>What happens</th><th>Main outputs</th><th>Stops for you?</th></tr></thead>
     <tbody>
-      <tr><td><strong>Brief</strong><br><code>design-brief</code></td><td>Turns the JD, PRD, URL or screenshot into a classified brief: business type, style, experience, architecture, expression, density. Picks the rubric profile and track pack.</td><td><code>brief.md</code>, <code>gate-a.md</code></td><td><span class="tag gate">Gate A</span></td></tr>
+      <tr><td><strong>Brief</strong><br><code>design-brief</code></td><td>Turns the JD, PRD, URL or screenshot into a classified brief: business type, style, experience, architecture, expression, density. An independent <code>brief-reviewer</code> rates every assumption low, med or high, and <code>verify -- brief</code> checks the structure. Picks the rubric profile and track pack.</td><td><code>brief.md</code>, <code>brief-review.md</code>, <code>gate-a.md</code> (only if pending)</td><td><span class="tag gate">Gate A</span> only if an assumption is high risk; otherwise <code>auto-approved</code></td></tr>
       <tr><td><strong>Research</strong><br><code>design-research</code></td><td>Several <code>design-researcher</code> subagents run in parallel, one angle each. Up to 12 reference cards, at least 3 from outside the client's industry.</td><td><code>research/cards/</code>, <code>research/synthesis.md</code></td><td>No</td></tr>
-      <tr><td><strong>Directions</strong><br><code>design-direction</code></td><td>Renders exactly three real, self-contained HTML directions (hero plus a key section) with a token set, screenshots them and builds a comparison page.</td><td><code>directions/{a,b,c}/</code>, <code>gate-b.md</code></td><td><span class="tag gate">Gate B</span></td></tr>
-      <tr><td><strong>Content</strong><br><code>design-content</code></td><td>Writes the copy deck and image plan in the site language. Does not invent proof: missing testimonials or numbers become marked placeholders.</td><td><code>content.md</code></td><td>No</td></tr>
-      <tr><td><strong>Build</strong><br><code>design-build</code></td><td>Scaffolds <code>site/</code> from the starter kit, ports the approved tokens, builds the page to match the direction, responsive at 375, 768 and 1440, with fake data for every app state.</td><td><code>site/</code></td><td>No</td></tr>
-      <tr><td><strong>Critique</strong><br><code>design-critique</code></td><td>Each round: screenshots, all gates, then the isolated <code>design-critic</code>. Issues without evidence are dropped. Fix and repeat until gates pass and no high issue remains, at most 3 rounds per page.</td><td><code>qa/iter-NN/</code>, <code>qa/report.md</code></td><td><span class="tag gate">Gate C</span> after the first page</td></tr>
-      <tr><td><strong>Remaining pages</strong></td><td>Build and critique each other page in the build scope, the same way.</td><td><code>site/</code></td><td>No</td></tr>
-      <tr><td><strong>Hand-off</strong></td><td>Writes the site README and the final gates report, then proposes at most 3 anonymized lessons.</td><td><code>site/README.md</code>, <code>site/qa-report/gates.json</code></td><td>Reports to you</td></tr>
+      <tr><td><strong>Directions</strong><br><code>design-direction</code></td><td>The lead plans exactly three directions. In one message, three <code>direction-builder</code> agents render them (hero plus a key section, with a token set) while a <code>content-writer</code> drafts the copy. Screenshots, a comparison page and a distinctness check follow, then the 6-part Gate B package.</td><td><code>directions/{a,b,c}/</code>, <code>content.draft.md</code>, <code>gate-b.md</code></td><td><span class="tag gate">Gate B</span> always</td></tr>
+      <tr><td><strong>Content</strong><br><code>design-content</code> (voice)</td><td>Rewrites the draft into the final copy deck and image plan in the chosen direction's voice. Missing evidence becomes a labelled sample value (<code>[SAMPLE S1]</code>) listed in a table. Policy, medical and legal text stays a placeholder. <code>content-auditor</code> checks traceability.</td><td><code>content.md</code>, <code>content-audit.md</code></td><td>No</td></tr>
+      <tr><td><strong>Build</strong><br><code>design-build</code></td><td>Builds the shared layer (tokens, layout, shared components) once and locks it, then page 1 first. Responsive at 375, 768 and 1440, with fake data for every app state. Sample values render with the <code>SampleBadge</code> component.</td><td><code>site/</code></td><td>No</td></tr>
+      <tr><td><strong>Critique</strong><br><code>design-critique</code></td><td>Each round builds once and starts one server, then takes screenshots and runs all gates per page. <code>tester</code> turns the gates into a fix list; <code>design-critic</code> reviews each page in parallel. Issues without evidence are dropped. Fix and repeat until gates pass and no high issue remains, at most 3 rounds per page.</td><td><code>qa/iter-NN/&lt;page&gt;/</code>, <code>qa/report.md</code></td><td><span class="tag gate">Gate C</span> after the first page only if the scope has 2+ pages; otherwise <code>skipped</code></td></tr>
+      <tr><td><strong>Remaining pages</strong></td><td>One <code>page-builder</code> per route builds in parallel, each allowed to write only its own directories (after a pre-fan-out commit, the lead checks with <code>git -C projects/&lt;slug&gt;/site status --porcelain --untracked-files=all</code>). Then critique runs for every page.</td><td><code>site/</code></td><td>No</td></tr>
+      <tr><td><strong>Hand-off</strong></td><td>Writes the site README (sample values table first) and the final gates report, runs <code>verify -- handoff</code>, then proposes at most 3 anonymized lessons.</td><td><code>site/README.md</code>, <code>site/qa-report/</code></td><td>Reports to you; deploy only on an explicit yes</td></tr>
     </tbody>
   </table>
   </div>
+</section>
+
+<section id="contract">
+  <h2>Step contract and agents</h2>
+  <p>Every step follows one loop. A worker produces the output and returns a short summary with file paths. The lead runs <code>npm --prefix studio-starter run verify -- &lt;step&gt; --project projects/&lt;slug&gt;</code>, then the independent reviewer if the step has one. A verify failure or a blocking reviewer defect goes back to the worker with the exact failure list. <strong>At most 2 fix rounds</strong>; the 3rd failure stops the step as <code>waiting for user</code> with the evidence. A check or threshold is never relaxed to pass. Critique has its own loop (at most 3 rounds per page).</p>
+  <div class="scroll-x">
+  <table>
+    <thead><tr><th>Step</th><th>Worker (model)</th><th>Verify</th><th>Reviewer (model)</th></tr></thead>
+    <tbody>
+      <tr><td>Brief</td><td>lead, <code>design-brief</code> (Opus)</td><td><code>brief</code></td><td><code>brief-reviewer</code> (Sonnet)</td></tr>
+      <tr><td>Research</td><td><code>design-researcher</code> x N (Sonnet); synthesis by lead (Opus)</td><td><code>research</code></td><td>none</td></tr>
+      <tr><td>Directions</td><td>lead plans (Opus); <code>direction-builder</code> x3 and draft <code>content-writer</code> (Sonnet)</td><td><code>directions</code></td><td><code>design-distinctness-critic</code> (Sonnet)</td></tr>
+      <tr><td>Content</td><td><code>content-writer</code> (Sonnet)</td><td><code>content</code></td><td><code>content-auditor</code> (Haiku)</td></tr>
+      <tr><td>Build</td><td>lead (Opus) or <code>page-builder</code> (Sonnet)</td><td><code>lint:tokens</code> + build/typecheck</td><td>none</td></tr>
+      <tr><td>Critique</td><td><code>tester</code> (Haiku)</td><td><code>gates</code></td><td><code>design-critic</code> (Opus)</td></tr>
+      <tr><td>Hand-off</td><td>lead</td><td><code>handoff</code></td><td>none</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>Human stop points</h3>
+  <p>The only places the workflow waits for you: Gate B (always); Gate C when the build scope has 2 or more pages; Gate A when an assumption is high risk; critique exhausted after 3 rounds; a conflict with an approved decision; a step that is <code>waiting for user</code>; enabling tier-2 research; deploy. Everything else continues on its own once the step meets its contract.</p>
+  <p class="frame-note">The model assignments are provisional. The benchmark and blind comparison that confirm the cheaper models did not lower quality have not been re-run yet.</p>
 </section>
 
 <section id="rules">
   <h2>Rules that make it trustworthy</h2>
   <ol class="rules">
     <li><strong>One project per session.</strong> The orchestrator reads and writes only inside <code>projects/&lt;slug&gt;/</code>. Client data never leaks between jobs.</li>
-    <li><strong>Gates are real stops.</strong> After presenting a gate, the session ends its turn. Nothing after the gate starts until you approve in explicit words.</li>
+    <li><strong>Gates are real stops.</strong> After presenting a pending gate, the session ends its turn. Nothing after the gate starts until you approve in explicit words. Gate A is <code>auto-approved</code> when no assumption is high risk, and Gate C is <code>skipped</code> for a single page.</li>
     <li><strong>Approved means approved.</strong> The orchestrator never changes an approved direction, token set or scope on its own. If a problem needs that, it records a conflict and asks you.</li>
     <li><strong>The ledger is the memory.</strong> Every event (step start/finish, gate, decision, question, rollback) is written to <code>ledger.md</code>. Resume any time with <code>/design &lt;slug&gt;</code>.</li>
+    <li><strong>Nothing moves on unchecked.</strong> Each step must pass its <code>verify</code> script and its independent reviewer, with at most 2 fix rounds before it stops and asks you.</li>
     <li><strong>The critic is isolated.</strong> It sees screenshots, gate results, the brief, the approved direction, the rubric and anti-patterns, not the chat or the build notes. Judging is pairwise (this round vs the last), not an absolute score.</li>
     <li><strong>Measured things are measured by code.</strong> Gates in <code>qa/gates.ts</code> decide pass/fail. An accepted failing gate still shows as FAIL in the report.</li>
     <li><strong>Lessons are earned.</strong> A lesson becomes shared knowledge only after it shows up in 2+ projects and you approve it.</li>
@@ -221,14 +249,17 @@ footer{padding:32px 0 56px;color:var(--muted);font-size:14px;border-top:1px soli
 npm ci &amp;&amp; npx playwright install chromium</code></pre>
   <h3>2. Start a project (in Claude Code, at the repo root)</h3>
 <pre><code>/design &lt;paste a job description, a file path, or a URL&gt;</code></pre>
-  <p>The session creates <code>projects/&lt;slug&gt;/</code>, writes the ledger, runs the Brief step and stops at Gate A with a client-facing <code>gate-a.md</code>.</p>
+  <p>The session creates <code>projects/&lt;slug&gt;/</code>, writes the ledger, runs the Brief step and, if the brief has no high-risk assumption, carries on through Research and Directions until it stops at Gate B with a client-facing <code>gate-b.md</code>. It stops earlier at Gate A only for a high-risk assumption.</p>
   <h3>3. Approve in clear words, then continue</h3>
-  <p>Say what you approve, for example "approve the brief" or "pick direction B". Then run <code>/design &lt;slug&gt;</code> again to resume from the ledger, in this session or a new one.</p>
+  <p>Say what you approve, for example "pick direction B" (Gate B) or choose an option for a high-risk assumption (Gate A). Then run <code>/design &lt;slug&gt;</code> again to resume from the ledger, in this session or a new one.</p>
   <h3>4. Useful commands</h3>
 <pre><code>cd studio-starter
 npm run build                 # production build
 npm run shoot -- --help       # screenshots by viewport, section, state
 npm run gates -- --help       # run the pass/fail gates
+npm run verify -- brief --project ../projects/&lt;slug&gt;   # per-step check
+npm run check:agents          # validate the agent files
+npm run test:verify           # tests for the verify rules
 npm run test:e2e              # keyboard + blind-compare tests</code></pre>
   <p>For the blind comparison against plain Claude, see <code>benchmark/compare/README.md</code>.</p>
 </section>
@@ -242,7 +273,7 @@ npm run test:e2e              # keyboard + blind-compare tests</code></pre>
       <tr><td>Where is a project now, and what is pending?</td><td><code>projects/&lt;slug&gt;/ledger.md</code></td></tr>
       <tr><td>What exactly does a step do?</td><td><code>.claude/skills/design-&lt;step&gt;/SKILL.md</code></td></tr>
       <tr><td>What are the orchestrator's hard rules?</td><td><code>.claude/commands/design.md</code></td></tr>
-      <tr><td>Why did a gate fail?</td><td><code>projects/&lt;slug&gt;/qa/iter-NN/gates.json</code> and <code>qa/report.md</code></td></tr>
+      <tr><td>Why did a gate fail?</td><td><code>projects/&lt;slug&gt;/qa/iter-NN/&lt;page&gt;/gates.json</code> and <code>qa/report.md</code></td></tr>
       <tr><td>What counts as AI slop?</td><td><code>design-knowledge/anti-patterns.md</code></td></tr>
       <tr><td>How is the critic scored?</td><td><code>design-knowledge/rubric-profiles.yaml</code></td></tr>
       <tr><td>What do landing, ecommerce and dashboard each require?</td><td><code>design-knowledge/tracks/</code></td></tr>
