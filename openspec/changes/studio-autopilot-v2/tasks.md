@@ -42,8 +42,8 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 7. Build và critique song song
 
-- [ ] 7.1 Sửa `design-build` SKILL: shared layer + trang 1 trước, ghi danh sách file locked vào ledger; các trang còn lại gọi `page-builder` song song với danh sách thư mục được ghi; lead kiểm `git diff --name-only` trong `site/` so với danh sách cho phép; báo cáo bàn giao mở đầu bằng bảng giá trị mẫu và chạy `verify -- handoff`; verify đối chiếu spec delta `design-build` (bảng mẫu bàn giao có cột `ID`; `SampleBadge id="Sx"` render `data-sample="Sx"`, như D4/D9)
-- [ ] 7.2 Sửa `design-critique` SKILL: một `next build` + một server cho mọi trang, ảnh và gate lưu theo `qa/iter-NN/<page>/`, `tester` tóm tắt `gates.json` thành `fixes.md` trước khi giao sửa, gọi các `design-critic` song song mỗi trang một agent, giới hạn 3 vòng riêng từng trang; verify đối chiếu spec delta `design-critique`
+- [x] 7.1 Sửa `design-build` SKILL: shared layer + trang 1 trước, ghi danh sách file locked vào ledger; các trang còn lại gọi `page-builder` song song với danh sách thư mục được ghi; lead commit snapshot trước khi chia việc rồi kiểm `git -C projects/<slug>/site status --porcelain --untracked-files=all` so với danh sách cho phép; báo cáo bàn giao mở đầu bằng bảng giá trị mẫu và chạy `verify -- handoff`; verify đối chiếu spec delta `design-build` (bảng mẫu bàn giao có cột `ID`; `SampleBadge id="Sx"` render `data-sample="Sx"`, như D4/D9)
+- [x] 7.2 Sửa `design-critique` SKILL: một `next build` + một server cho mọi trang, ảnh và gate lưu theo `qa/iter-NN/<page>/`, `tester` tóm tắt `gates.json` thành `fixes.md` trước khi giao sửa, gọi các `design-critic` song song mỗi trang một agent, giới hạn 3 vòng riêng từng trang; verify đối chiếu spec delta `design-critique`
 
 ## 8. Tài liệu
 

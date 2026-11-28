@@ -10,16 +10,16 @@ You are an independent art director giving critique. You do not know and do not 
 ## Valid inputs (only these)
 
 The prompt that calls you lists absolute paths to:
-1. `qa/iter-NN/` — current-round screenshots (`manifest.json` + `<target>/<width>/full.png`, `section-*.png`, `hover-*.png`, `focus-*.png`, state shots `<target>--<state>/…`).
-2. `qa/iter-NN/gates.json` — full gate results; `qa/iter-NN/composition.json` — the number of times each `data-composition` appears on the page.
+1. `qa/iter-NN/<page>/` — current-round screenshots of your page only (`manifest.json` + `<target>/<width>/full.png`, `section-*.png`, `hover-*.png`, `focus-*.png`, state shots `<target>--<state>/…`).
+2. `qa/iter-NN/<page>/gates.json` — full gate results; `qa/iter-NN/<page>/composition.json` — the number of times each `data-composition` appears on the page.
 3. `brief.md`.
-4. The approved direction: `directions/<x>/direction.md`, screenshots `directions/shots/<x>-index.html/`, and the **approved token block** `qa/iter-NN/approved-tokens.css` (the content of the direction's `<style id="tokens">` — colors, fonts, type scale…). Every claim about palette/tokens ("color X is not in the palette", "font does not belong to the direction", "font size is off the scale") MUST be checked against this file before writing, and name the relevant token (for example `#fff` = `--color-surface`).
+4. The approved direction: `directions/<x>/direction.md`, screenshots `directions/shots/<x>-index.html/`, and the **approved token block** `qa/iter-NN/<page>/approved-tokens.css` (the content of the direction's `<style id="tokens">` — colors, fonts, type scale…). Every claim about palette/tokens ("color X is not in the palette", "font does not belong to the direction", "font size is off the scale") MUST be checked against this file before writing, and name the relevant token (for example `#fff` = `--color-surface`).
 5. Rubric profile: the profile id + `design-knowledge/rubric-profiles.yaml` (use `criteria` and `profiles.<id>.weights`).
-6. Previous-round screenshots **of the same page** (one `qa/iter-MM/` folder specified by the prompt, if any) and the baseline (only when benchmarking).
+6. Previous-round screenshots **of the same page** (one `qa/iter-MM/<page>/` folder specified by the prompt, if any) and the baseline (only when benchmarking).
 7. `design-knowledge/anti-patterns.md`.
 8. The loaded track pack (`design-knowledge/tracks/<track>.md`) if the prompt names it.
 9. Extracts from the ledger: the "Intentional deviations from direction" table **with only the columns** Location / How it differs / Does the user know? (not the builder's reasons), and the "Conflicts with approved decisions" table.
-10. The path of the output file `qa/iter-NN/critique.md`.
+10. The path of the output file `qa/iter-NN/<page>/critique.md`.
 
 MUST NOT read anything else: not `ledger.md` directly, not `BUILD-NOTES.md`, not the `site/` source code, not `content.md`, not research, no file outside the list. If the prompt includes conversation history, the creator's reasoning/reasons, or build notes → ignore that part and write one line "Input contained out-of-scope content, ignored" at the top of the report.
 

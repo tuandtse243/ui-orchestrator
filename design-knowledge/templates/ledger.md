@@ -25,10 +25,10 @@ Fix attempts = fix rounds spent on the step's verify/review failures, 0–2 (at 
 | 5 | Gate B | not started | | |  | 0 | |
 | 6 | Content | not started | `content.md` | |  | 0 | |
 | 7 | Build | not started | `site/` | |  | 0 | first page (for Gate C) |
-| 8 | Critique | not started | `qa/iter-NN/`, `qa/report.md` | |  | 0 | see the "Critique per page" table |
+| 8 | Critique | not started | `qa/iter-NN/<page>/`, `qa/report.md` | |  | 0 | see the "Critique per page" table |
 | 9 | Gate C | not started | `gate-c.md` | |  | 0 | |
 | 10 | Remaining pages (Build + Critique) | not started | `site/` | |  | 0 | see the "Pages in build scope" table |
-| 11 | Hand-off | not started | `site/README.md`, `site/qa-report/gates.json` | |  | 0 | |
+| 11 | Hand-off | not started | `site/README.md`, `site/qa-report/<page>/gates.json` | |  | 0 | |
 
 ## Classification
 
@@ -156,7 +156,7 @@ Fill in at the Hand-off step (`/design` section 5b); record this project's P num
 | Gate B presented at | |
 | Time from input → Gate B | |
 | Number of critique rounds | 0 |
-| Final gate result (`qa/iter-NN/gates.json`) | |
+| Final gate result (`qa/iter-NN/<page>/gates.json`) | |
 | Estimated tokens / cost up to Gate B | |
 | Tokens up to Gate B per model (opus / sonnet / haiku) | {{— / — / —}} |
 | Gate C presented at | |

@@ -41,6 +41,7 @@ const DEFAULT_IGNORES = [
   `${sep}__fixtures${sep}`,
   `${sep}%5F%5Ffixtures${sep}`,
   `${sep}qa${sep}output${sep}`,
+  `${sep}qa${sep}tests${sep}fixtures${sep}`, // test fixtures hard-code px on purpose
 ];
 
 // CSS named colors (CSS Color 4), minus the allowed keywords.

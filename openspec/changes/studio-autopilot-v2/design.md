@@ -72,7 +72,7 @@ Template mới `design-knowledge/templates/gate-b.md` với 6 phần theo spec. 
 ### D8. Song song và sở hữu file
 - Directions: lead viết `directions/plan.md` (3 spec), rồi gọi 3 `direction-builder` + 1 `content-writer` (chế độ draft) trong cùng một message. Sau đó chụp ảnh tuần tự bằng `shoot.ts` và gọi distinctness critic.
 - Build: lead (hoặc một `page-builder` duy nhất) xây shared layer + trang 1. Danh sách file shared (tokens, `app/layout.tsx`, `components/shared/`) ghi vào ledger là "locked". Prompt của mỗi `page-builder` liệt kê đúng các thư mục được ghi.
-- Sau khi các page-builder xong: lead chạy `next build` một lần, `next start` một server, rồi gọi `shoot`/`gates` cho từng trang (tuần tự, cùng server) và gọi các `design-critic` song song.
+- Trước khi chia việc: lead commit snapshot trong `site/` (gồm sửa của chính lead); mỗi trang một `page-builder`. Sau khi các page-builder xong: lead kiểm sở hữu file bằng `git -C projects/<slug>/site status --porcelain --untracked-files=all`, rồi chạy `next build` một lần, `next start` một server, rồi gọi `shoot`/`gates` cho từng trang (tuần tự, cùng server) và gọi các `design-critic` song song.
 - *Thay thế:* mỗi page-builder dùng git worktree riêng rồi merge. Bị loại vì chi phí merge và cài `node_modules` cho mỗi worktree; chia thư mục là đủ khi shared layer đã khoá.
 
 ### D9. Content mẫu
@@ -87,7 +87,7 @@ Chạy lại 3 brief (landing, ecommerce, dashboard) hết quy trình với mode
 - [Haiku audit bỏ sót con số không nhãn] → script `verify:content` bắt trước phần máy làm được (regex số, `[SAMPLE]`); Haiku chỉ xử lý phần đối chiếu nguồn.
 - [Bỏ Gate A khiến brief sai đi xa đến Gate B] → chấm rủi ro `high` dừng sớm; Gate B có bảng giả định để sửa; cơ chế roll back hiện có vẫn áp dụng.
 - [Giá trị mẫu lọt lên production] → nhãn hiển thị, `data-sample`, `verify:handoff` đối chiếu số lượng, bảng ở đầu báo cáo bàn giao.
-- [Page-builder song song sửa nhầm file chung] → danh sách file được ghi trong prompt; sau khi build, lead so `git diff --name-only` trong `site/` với danh sách cho phép và từ chối kết quả vi phạm.
+- [Page-builder song song sửa nhầm file chung] → danh sách file được ghi trong prompt; sau khi build, lead commit snapshot trước khi chia việc, rồi chạy `git -C projects/<slug>/site status --porcelain --untracked-files=all` (gồm cả file chưa theo dõi) so với danh sách cho phép và từ chối kết quả vi phạm.
 - [Nhiều agent cùng lúc làm tăng chi phí đỉnh] → số agent song song bị giới hạn bởi số trang/direction; không chạy trước khi cổng duyệt.
 
 ## Migration Plan
