@@ -1,0 +1,52 @@
+@use '../../../styles/mixins' as *;
+
+.main {
+  @include container;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-7);
+
+  h1 {
+    @include type('3xl');
+  }
+
+  p {
+    color: var(--color-text);
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.stat {
+  @include type('2xl');
+  font-weight: var(--font-weight-medium);
+}
+
+.quote {
+  @include surface;
+  margin: 0;
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+
+  blockquote {
+    margin: 0;
+    @include type('lg');
+  }
+}
+
+.card {
+  @include surface($raised: true);
+  max-width: 14rem;
+  padding: var(--space-4);
+
+  h2 {
+    @include type('lg');
+    margin-bottom: var(--space-2);
+  }
+}

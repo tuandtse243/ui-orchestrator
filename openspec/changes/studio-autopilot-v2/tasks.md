@@ -21,8 +21,8 @@ Quy tắc chung: mỗi nhóm làm trong worktree dưới `.claude/worktrees/` b�
 
 ## 3. Content mẫu trong starter
 
-- [ ] 3.1 Thêm component `SampleBadge` (render `data-sample`, nhãn theo ngôn ngữ site, đạt contrast AA, không phá layout ở 375) vào `studio-starter/components/shared/SampleBadge.tsx`; verify bằng `npm run gates` trên trang demo có badge
-- [ ] 3.2 Sửa `design-content` SKILL: thay mục "No invented evidence" bằng quy tắc mẫu có nhãn, giữ danh sách chủ đề luôn là placeholder, thêm chế độ draft/voice (draft ghi `content.draft.md`, voice ghi `content.md`; `verify -- content` kiểm `content.md`) và bảng "Sample values to replace"; verify bằng đối chiếu với spec delta `design-content` (mỗi requirement có đoạn tương ứng) (dùng định dạng mẫu có ID: `"value" [SAMPLE S1]`, bảng có cột `ID`, như D9)
+- [x] 3.1 Thêm component `SampleBadge` (render `data-sample`, nhãn theo ngôn ngữ site, đạt contrast AA, không phá layout ở 375) vào `studio-starter/components/shared/SampleBadge.tsx`; verify bằng `npm run gates` trên trang demo có badge
+- [x] 3.2 Sửa `design-content` SKILL: thay mục "No invented evidence" bằng quy tắc mẫu có nhãn, giữ danh sách chủ đề luôn là placeholder, thêm chế độ draft/voice (draft ghi `content.draft.md`, voice ghi `content.md`; `verify -- content` kiểm `content.md`) và bảng "Sample values to replace"; verify bằng đối chiếu với spec delta `design-content` (mỗi requirement có đoạn tương ứng) (dùng định dạng mẫu có ID: `"value" [SAMPLE S1]`, bảng có cột `ID`, như D9)
 
 ## 4. Brief tự review và Gate A có điều kiện
 

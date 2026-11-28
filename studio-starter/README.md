@@ -32,6 +32,7 @@ Routes:
 | `/__states?state=default\|loading\|empty\|error\|many` | sample data table in every app state (fake data) |
 | `/__fixtures/bad` | deliberately broken page: low-contrast text, ~3.1:1 text on a gradient, ~1.1:1 focus ring, 600px element, CSS + rAF motion and text stuck at opacity 0 under reduced motion |
 | `/__fixtures/no-tab` | interactive elements that Tab can never reach (focus-visible must fail) |
+| `/__fixtures/sample-badge` | `SampleBadge` (components/shared) demo: sample values in a heading, stats, a quote and a narrow card; gates must pass under `npm run start:qa`, `meta.samples` lists S1..S6 |
 
 QA routes (`/__states`, `/__fixtures/*`) are always available in `npm run dev`. In production they
 return 404 unless the server runs with `STUDIO_QA_ROUTES=1` (`npm run start:qa`), so client sites
@@ -162,7 +163,7 @@ missing `--project`, project directory not found) or a crash.
 Flags: `--out` also writes the JSON to a file. `--no-browser` (directions) skips the browser rules; they are listed
 under `skipped` and `pass` is `false` unless `--allow-partial` is given, the same rule as `gates`.
 `STUDIO_QA_CHANNEL=chrome` makes `verify` and `gates` launch the installed Chrome instead of Playwright's bundled
-Chromium. The browser rules are covered by `qa/tests/verify-directions.spec.ts` (Playwright, see Tests).
+Chromium; `gates` also uses that installed browser for Lighthouse (`CHROME_PATH=<executable>` overrides it, and without either variable Lighthouse uses Playwright's Chromium). The browser rules are covered by `qa/tests/verify-directions.spec.ts` (Playwright, see Tests).
 
 ## Tests
 

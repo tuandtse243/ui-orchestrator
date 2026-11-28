@@ -48,7 +48,7 @@
  *                   at 1440 and 375 (layout.ctaViewports). Configured but missing on the page → fail.
  *   lighthouse      performance category, N runs, median >= budget.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AxeBuilder } from '@axe-core/playwright';
@@ -506,6 +506,25 @@ async function precheck(url: string, timeoutMs: number): Promise<string | null> 
   }
 }
 
+/**
+ * Chrome executable for Lighthouse: CHROME_PATH if set; else the installed browser for STUDIO_QA_CHANNEL
+ * (errors clearly when missing); else Playwright's bundled Chromium.
+ */
+function lighthouseChromePath(): string {
+  const fromEnv = process.env.CHROME_PATH;
+  if (fromEnv) return fromEnv;
+  const channel = process.env.STUDIO_QA_CHANNEL;
+  if (!channel) return chromium.executablePath();
+  const candidates: Record<string, string[]> = {
+    chrome: ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable'],
+    'chrome-beta': ['/Applications/Google Chrome Beta.app/Contents/MacOS/Google Chrome Beta', '/usr/bin/google-chrome-beta'],
+    msedge: ['/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/microsoft-edge'],
+  };
+  const found = (candidates[channel] ?? []).find((p) => existsSync(p));
+  if (!found) throw new Error(`STUDIO_QA_CHANNEL=${channel}: no installed browser found for Lighthouse; set CHROME_PATH to its executable`);
+  return found;
+}
+
 async function runLighthouse(
   urls: string[],
   runs: number,
@@ -529,7 +548,7 @@ async function runLighthouse(
       continue;
     }
     const chrome = await chromeLauncher.launch({
-      chromePath: chromium.executablePath(),
+      chromePath: lighthouseChromePath(),
       chromeFlags: ['--headless=new', '--no-first-run', '--disable-gpu'],
     });
     const scores: number[] = [];

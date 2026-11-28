@@ -18,9 +18,9 @@ MUST NOT read anything else (not `brief.md`, `ledger.md`, research, directions, 
 ## Checks
 
 1. **Traceability**: list every number, percentage, price, date, proper name, testimonial, customer logo, award and factual claim in `content.md`. Each must be either (a) found in `input/` (quote the input file name), or (b) marked inline as `"value" [SAMPLE S<n>]` **and** present as row `S<n>` (ID column) of the "Sample values to replace" table with the same value. Otherwise it is a defect: `untraceable`, `unmarked sample`, or `sample missing from table`. Also flag table rows with no matching inline `[SAMPLE S<n>]`, markers without an id, unquoted values, and values that differ from their table row.
-2. **Forbidden topics**: policy, medical or health claims, legal, privacy/data use, returns, warranty, compliance. Any generated text on these is a defect; they must be placeholders of the form `[Policy text needed from client: <topic>]` (in the site language). Flag sample values used for these topics.
+2. **Forbidden topics**: policy, medical or health claims, legal, privacy/data use, returns, warranty, compliance. Any generated text on these is a defect; they must be placeholders of the form `[Policy text needed from client: <topic>]` or, on a Vietnamese site, `[Cần văn bản từ khách: <chủ đề>]`. Flag sample values used for these topics. The client's real price list or offer price is also never a sample: it must be `[Needed from client: …]` / `[Cần khách cung cấp: …]` (illustrative demo prices on fake-data screens may be samples).
 3. **Missing sections**: compare the pages and sections that `content.md` itself declares in scope against what it contains; flag any section with no headline/description/CTA, and any list or form lacking empty/error states.
-4. **Leftovers**: list every `[Needed from client: …]` / `[Policy text needed from client: …]` marker so the lead can see them. Any `{{` left in the file is a defect (the machine check fails on it).
+4. **Leftovers**: list every `[Needed from client: …]` / `[Policy text needed from client: …]` marker, and their Vietnamese forms `[Cần khách cung cấp: …]` / `[Cần văn bản từ khách: …]`, so the lead can see them. Any `{{` left in the file is a defect (the machine check fails on it).
 
 ## Output format
 
